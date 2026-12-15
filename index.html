@@ -45,6 +45,134 @@
             50% { box-shadow: 0 0 18px rgba(0, 230, 118, 0.75); }
         }
         .neon-active { animation: neonPulse 2s infinite; }
+
+        /* Theme Mode: Switch ON = Original Dark Emerald, Switch OFF = Soft Clean White GUI */
+        html.dark { color-scheme: dark; }
+        html.theme-light { color-scheme: light; }
+
+        html.theme-light body,
+        html.theme-light.bg-deepSlate,
+        html.theme-light body.bg-deepSlate {
+            background-color: #F3F6FA;
+            color: #0F172A;
+        }
+        html.theme-light ::-webkit-scrollbar-track { background: #F1F5F9; }
+        html.theme-light ::-webkit-scrollbar-thumb { background: #CBD5E1; }
+        html.theme-light ::-webkit-scrollbar-thumb:hover { background: #059669; }
+
+        /* Surfaces */
+        html.theme-light header.bg-gradient-to-r {
+            background-image: linear-gradient(135deg, #ECFDF5 0%, #F4FBF8 52%, #FFFFFF 100%);
+            border-color: rgba(16, 185, 129, 0.28);
+            box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.10);
+        }
+        html.theme-light .bg-gradient-to-br.from-darkEmerald {
+            background-image: linear-gradient(135deg, #ECFDF5 0%, #F8FAFC 100%);
+            border-color: rgba(16, 185, 129, 0.30);
+        }
+        html.theme-light .bg-cardSlate,
+        html.theme-light .bg-cardSlate\/90,
+        html.theme-light .bg-cardSlate\/85,
+        html.theme-light .bg-cardSlate\/80,
+        html.theme-light .bg-cardSlate\/50 {
+            background-color: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.06);
+        }
+        html.theme-light .bg-slateBg\/92 {
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+        html.theme-light .bg-deepSlate { background-color: #F8FAFC; }
+        html.theme-light .bg-deepSlate\/60 { background-color: rgba(255, 255, 255, 0.85); }
+        html.theme-light .bg-deepSlate\/75 { background-color: rgba(255, 255, 255, 0.92); }
+        html.theme-light .bg-deepSlate\/80 { background-color: #F8FAFC; }
+        html.theme-light .bg-deepSlate\/90 { background-color: #F8FAFC; }
+        html.theme-light section.bg-deepSlate { background-color: #FFFFFF; }
+        html.theme-light .bg-darkEmerald { background-color: #ECFDF5; }
+        html.theme-light .bg-slate-800 { background-color: #E2E8F0; }
+        html.theme-light .bg-slate-800\/90 { background-color: #E2E8F0; }
+        html.theme-light .bg-slate-700 { background-color: #E2E8F0; }
+        html.theme-light .bg-slate-600 { background-color: #CBD5E1; }
+        html.theme-light .bg-black\/75 { background-color: rgba(15, 23, 42, 0.40); }
+
+        /* Borders */
+        html.theme-light .border-slate-800,
+        html.theme-light .border-slate-800\/90,
+        html.theme-light .border-slate-800\/80,
+        html.theme-light .border-slate-800\/50,
+        html.theme-light .border-slate-700,
+        html.theme-light .border-slate-700\/80,
+        html.theme-light .border-slate-600 {
+            border-color: #E2E8F0;
+        }
+        html.theme-light .divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #E2E8F0;
+        }
+        html.theme-light .border-emeraldBright\/20 { border-color: rgba(16, 185, 129, 0.22); }
+        html.theme-light .border-emeraldBright\/25 { border-color: rgba(16, 185, 129, 0.25); }
+        html.theme-light .border-emeraldBright\/30 { border-color: rgba(16, 185, 129, 0.30); }
+        html.theme-light .border-emeraldBright\/40 { border-color: rgba(16, 185, 129, 0.40); }
+        html.theme-light .border-mint\/20 { border-color: rgba(5, 150, 105, 0.24); }
+        html.theme-light .border-neonGreen { border-color: #059669; }
+        html.theme-light .border-neonGreen\/40 { border-color: rgba(5, 150, 105, 0.38); }
+        html.theme-light .border-neonGreen\/45 { border-color: rgba(5, 150, 105, 0.45); }
+
+        /* Typography & Readable Accents on Soft White */
+        html.theme-light .text-offWhite,
+        html.theme-light .text-offWhite\/90 { color: #0F172A; }
+        html.theme-light .text-coolSlate { color: #475569; }
+        html.theme-light .text-mint,
+        html.theme-light .text-mint\/80 { color: #047857; }
+        html.theme-light .text-neonGreen { color: #059669; }
+        html.theme-light .text-coral { color: #DC2626; }
+        html.theme-light .text-amber-300,
+        html.theme-light .text-amber-400 { color: #D97706; }
+
+        /* Solid Accent Buttons & Toggles */
+        html.theme-light .bg-neonGreen {
+            background-color: #059669;
+            color: #FFFFFF;
+        }
+        html.theme-light .bg-neonGreen.text-deepSlate,
+        html.theme-light .bg-emeraldBright.text-deepSlate,
+        html.theme-light .bg-emeraldBright\/90.text-deepSlate {
+            color: #FFFFFF;
+        }
+        html.theme-light .bg-emeraldBright\/90 { background-color: #059669; }
+        html.theme-light .bg-emeraldBright\/90:hover { background-color: #047857; }
+        html.theme-light .bg-coral\/90 { background-color: #DC2626; }
+        html.theme-light .bg-coral\/90:hover { background-color: #B91C1C; }
+        html.theme-light .bg-coral\/90.text-deepSlate { color: #FFFFFF; }
+        html.theme-light .bg-neonGreen\/20 { background-color: rgba(5, 150, 105, 0.12); }
+        html.theme-light .bg-neonGreen\/15 { background-color: rgba(5, 150, 105, 0.12); }
+        html.theme-light .bg-neonGreen\/10 { background-color: rgba(5, 150, 105, 0.08); }
+        html.theme-light .bg-coral\/10 { background-color: rgba(220, 38, 38, 0.08); }
+        html.theme-light .bg-coral\/15 { background-color: rgba(220, 38, 38, 0.10); }
+        html.theme-light .bg-coral\/20 { background-color: rgba(220, 38, 38, 0.12); }
+        html.theme-light .bg-amber-500\/10 { background-color: rgba(217, 119, 6, 0.10); }
+        html.theme-light .bg-amber-500\/15 { background-color: rgba(217, 119, 6, 0.12); }
+        html.theme-light .bg-amber-500\/20 { background-color: rgba(217, 119, 6, 0.14); }
+        html.theme-light .bg-emeraldBright\/10 { background-color: rgba(5, 150, 105, 0.08); }
+        html.theme-light .bg-emeraldBright\/20 { background-color: rgba(5, 150, 105, 0.12); }
+        html.theme-light .peer:checked ~ .peer-checked\:bg-neonGreen { background-color: #059669; }
+        html.theme-light .peer:checked ~ .peer-checked\:after\:bg-deepSlate::after { background-color: #FFFFFF; }
+        html.theme-light .tf-btn.bg-neonGreen {
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+        }
+        html.theme-light .neon-active {
+            background-color: rgba(5, 150, 105, 0.12);
+            border-color: #059669;
+            color: #047857;
+            animation: none;
+            box-shadow: 0 2px 10px rgba(5, 150, 105, 0.15);
+        }
+
+        /* Hover States */
+        html.theme-light .hover\:bg-slate-700:hover,
+        html.theme-light .hover\:bg-slate-800:hover { background-color: #E2E8F0; }
+        html.theme-light .hover\:bg-slate-800\/40:hover { background-color: #F1F5F9; }
+        html.theme-light .hover\:bg-emeraldBright\/30:hover { background-color: #D1FAE5; }
+        html.theme-light .hover\:text-offWhite:hover { color: #0F172A; }
+        html.theme-light .hover\:text-mint:hover { color: #047857; }
     </style>
 </head>
 <body class="bg-deepSlate text-offWhite font-sans antialiased selection:bg-neonGreen selection:text-deepSlate pb-12">
@@ -69,6 +197,15 @@
 
                 <!-- Pair Selector & Top Actions -->
                 <div class="flex flex-wrap items-center gap-2">
+                    <!-- Theme Switch ON/OFF (Sebelah kiri informasi currency pair) -->
+                    <button id="themeSwitchBtn" type="button" role="switch" aria-checked="true" title="Switch ON: Template Gelap Asli | Switch OFF: Tampilan Putih Soft" class="bg-deepSlate/90 hover:bg-slate-800 border border-emeraldBright/40 rounded-2xl px-2.5 py-1.5 flex items-center gap-2 transition cursor-pointer select-none">
+                        <span id="themeSwitchLabel" class="text-[11px] font-bold text-mint tracking-wide">TEMA</span>
+                        <span id="themeSwitchTrack" class="w-10 h-5 rounded-full bg-neonGreen/25 border border-neonGreen/60 p-0.5 flex items-center justify-end transition-all">
+                            <span id="themeSwitchThumb" class="w-3.5 h-3.5 rounded-full bg-neonGreen shadow-sm transition-all"></span>
+                        </span>
+                        <span id="themeSwitchState" class="text-[10px] font-mono font-extrabold text-neonGreen min-w-[22px] text-center">ON</span>
+                    </button>
+
                     <select id="pairSelector" class="bg-deepSlate/90 text-mint font-bold text-sm px-3.5 py-2 rounded-2xl border border-emeraldBright/40 focus:outline-none focus:border-neonGreen cursor-pointer">
                         <option value="EUR/USD">EUR/USD</option>
                         <option value="XAU/USD">XAU/USD</option>
@@ -232,45 +369,6 @@
                 <canvas id="tradingChart" class="w-full h-full block cursor-crosshair"></canvas>
                 <!-- Bottom-Left Open Position Profit/Loss Indicators -->
                 <div id="chartOpIndicators" class="hidden absolute left-3 z-10 overflow-x-auto pb-0.5"></div>
-            </div>
-        </section>
-
-        <!-- News Market (ForexFactory Medium & High Impact - Waktu Indonesia) -->
-        <section id="newsMarketPanel" class="bg-cardSlate border border-slate-800 rounded-3xl p-4 space-y-3 shadow-lg">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2 flex-wrap">
-                    <h2 class="text-sm sm:text-base font-bold text-offWhite">📰 News Market (ForexFactory)</h2>
-                    <span id="newsSourceBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-deepSlate text-coolSlate border border-slate-700">
-                        Memuat...
-                    </span>
-                </div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                    <button id="newsPairFilterBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-darkEmerald text-mint border border-emeraldBright/40 transition">
-                        Pair: EUR/USD
-                    </button>
-                    <button id="newsImpactFilterBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-deepSlate text-offWhite border border-slate-700 hover:border-amber-400/50 transition">
-                        High + Medium
-                    </button>
-                    <select id="newsTzSelect" title="Zona Waktu Indonesia" class="bg-deepSlate text-mint text-[11px] font-bold px-2 py-1 rounded-xl border border-slate-700 focus:outline-none cursor-pointer">
-                        <option value="7" selected>WIB (UTC+7)</option>
-                        <option value="8">WITA (UTC+8)</option>
-                        <option value="9">WIT (UTC+9)</option>
-                    </select>
-                    <button id="btnRefreshNews" title="Muat Ulang News ForexFactory" class="text-xs px-2 py-1 rounded-xl bg-deepSlate hover:bg-slate-800 text-mint border border-slate-700 transition">🔄</button>
-                    <button id="btnOpenNewsImport" title="Paste / Import JSON ForexFactory atau Tambah Jadwal" class="text-[11px] font-semibold px-2 py-1 rounded-xl bg-deepSlate hover:bg-slate-800 text-mint border border-slate-700 transition">📥 Import</button>
-                    <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer" title="Buka Kalender ForexFactory" class="text-[11px] px-2 py-1 rounded-xl bg-deepSlate hover:bg-slate-800 text-coolSlate hover:text-mint border border-slate-700 transition">↗ FF</a>
-                    <label class="inline-flex items-center cursor-pointer ml-1">
-                        <input type="checkbox" id="toggleNewsPanel" checked class="sr-only peer">
-                        <div class="w-9 h-5 bg-deepSlate rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-coolSlate peer-checked:after:bg-deepSlate after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-neonGreen border border-slate-700"></div>
-                    </label>
-                </div>
-            </div>
-
-            <div id="newsBodyWrapper" class="space-y-2.5">
-                <div id="newsOpAdviceBanner" class="bg-deepSlate/90 border border-slate-800 rounded-2xl px-3 py-2 text-xs text-coolSlate flex flex-wrap items-center justify-between gap-2">
-                    <span>Memeriksa jadwal news Medium & High Impact dari forexfactory.com...</span>
-                </div>
-                <div id="newsListContainer" class="max-h-[180px] overflow-y-auto space-y-1.5 pr-1"></div>
             </div>
         </section>
 
@@ -553,54 +651,6 @@
                     <button type="submit" class="px-5 py-2 rounded-2xl bg-neonGreen text-deepSlate font-bold text-sm shadow-[0_0_15px_rgba(0,230,118,0.4)]">Simpan Modal</button>
                 </div>
             </form>
-        </div>
-    </div>
-
-    <!-- MODAL 6: Import / Paste JSON ForexFactory & Tambah News -->
-    <div id="newsImportModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cardSlate border border-emeraldBright/40 rounded-3xl w-full max-w-lg p-5 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h3 class="text-base font-bold text-mint">📥 Import Data ForexFactory (Medium & High)</h3>
-                    <p class="text-xs text-coolSlate mt-0.5">Jika browser memblokir CORS, buka feed JSON lalu salin-tempel ke sini</p>
-                </div>
-                <button onclick="closeModal('newsImportModal')" class="text-coolSlate hover:text-offWhite text-xl">&times;</button>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-                <a href="https://nfs.faireconomy.media/ff_calendar_thisweek.json" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-darkEmerald hover:bg-emeraldBright/30 text-mint border border-emeraldBright/40 font-semibold">1. Buka Feed JSON ForexFactory ↗</a>
-                <label for="newsJsonFileInput" class="px-3 py-1.5 rounded-xl bg-deepSlate hover:bg-slate-800 text-offWhite border border-slate-700 cursor-pointer font-semibold">📂 Upload File .json</label>
-                <input type="file" id="newsJsonFileInput" accept=".json,application/json" class="hidden">
-            </div>
-            <form id="newsImportForm" class="space-y-3">
-                <div>
-                    <label class="text-xs text-coolSlate block mb-1">2. Tempel JSON ForexFactory di sini</label>
-                    <textarea id="newsJsonPaste" rows="4" placeholder='[{"title":"CPI y/y","country":"USD","date":"2026-12-15T08:30:00-05:00","impact":"High","forecast":"0.3%","previous":"0.2%"}]' class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-xs text-offWhite font-mono focus:border-neonGreen focus:outline-none"></textarea>
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('newsImportModal')" class="px-4 py-2 rounded-2xl bg-deepSlate text-coolSlate text-sm">Tutup</button>
-                    <button type="submit" class="px-4 py-2 rounded-2xl bg-neonGreen text-deepSlate font-bold text-sm">Import JSON</button>
-                </div>
-            </form>
-            <div class="pt-3 border-t border-slate-800">
-                <p class="text-xs font-bold text-offWhite mb-2">+ Tambah Jadwal News Manual (Waktu Indonesia)</p>
-                <form id="newsManualForm" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    <select id="manualNewsCurr" class="bg-deepSlate border border-slate-700 rounded-xl px-2 py-1.5 text-xs text-mint font-bold">
-                        <option value="USD">USD</option>
-                        <option value="EUR">EUR</option>
-                        <option value="GBP">GBP</option>
-                        <option value="JPY">JPY</option>
-                        <option value="AUD">AUD</option>
-                        <option value="CAD">CAD</option>
-                    </select>
-                    <select id="manualNewsImpact" class="bg-deepSlate border border-slate-700 rounded-xl px-2 py-1.5 text-xs text-offWhite font-bold">
-                        <option value="High">High Impact</option>
-                        <option value="Medium">Medium Impact</option>
-                    </select>
-                    <input type="time" id="manualNewsTime" required class="bg-deepSlate border border-slate-700 rounded-xl px-2 py-1.5 text-xs text-neonGreen font-mono">
-                    <button type="submit" class="bg-emeraldBright hover:bg-neonGreen text-deepSlate font-bold text-xs rounded-xl px-3 py-1.5">Tambah</button>
-                    <input type="text" id="manualNewsTitle" required placeholder="Judul news (mis. CPI / FOMC / NFP)" class="col-span-2 sm:col-span-4 bg-deepSlate border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-offWhite">
-                </form>
-            </div>
         </div>
     </div>
 
@@ -1197,13 +1247,86 @@
                 return { w, h, rightAxisWidth, bottomAxisHeight, chartW, totalChartH, showRSI, showMACD, subCount, subPaneGap, subPaneH, chartH, opReserveH };
             }
 
+            getChartPalette() {
+                const isLight = document.documentElement.classList.contains('theme-light');
+                if (!isLight) {
+                    return {
+                        isLight: false,
+                        bg: '#0B0F19',
+                        grid: '#1E293B',
+                        vGrid: 'rgba(30, 41, 59, 0.7)',
+                        axisText: '#94A3B8',
+                        timeText: '#64748B',
+                        legendText: '#CBD5E1',
+                        bullCandle: '#00E676',
+                        bearCandle: '#F87171',
+                        liveBullLine: '#6EE7B7',
+                        liveBearLine: '#FCA5A5',
+                        liveBullBg: '#10B981',
+                        liveBearBg: '#EF4444',
+                        liveBadgeText: '#0B0F19',
+                        liveDotBull: 'rgba(0, 230, 118, 0.28)',
+                        liveDotBear: 'rgba(248, 113, 113, 0.28)',
+                        opTagText: '#0B0F19',
+                        slLine: 'rgba(248, 113, 113, 0.72)',
+                        slText: '#F87171',
+                        tpLine: 'rgba(0, 230, 118, 0.72)',
+                        tpText: '#00E676',
+                        subPaneBg: 'rgba(15, 23, 42, 0.55)',
+                        rsiLabel: '#38BDF8',
+                        rsiRefText: '#64748B',
+                        macdLabel: '#22D3EE',
+                        macdZero: 'rgba(148, 163, 184, 0.25)',
+                        crosshair: 'rgba(148, 163, 184, 0.35)',
+                        tooltipBg: 'rgba(15, 23, 42, 0.9)',
+                        tooltipBorder: '#334155',
+                        tooltipBull: '#6EE7B7',
+                        tooltipBear: '#FCA5A5'
+                    };
+                }
+                return {
+                    isLight: true,
+                    bg: '#FFFFFF',
+                    grid: '#E2E8F0',
+                    vGrid: 'rgba(226, 232, 240, 0.85)',
+                    axisText: '#475569',
+                    timeText: '#64748B',
+                    legendText: '#334155',
+                    bullCandle: '#10B981',
+                    bearCandle: '#EF4444',
+                    liveBullLine: '#059669',
+                    liveBearLine: '#DC2626',
+                    liveBullBg: '#059669',
+                    liveBearBg: '#DC2626',
+                    liveBadgeText: '#FFFFFF',
+                    liveDotBull: 'rgba(16, 185, 129, 0.25)',
+                    liveDotBear: 'rgba(239, 68, 68, 0.25)',
+                    opTagText: '#FFFFFF',
+                    slLine: 'rgba(220, 38, 38, 0.65)',
+                    slText: '#DC2626',
+                    tpLine: 'rgba(5, 150, 105, 0.65)',
+                    tpText: '#059669',
+                    subPaneBg: 'rgba(241, 245, 249, 0.75)',
+                    rsiLabel: '#0284C7',
+                    rsiRefText: '#64748B',
+                    macdLabel: '#0891B2',
+                    macdZero: 'rgba(100, 116, 139, 0.30)',
+                    crosshair: 'rgba(71, 85, 105, 0.38)',
+                    tooltipBg: 'rgba(255, 255, 255, 0.96)',
+                    tooltipBorder: '#CBD5E1',
+                    tooltipBull: '#047857',
+                    tooltipBear: '#DC2626'
+                };
+            }
+
             render() {
                 const ctx = this.ctx;
                 const w = this.width;
                 const h = this.height;
                 if (!ctx || !w || !h) return;
+                const pal = this.getChartPalette();
 
-                ctx.fillStyle = '#0B0F19';
+                ctx.fillStyle = pal.bg;
                 ctx.fillRect(0, 0, w, h);
 
                 if (this.candles.length === 0) return;
@@ -1266,10 +1389,10 @@
                 const priceToY = (p) => candleDrawH - ((p - minPrice) / priceRange) * (candleDrawH - 12) - 4;
 
                 // Grid Horizontal & Sumbu Harga Kanan (Main Pane)
-                ctx.strokeStyle = '#1E293B';
+                ctx.strokeStyle = pal.grid;
                 ctx.lineWidth = 1;
                 ctx.font = '11px monospace';
-                ctx.fillStyle = '#94A3B8';
+                ctx.fillStyle = pal.axisText;
 
                 const gridLines = 5;
                 for (let i = 0; i <= gridLines; i++) {
@@ -1293,20 +1416,20 @@
                 slice.forEach((c, idx) => {
                     if (idx % labelEvery === 0) {
                         const xCenter = idx * stepX + stepX / 2;
-                        ctx.strokeStyle = 'rgba(30, 41, 59, 0.7)';
+                        ctx.strokeStyle = pal.vGrid;
                         ctx.beginPath();
                         ctx.moveTo(xCenter, 0);
                         ctx.lineTo(xCenter, totalChartH);
                         ctx.stroke();
 
                         const tStr = this.formatCandleTime(c.time);
-                        ctx.fillStyle = '#64748B';
+                        ctx.fillStyle = pal.timeText;
                         ctx.fillText(tStr, Math.max(4, Math.min(chartW - 36, xCenter - 14)), totalChartH + 16);
                     }
                 });
 
                 // Axis Borders
-                ctx.strokeStyle = '#1E293B';
+                ctx.strokeStyle = pal.grid;
                 ctx.beginPath();
                 ctx.moveTo(chartW, 0);
                 ctx.lineTo(chartW, totalChartH);
@@ -1376,7 +1499,7 @@
                 slice.forEach((c, idx) => {
                     const xCenter = idx * stepX + stepX / 2;
                     const isBull = c.close >= c.open;
-                    const color = isBull ? '#00E676' : '#F87171';
+                    const color = isBull ? pal.bullCandle : pal.bearCandle;
 
                     const yHigh = priceToY(c.high);
                     const yLow = priceToY(c.low);
@@ -1413,7 +1536,7 @@
                         const xCenter = i * stepX + stepX / 2;
                         if (f0 <= s0 && f1 > s1) {
                             const yA = Math.min(candleDrawH - 12, priceToY(slice[i].low) + 12);
-                            ctx.fillStyle = '#00E676';
+                            ctx.fillStyle = pal.bullCandle;
                             ctx.beginPath();
                             ctx.moveTo(xCenter, yA - 7);
                             ctx.lineTo(xCenter - 5, yA + 2);
@@ -1422,7 +1545,7 @@
                             ctx.fill();
                         } else if (f0 >= s0 && f1 < s1) {
                             const yA = Math.max(12, priceToY(slice[i].high) - 12);
-                            ctx.fillStyle = '#F87171';
+                            ctx.fillStyle = pal.bearCandle;
                             ctx.beginPath();
                             ctx.moveTo(xCenter, yA + 7);
                             ctx.lineTo(xCenter - 5, yA - 2);
@@ -1447,7 +1570,7 @@
                         legendItems.forEach(item => {
                             ctx.fillStyle = item.color;
                             ctx.fillRect(lx, 42, 7, 7);
-                            ctx.fillStyle = '#CBD5E1';
+                            ctx.fillStyle = pal.legendText;
                             ctx.fillText(item.text, lx + 10, 49);
                             lx += ctx.measureText(item.text).width + 20;
                         });
@@ -1459,9 +1582,9 @@
                 const yLive = priceToY(lastCandle.close);
                 if (yLive >= 0 && yLive <= chartH) {
                     const isLastBull = lastCandle.close >= lastCandle.open;
-                    const liveColor = isLastBull ? '#00E676' : '#F87171';
+                    const liveColor = isLastBull ? pal.bullCandle : pal.bearCandle;
 
-                    ctx.strokeStyle = isLastBull ? '#6EE7B7' : '#FCA5A5';
+                    ctx.strokeStyle = isLastBull ? pal.liveBullLine : pal.liveBearLine;
                     ctx.lineWidth = 1;
                     ctx.setLineDash([4, 4]);
                     ctx.beginPath();
@@ -1475,7 +1598,7 @@
                         const lastX = (slice.length - 1) * stepX + stepX / 2;
                         ctx.beginPath();
                         ctx.arc(lastX, yLive, this.pulsePhase ? 7 : 5, 0, Math.PI * 2);
-                        ctx.fillStyle = isLastBull ? 'rgba(0, 230, 118, 0.28)' : 'rgba(248, 113, 113, 0.28)';
+                        ctx.fillStyle = isLastBull ? pal.liveDotBull : pal.liveDotBear;
                         ctx.fill();
 
                         ctx.beginPath();
@@ -1484,9 +1607,9 @@
                         ctx.fill();
                     }
 
-                    ctx.fillStyle = isLastBull ? '#10B981' : '#EF4444';
+                    ctx.fillStyle = isLastBull ? pal.liveBullBg : pal.liveBearBg;
                     ctx.fillRect(chartW + 2, Math.max(0, Math.min(chartH - 18, yLive - 9)), rightAxisWidth - 4, 18);
-                    ctx.fillStyle = '#0B0F19';
+                    ctx.fillStyle = pal.liveBadgeText;
                     ctx.font = 'bold 11px monospace';
                     ctx.fillText(lastCandle.close.toFixed(this.decimals), chartW + 5, Math.max(13, Math.min(chartH - 5, yLive + 4)));
                 }
@@ -1495,7 +1618,7 @@
                 this.activePositions.forEach((pos, idx) => {
                     const yEntry = priceToY(pos.entry);
                     if (yEntry >= 0 && yEntry <= candleDrawH) {
-                        const lineColor = pos.pips >= 0 ? '#00E676' : '#F87171';
+                        const lineColor = pos.pips >= 0 ? pal.tpText : pal.slText;
                         ctx.strokeStyle = lineColor;
                         ctx.lineWidth = 1.5;
                         ctx.setLineDash([6, 4]);
@@ -1510,14 +1633,14 @@
                         const tagW = ctx.measureText(tag).width + 8;
                         ctx.fillStyle = lineColor;
                         ctx.fillRect(80, Math.max(4, yEntry - 13), tagW, 13);
-                        ctx.fillStyle = '#0B0F19';
+                        ctx.fillStyle = pal.opTagText;
                         ctx.fillText(tag, 84, Math.max(13, yEntry - 3));
                     }
 
                     if (Number.isFinite(pos.stopLoss)) {
                         const ySl = priceToY(pos.stopLoss);
                         if (ySl >= 0 && ySl <= candleDrawH) {
-                            ctx.strokeStyle = 'rgba(248, 113, 113, 0.72)';
+                            ctx.strokeStyle = pal.slLine;
                             ctx.lineWidth = 1;
                             ctx.setLineDash([2, 4]);
                             ctx.beginPath();
@@ -1526,7 +1649,7 @@
                             ctx.stroke();
                             ctx.setLineDash([]);
                             ctx.font = 'bold 9px monospace';
-                            ctx.fillStyle = '#F87171';
+                            ctx.fillStyle = pal.slText;
                             ctx.fillText(`#${idx + 1} SL`, chartW - 42, Math.max(11, ySl - 3));
                         }
                     }
@@ -1534,7 +1657,7 @@
                     if (Number.isFinite(pos.takeProfit)) {
                         const yTp = priceToY(pos.takeProfit);
                         if (yTp >= 0 && yTp <= candleDrawH) {
-                            ctx.strokeStyle = 'rgba(0, 230, 118, 0.72)';
+                            ctx.strokeStyle = pal.tpLine;
                             ctx.lineWidth = 1;
                             ctx.setLineDash([2, 4]);
                             ctx.beginPath();
@@ -1543,7 +1666,7 @@
                             ctx.stroke();
                             ctx.setLineDash([]);
                             ctx.font = 'bold 9px monospace';
-                            ctx.fillStyle = '#00E676';
+                            ctx.fillStyle = pal.tpText;
                             ctx.fillText(`#${idx + 1} TP`, chartW - 42, Math.max(11, yTp - 3));
                         }
                     }
@@ -1557,9 +1680,9 @@
                     const bot = top + subPaneH;
                     const rsiToY = (v) => bot - ((Math.max(0, Math.min(100, v)) / 100) * (subPaneH - 12)) - 4;
 
-                    ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+                    ctx.fillStyle = pal.subPaneBg;
                     ctx.fillRect(0, top, chartW, subPaneH);
-                    ctx.strokeStyle = '#1E293B';
+                    ctx.strokeStyle = pal.grid;
                     ctx.beginPath();
                     ctx.moveTo(0, top);
                     ctx.lineTo(w, top);
@@ -1575,18 +1698,18 @@
                     ctx.setLineDash([]);
 
                     ctx.font = '10px monospace';
-                    ctx.fillStyle = '#64748B';
+                    ctx.fillStyle = pal.rsiRefText;
                     ctx.fillText('70', chartW + 6, y70 + 3);
                     ctx.fillText('30', chartW + 6, y30 + 3);
 
-                    this.drawSeriesLine(ctx, ind.rsi, startIdx, slice.length, stepX, rsiToY, '#38BDF8', 1.5);
+                    this.drawSeriesLine(ctx, ind.rsi, startIdx, slice.length, stepX, rsiToY, pal.rsiLabel, 1.5);
 
                     const lastRsi = ind.rsi[endIdx - 1];
                     ctx.font = 'bold 10px monospace';
-                    ctx.fillStyle = '#38BDF8';
+                    ctx.fillStyle = pal.rsiLabel;
                     ctx.fillText(`RSI(${ind.params.rsiPeriod}): ${lastRsi !== null ? lastRsi.toFixed(1) : '-'}`, 10, top + 12);
                     if (lastRsi !== null) {
-                        ctx.fillStyle = lastRsi > 65 ? '#F87171' : (lastRsi < 35 ? '#00E676' : '#38BDF8');
+                        ctx.fillStyle = lastRsi > 65 ? pal.slText : (lastRsi < 35 ? pal.tpText : pal.rsiLabel);
                         ctx.fillText(lastRsi.toFixed(1), chartW + 6, Math.min(bot - 2, Math.max(top + 10, rsiToY(lastRsi) + 3)));
                     }
                     nextPaneTop += subPaneH + subPaneGap;
@@ -1610,16 +1733,16 @@
                     const mAbs = Math.max(Math.abs(mMin), Math.abs(mMax)) * 1.15 || 0.001;
                     const macdToY = (v) => top + 10 + ((mAbs - v) / (2 * mAbs)) * (subPaneH - 16);
 
-                    ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+                    ctx.fillStyle = pal.subPaneBg;
                     ctx.fillRect(0, top, chartW, subPaneH);
-                    ctx.strokeStyle = '#1E293B';
+                    ctx.strokeStyle = pal.grid;
                     ctx.beginPath();
                     ctx.moveTo(0, top);
                     ctx.lineTo(w, top);
                     ctx.stroke();
 
                     const yZero = macdToY(0);
-                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                    ctx.strokeStyle = pal.macdZero;
                     ctx.beginPath(); ctx.moveTo(0, yZero); ctx.lineTo(chartW, yZero); ctx.stroke();
 
                     // Histogram Bars
@@ -1633,16 +1756,16 @@
                         ctx.fillRect(xC - barW / 2, Math.min(yZero, yV), barW, Math.max(1, Math.abs(yV - yZero)));
                     }
 
-                    this.drawSeriesLine(ctx, macdLine, startIdx, slice.length, stepX, macdToY, '#22D3EE', 1.4);
-                    this.drawSeriesLine(ctx, signalLine, startIdx, slice.length, stepX, macdToY, '#FBBF24', 1.2);
+                    this.drawSeriesLine(ctx, macdLine, startIdx, slice.length, stepX, macdToY, pal.macdLabel, 1.4);
+                    this.drawSeriesLine(ctx, signalLine, startIdx, slice.length, stepX, macdToY, '#F59E0B', 1.2);
 
                     const lastMacd = macdLine[endIdx - 1];
                     const lastHist = hist[endIdx - 1];
                     ctx.font = 'bold 10px monospace';
-                    ctx.fillStyle = '#22D3EE';
+                    ctx.fillStyle = pal.macdLabel;
                     ctx.fillText(`MACD(${ind.params.macdFast},${ind.params.macdSlow}) H:${lastHist !== null ? lastHist.toFixed(5) : '-'}`, 10, top + 12);
                     if (lastMacd !== null) {
-                        ctx.fillStyle = lastMacd >= 0 ? '#00E676' : '#F87171';
+                        ctx.fillStyle = lastMacd >= 0 ? pal.tpText : pal.slText;
                         ctx.fillText(lastMacd.toFixed(4), chartW + 6, Math.min(bot - 2, Math.max(top + 10, yZero + 3)));
                     }
                 }
@@ -1651,7 +1774,7 @@
                 if (this.hoverPos && this.hoverPos.x < chartW && this.hoverPos.y < totalChartH) {
                     const hx = this.hoverPos.x;
                     const hy = this.hoverPos.y;
-                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+                    ctx.strokeStyle = pal.crosshair;
                     ctx.lineWidth = 1;
                     ctx.setLineDash([3, 3]);
                     ctx.beginPath();
@@ -1672,11 +1795,11 @@
                         }
                         ctx.font = '10px monospace';
                         const tw = ctx.measureText(info).width + 14;
-                        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                        ctx.fillStyle = pal.tooltipBg;
                         ctx.fillRect(12, 56, tw, 20);
-                        ctx.strokeStyle = '#334155';
+                        ctx.strokeStyle = pal.tooltipBorder;
                         ctx.strokeRect(12, 56, tw, 20);
-                        ctx.fillStyle = hc.close >= hc.open ? '#6EE7B7' : '#FCA5A5';
+                        ctx.fillStyle = hc.close >= hc.open ? pal.tooltipBull : pal.tooltipBear;
                         ctx.fillText(info, 19, 69);
                     }
                 }
@@ -1777,303 +1900,6 @@
             if (withSign) return `${num >= 0 ? '+' : '-'}Rp ${absStr}`;
             return `${num < 0 ? '-' : ''}Rp ${absStr}`;
         }
-
-        function escapeHtml(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        // NEWS MARKET ENGINE (ForexFactory Medium & High Impact -> Waktu Indonesia)
-        const NewsMarket = {
-            CACHE_KEY: 'emeraldfx_ff_news_cache',
-            FEED_URL: 'https://nfs.faireconomy.media/ff_calendar_thisweek.json',
-            events: [],
-            status: 'loading', // 'live' | 'cached' | 'error' | 'loading'
-            sourceNote: '',
-            filterActivePair: true,
-            highOnly: false,
-            tzOffset: 7,
-
-            getTzLabel() {
-                return this.tzOffset === 8 ? 'WITA' : (this.tzOffset === 9 ? 'WIT' : 'WIB');
-            },
-
-            getPairCurrencies(pair) {
-                const parts = String(pair || 'EUR/USD').split('/');
-                const out = new Set();
-                parts.forEach(p => {
-                    if (p === 'XAU' || p === 'BTC' || p === 'ETH') out.add('USD');
-                    else if (p) out.add(p);
-                });
-                return Array.from(out);
-            },
-
-            formatIndoTime(isoStr) {
-                const ts = Date.parse(isoStr);
-                if (!Number.isFinite(ts)) return { ts: 0, dateStr: '-', timeStr: '-', fullStr: '-' };
-                const shifted = new Date(ts + this.tzOffset * 3600000);
-                const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-                const dName = days[shifted.getUTCDay()];
-                const dNum = shifted.getUTCDate();
-                const mName = months[shifted.getUTCMonth()];
-                const hh = String(shifted.getUTCHours()).padStart(2, '0');
-                const mm = String(shifted.getUTCMinutes()).padStart(2, '0');
-                const tz = this.getTzLabel();
-                return {
-                    ts,
-                    dateStr: `${dName}, ${dNum} ${mName}`,
-                    timeStr: `${hh}:${mm} ${tz}`,
-                    fullStr: `${dName} ${dNum} ${mName} • ${hh}:${mm} ${tz}`
-                };
-            },
-
-            formatRelative(ts) {
-                if (!ts) return '';
-                const diffMin = Math.round((ts - Date.now()) / 60000);
-                if (diffMin < -60) return `${Math.abs(Math.round(diffMin / 60))}j lalu`;
-                if (diffMin < 0) return `${Math.abs(diffMin)}m lalu`;
-                if (diffMin === 0) return 'Sedang rilis';
-                if (diffMin < 60) return `${diffMin}m lagi`;
-                const h = Math.floor(diffMin / 60);
-                const m = diffMin % 60;
-                return m > 0 ? `${h}j ${m}m lagi` : `${h}j lagi`;
-            },
-
-            normalizeEvents(data) {
-                if (!Array.isArray(data)) return [];
-                return data
-                    .filter(ev => ev && (ev.impact === 'High' || ev.impact === 'Medium') && ev.date)
-                    .map(ev => ({
-                        title: String(ev.title || ''),
-                        country: String(ev.country || ev.currency || '').toUpperCase(),
-                        date: String(ev.date),
-                        ts: Date.parse(ev.date) || 0,
-                        impact: ev.impact,
-                        forecast: String(ev.forecast || ''),
-                        previous: String(ev.previous || '')
-                    }))
-                    .filter(ev => ev.ts > 0)
-                    .sort((a, b) => a.ts - b.ts);
-            },
-
-            importRawJson(jsonText, label = 'ForexFactory JSON') {
-                const parsed = JSON.parse(jsonText);
-                const list = this.normalizeEvents(parsed);
-                if (list.length === 0) throw new Error('Tidak ditemukan event Medium/High Impact yang valid.');
-                this.events = list;
-                this.status = 'live';
-                this.sourceNote = label;
-                SafeStorage.set(this.CACHE_KEY, JSON.stringify({ savedAt: Date.now(), events: list }));
-                this.render();
-                return list.length;
-            },
-
-            addManualEvent(country, impact, timeHHMM, title) {
-                const parts = String(timeHHMM).split(':');
-                if (parts.length < 2) return;
-                const hh = parseInt(parts[0], 10);
-                const mm = parseInt(parts[1], 10);
-                const nowShifted = new Date(Date.now() + this.tzOffset * 3600000);
-                const y = nowShifted.getUTCFullYear();
-                const m = String(nowShifted.getUTCMonth() + 1).padStart(2, '0');
-                const d = String(nowShifted.getUTCDate()).padStart(2, '0');
-                const sign = this.tzOffset >= 0 ? '+' : '-';
-                const offStr = `${sign}${String(Math.abs(this.tzOffset)).padStart(2, '0')}:00`;
-                const iso = `${y}-${m}-${d}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00${offStr}`;
-                const ev = {
-                    title: String(title).trim(),
-                    country: String(country).toUpperCase(),
-                    date: iso,
-                    ts: Date.parse(iso),
-                    impact,
-                    forecast: '',
-                    previous: ''
-                };
-                this.events = [...this.events, ev].sort((a, b) => a.ts - b.ts);
-                this.status = 'live';
-                this.sourceNote = 'Manual / ForexFactory';
-                SafeStorage.set(this.CACHE_KEY, JSON.stringify({ savedAt: Date.now(), events: this.events }));
-                this.render();
-            },
-
-            async fetchFeed() {
-                this.status = 'loading';
-                this.render();
-
-                const endpoints = [
-                    { url: this.FEED_URL, label: 'forexfactory.com', wrap: false },
-                    { url: `https://corsproxy.io/?url=${encodeURIComponent(this.FEED_URL)}`, label: 'forexfactory.com (via mirror)', wrap: false },
-                    { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(this.FEED_URL)}`, label: 'forexfactory.com (via mirror)', wrap: false },
-                    { url: `https://api.allorigins.win/get?url=${encodeURIComponent(this.FEED_URL)}`, label: 'forexfactory.com (via mirror)', wrap: true },
-                    { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(this.FEED_URL)}`, label: 'forexfactory.com (via mirror)', wrap: false }
-                ];
-
-                for (const ep of endpoints) {
-                    try {
-                        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                        const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
-                        const res = await fetch(ep.url, { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' });
-                        if (timer) clearTimeout(timer);
-                        if (!res.ok) continue;
-                        const raw = await res.json();
-                        const data = ep.wrap && raw && typeof raw.contents === 'string' ? JSON.parse(raw.contents) : raw;
-                        const filtered = this.normalizeEvents(data);
-                        if (filtered.length > 0) {
-                            this.events = filtered;
-                            this.status = 'live';
-                            this.sourceNote = ep.label;
-                            SafeStorage.set(this.CACHE_KEY, JSON.stringify({ savedAt: Date.now(), events: filtered }));
-                            this.render();
-                            return;
-                        }
-                    } catch (e) {
-                        // Lanjut ke endpoint berikutnya jika CORS/jaringan gagal
-                    }
-                }
-
-                // Fallback ke cache terakhir jika offline/CORS terblokir
-                const cached = SafeStorage.getJSON(this.CACHE_KEY, null);
-                if (cached && Array.isArray(cached.events) && cached.events.length > 0) {
-                    this.events = cached.events;
-                    this.status = 'cached';
-                    this.sourceNote = 'Cache lokal';
-                    this.render();
-                    return;
-                }
-
-                this.status = 'error';
-                this.sourceNote = 'Gagal koneksi / CORS';
-                this.render();
-            },
-
-            render() {
-                const badgeEl = document.getElementById('newsSourceBadge');
-                const pairBtn = document.getElementById('newsPairFilterBtn');
-                const impactBtn = document.getElementById('newsImpactFilterBtn');
-                const adviceEl = document.getElementById('newsOpAdviceBanner');
-                const listEl = document.getElementById('newsListContainer');
-                if (!badgeEl || !adviceEl || !listEl) return;
-
-                const tzLabel = this.getTzLabel();
-                if (this.status === 'loading') {
-                    badgeEl.textContent = `Memuat forexfactory...`;
-                    badgeEl.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-deepSlate text-mint border border-slate-700';
-                } else if (this.status === 'live') {
-                    badgeEl.textContent = `LIVE • ${tzLabel}`;
-                    badgeEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-neonGreen/15 text-neonGreen border border-neonGreen/40';
-                } else if (this.status === 'cached') {
-                    badgeEl.textContent = `CACHE • ${tzLabel}`;
-                    badgeEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40';
-                } else {
-                    badgeEl.textContent = `OFFLINE / CORS`;
-                    badgeEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-coral/15 text-coral border border-coral/40';
-                }
-
-                if (pairBtn) {
-                    pairBtn.textContent = this.filterActivePair ? `Pair: ${state.pair}` : 'Semua Mata Uang';
-                    pairBtn.className = this.filterActivePair
-                        ? 'text-[11px] font-bold px-2.5 py-1 rounded-xl bg-darkEmerald text-mint border border-emeraldBright/40 transition'
-                        : 'text-[11px] font-bold px-2.5 py-1 rounded-xl bg-deepSlate text-coolSlate border border-slate-700 transition';
-                }
-                if (impactBtn) {
-                    impactBtn.textContent = this.highOnly ? 'High Only' : 'High + Medium';
-                    impactBtn.className = this.highOnly
-                        ? 'text-[11px] font-bold px-2.5 py-1 rounded-xl bg-coral/20 text-coral border border-coral/40 transition'
-                        : 'text-[11px] font-bold px-2.5 py-1 rounded-xl bg-deepSlate text-offWhite border border-slate-700 transition';
-                }
-
-                if (this.status === 'loading' && this.events.length === 0) {
-                    adviceEl.innerHTML = `<span class="text-mint">Mengambil jadwal Medium & High Impact dari forexfactory.com...</span>`;
-                    listEl.innerHTML = `<div class="text-xs text-coolSlate py-3 text-center">Memuat data kalender ekonomi...</div>`;
-                    return;
-                }
-
-                if (this.status === 'error' && this.events.length === 0) {
-                    adviceEl.innerHTML = `<span class="text-coral font-semibold">⚠️ Feed langsung forexfactory.com diblokir CORS browser / offline. Gunakan tombol <b>📥 Import</b> untuk tempel JSON ForexFactory atau tambah jadwal manual.</span><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer" class="text-mint underline font-semibold">Buka ForexFactory ↗</a>`;
-                    listEl.innerHTML = `<div class="text-xs text-coolSlate py-3 text-center">Klik <b>🔄</b> untuk coba ulang atau <b>📥 Import</b> untuk memasukkan jadwal news Medium/High Impact.</div>`;
-                    return;
-                }
-
-                const now = Date.now();
-                const pairCurrencies = this.getPairCurrencies(state.pair);
-
-                // Analisa kapan OP yang tepat berdasarkan news pair aktif dalam -20 menit s/d +60 menit
-                const relevantNear = this.events.filter(ev => {
-                    const diffMin = (ev.ts - now) / 60000;
-                    return pairCurrencies.includes(ev.country) && diffMin >= -20 && diffMin <= 60;
-                });
-                const highNear = relevantNear.find(ev => ev.impact === 'High');
-                const medNear = relevantNear.find(ev => ev.impact === 'Medium');
-
-                if (highNear) {
-                    const tInfo = this.formatIndoTime(highNear.date);
-                    const rel = this.formatRelative(highNear.ts);
-                    adviceEl.className = 'bg-coral/10 border border-coral/40 rounded-2xl px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2';
-                    adviceEl.innerHTML = `<span class="text-coral font-bold">⚠️ WASPADA HIGH IMPACT (${escapeHtml(state.pair)}): ${escapeHtml(highNear.country)} ${escapeHtml(highNear.title)} pukul ${escapeHtml(tInfo.timeStr)} (${escapeHtml(rel)}) — hindari OP terburu-buru / perlebar SL.</span>`;
-                } else if (medNear) {
-                    const tInfo = this.formatIndoTime(medNear.date);
-                    const rel = this.formatRelative(medNear.ts);
-                    adviceEl.className = 'bg-amber-500/10 border border-amber-500/40 rounded-2xl px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2';
-                    adviceEl.innerHTML = `<span class="text-amber-300 font-bold">⚡ NEWS MEDIUM (${escapeHtml(state.pair)}): ${escapeHtml(medNear.country)} ${escapeHtml(medNear.title)} pukul ${escapeHtml(tInfo.timeStr)} (${escapeHtml(rel)}) — perhatikan potensi spike.</span>`;
-                } else {
-                    const nextEv = this.events.find(ev => pairCurrencies.includes(ev.country) && ev.ts > now);
-                    const nextInfo = nextEv
-                        ? `News terdekat: ${escapeHtml(nextEv.country)} ${escapeHtml(nextEv.title)} (${escapeHtml(this.formatIndoTime(nextEv.date).fullStr)})`
-                        : `Tidak ada news Medium/High tersisa minggu ini untuk ${escapeHtml(state.pair)}`;
-                    adviceEl.className = 'bg-emeraldBright/10 border border-emeraldBright/30 rounded-2xl px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2';
-                    adviceEl.innerHTML = `<span class="text-neonGreen font-bold">✅ AMAN UNTUK OP TEKNIKAL (${escapeHtml(state.pair)}): Tidak ada news High/Medium dalam 60 menit ke depan.</span><span class="text-coolSlate text-[11px]">${nextInfo}</span>`;
-                }
-
-                // Filter list untuk ditampilkan
-                let visible = this.events.filter(ev => {
-                    if (this.highOnly && ev.impact !== 'High') return false;
-                    if (this.filterActivePair && !pairCurrencies.includes(ev.country)) return false;
-                    return true;
-                });
-
-                // Prioritaskan event yang akan datang (atau maksimal 3 jam terakhir) agar langsung terlihat relevan
-                const upcoming = visible.filter(ev => ev.ts >= now - 3 * 3600000);
-                const listToShow = (upcoming.length > 0 ? upcoming : visible.slice(-12)).slice(0, 25);
-
-                if (listToShow.length === 0) {
-                    listEl.innerHTML = `<div class="text-xs text-coolSlate py-3 text-center">Tidak ada news ${this.highOnly ? 'High' : 'Medium/High'} Impact untuk filter ${escapeHtml(this.filterActivePair ? state.pair : 'Semua Mata Uang')} minggu ini.</div>`;
-                    return;
-                }
-
-                listEl.innerHTML = listToShow.map(ev => {
-                    const t = this.formatIndoTime(ev.date);
-                    const rel = this.formatRelative(ev.ts);
-                    const isPast = ev.ts < now - 5 * 60000;
-                    const isSoon = ev.ts >= now - 5 * 60000 && ev.ts <= now + 60 * 60000;
-                    const impBadge = ev.impact === 'High'
-                        ? '<span class="px-1.5 py-0.5 rounded bg-coral/20 text-coral border border-coral/40 text-[10px] font-bold">HIGH</span>'
-                        : '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">MED</span>';
-                    const timeCls = isSoon ? 'text-neonGreen font-bold' : (isPast ? 'text-coolSlate' : 'text-mint');
-                    const metaBits = [];
-                    if (ev.forecast) metaBits.push(`Fcst: ${escapeHtml(ev.forecast)}`);
-                    if (ev.previous) metaBits.push(`Prev: ${escapeHtml(ev.previous)}`);
-
-                    return `
-                    <div class="flex flex-wrap items-center justify-between gap-2 bg-deepSlate/80 border ${isSoon ? 'border-emeraldBright/40' : 'border-slate-800'} rounded-2xl px-3 py-2 text-xs ${isPast ? 'opacity-65' : ''}">
-                        <div class="flex items-center gap-2 min-w-0">
-                            ${impBadge}
-                            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-offWhite font-mono font-bold text-[10px]">${escapeHtml(ev.country)}</span>
-                            <span class="font-semibold text-offWhite truncate">${escapeHtml(ev.title)}</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 shrink-0 font-mono text-[11px]">
-                            ${metaBits.length ? `<span class="text-coolSlate hidden sm:inline">${metaBits.join(' | ')}</span>` : ''}
-                            <span class="${timeCls}">${escapeHtml(t.fullStr)}</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800/90 text-coolSlate">${escapeHtml(rel)}</span>
-                        </div>
-                    </div>`;
-                }).join('');
-            }
-        };
 
         function updateTimerAndCandleShift() {
             const intervalSec = TF_SECONDS[state.timeframe];
@@ -2554,7 +2380,6 @@
             state.candles = getOrCreateCandles(state.pair, state.timeframe);
             chart.autoFocus();
             refreshUI();
-            NewsMarket.render();
         });
 
         document.querySelectorAll('.tf-btn').forEach(btn => {
@@ -2767,75 +2592,63 @@
             refreshUI();
         });
 
-        document.getElementById('newsPairFilterBtn').addEventListener('click', () => {
-            NewsMarket.filterActivePair = !NewsMarket.filterActivePair;
-            NewsMarket.render();
-        });
-        document.getElementById('newsImpactFilterBtn').addEventListener('click', () => {
-            NewsMarket.highOnly = !NewsMarket.highOnly;
-            NewsMarket.render();
-        });
-        document.getElementById('newsTzSelect').addEventListener('change', (e) => {
-            NewsMarket.tzOffset = parseInt(e.target.value) || 7;
-            NewsMarket.render();
-        });
-        document.getElementById('btnRefreshNews').addEventListener('click', () => {
-            NewsMarket.fetchFeed();
-        });
-        document.getElementById('btnOpenNewsImport').addEventListener('click', () => {
-            const nowShifted = new Date(Date.now() + NewsMarket.tzOffset * 3600000 + 15 * 60000);
-            const hh = String(nowShifted.getUTCHours()).padStart(2, '0');
-            const mm = String(nowShifted.getUTCMinutes()).padStart(2, '0');
-            document.getElementById('manualNewsTime').value = `${hh}:${mm}`;
-            document.getElementById('newsImportModal').classList.remove('hidden');
-        });
-        document.getElementById('newsJsonFileInput').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (evt) => {
-                try {
-                    NewsMarket.importRawJson(evt.target.result, file.name);
-                    closeModal('newsImportModal');
-                } catch (err) {
-                    alert('Format JSON ForexFactory tidak valid: ' + err.message);
+        // Theme Switcher (ON = Original Dark Emerald, OFF = Clean Soft White)
+        const ThemeManager = {
+            KEY: 'emeraldfx_theme_mode',
+            isOriginalDark() {
+                return SafeStorage.get(this.KEY) !== 'light';
+            },
+            apply(isOn) {
+                const root = document.documentElement;
+                if (isOn) {
+                    root.classList.add('dark');
+                    root.classList.remove('theme-light');
+                } else {
+                    root.classList.remove('dark');
+                    root.classList.add('theme-light');
                 }
-            };
-            reader.readAsText(file);
-        });
-        document.getElementById('newsImportForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            try {
-                NewsMarket.importRawJson(document.getElementById('newsJsonPaste').value, 'ForexFactory JSON');
-                closeModal('newsImportModal');
-            } catch (err) {
-                alert('Format JSON tidak valid: ' + err.message);
+                SafeStorage.set(this.KEY, isOn ? 'dark' : 'light');
+
+                const btn = document.getElementById('themeSwitchBtn');
+                const track = document.getElementById('themeSwitchTrack');
+                const thumb = document.getElementById('themeSwitchThumb');
+                const stateEl = document.getElementById('themeSwitchState');
+                if (btn && track && thumb && stateEl) {
+                    btn.setAttribute('aria-checked', isOn ? 'true' : 'false');
+                    if (isOn) {
+                        track.className = 'w-10 h-5 rounded-full bg-neonGreen/25 border border-neonGreen/60 p-0.5 flex items-center justify-end transition-all';
+                        thumb.className = 'w-3.5 h-3.5 rounded-full bg-neonGreen shadow-sm transition-all';
+                        stateEl.textContent = 'ON';
+                        stateEl.className = 'text-[10px] font-mono font-extrabold text-neonGreen min-w-[22px] text-center';
+                    } else {
+                        track.className = 'w-10 h-5 rounded-full bg-slate-200 border border-slate-300 p-0.5 flex items-center justify-start transition-all';
+                        thumb.className = 'w-3.5 h-3.5 rounded-full bg-white border border-slate-300 shadow-sm transition-all';
+                        stateEl.textContent = 'OFF';
+                        stateEl.className = 'text-[10px] font-mono font-extrabold text-coolSlate min-w-[22px] text-center';
+                    }
+                }
+                if (typeof chart !== 'undefined' && chart) {
+                    chart.render();
+                }
+            },
+            toggle() {
+                this.apply(!this.isOriginalDark());
+            },
+            init() {
+                this.apply(this.isOriginalDark());
+                const btn = document.getElementById('themeSwitchBtn');
+                if (btn) btn.addEventListener('click', () => this.toggle());
             }
-        });
-        document.getElementById('newsManualForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            NewsMarket.addManualEvent(
-                document.getElementById('manualNewsCurr').value,
-                document.getElementById('manualNewsImpact').value,
-                document.getElementById('manualNewsTime').value,
-                document.getElementById('manualNewsTitle').value
-            );
-            document.getElementById('manualNewsTitle').value = '';
-            closeModal('newsImportModal');
-        });
-        document.getElementById('toggleNewsPanel').addEventListener('change', (e) => {
-            document.getElementById('newsBodyWrapper').classList.toggle('hidden', !e.target.checked);
-        });
+        };
 
         // Start Engine
+        ThemeManager.init();
         state.candles = getOrCreateCandles(state.pair, state.timeframe);
         updateTimerAndCandleShift();
         refreshUI();
-        NewsMarket.fetchFeed();
         setTimeout(() => chart.resize(), 150);
         setInterval(updateTimerAndCandleShift, 1000);
         setInterval(simulateLiveTick, 700);
-        setInterval(() => NewsMarket.render(), 30000);
     })();
     </script>
 </body>
