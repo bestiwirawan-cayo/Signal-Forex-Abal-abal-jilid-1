@@ -267,10 +267,15 @@
                         <span class="text-[11px] text-coolSlate block">Candle Countdown</span>
                         <span id="countdownDisplay" class="text-lg sm:text-xl font-mono font-bold text-neonGreen">00:00</span>
                     </div>
-                    <button id="btnCountdownAlarm" type="button" title="Alarm 5 detik sebelum candle habis (Klik untuk Aktif/Mute suara)" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-cardSlate/80 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 transition cursor-pointer select-none">
-                        <span id="countdownBellIcon" class="inline-block text-sm leading-none">🔔</span>
-                        <span id="countdownAlarmBadge" class="text-[10px] font-mono font-bold text-coolSlate">5s</span>
-                    </button>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button id="btnCountdownAlarm" type="button" title="Alarm sebelum candle habis (Klik untuk Aktif/Mute suara)" class="px-2.5 py-1.5 rounded-xl bg-cardSlate/80 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 transition cursor-pointer select-none">
+                            <span id="countdownBellIcon" class="inline-block text-sm leading-none">🔔</span>
+                            <span id="countdownAlarmBadge" class="text-[10px] font-mono font-bold text-coolSlate">5s</span>
+                        </button>
+                        <button id="btnEditCountdownAlarm" type="button" title="Edit Waktu Alarm (5s, 10s, 15s)" class="px-2 py-1.5 rounded-xl bg-cardSlate/80 hover:bg-slate-700 border border-slate-700 text-xs text-coolSlate hover:text-mint transition cursor-pointer select-none">
+                            ⚙️
+                        </button>
+                    </div>
                 </div>
                 <div class="bg-deepSlate/60 rounded-2xl p-2.5 px-3.5">
                     <span class="text-[11px] text-coolSlate block">Market Bias & Confluence</span>
@@ -670,6 +675,52 @@
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('walletModal')" class="px-4 py-2 rounded-2xl bg-deepSlate text-coolSlate text-sm">Batal</button>
                     <button type="submit" class="px-5 py-2 rounded-2xl bg-neonGreen text-deepSlate font-bold text-sm shadow-[0_0_15px_rgba(0,230,118,0.4)]">Simpan Modal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 6: Editor Alarm Lonceng Candle Countdown -->
+    <div id="alarmModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cardSlate border border-emeraldBright/40 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-mint">🔔 Editor Alarm Lonceng</h3>
+                    <p class="text-xs text-coolSlate mt-0.5">Pilih waktu peringatan sebelum candle habis</p>
+                </div>
+                <button onclick="closeModal('alarmModal')" class="text-coolSlate hover:text-offWhite text-xl">&times;</button>
+            </div>
+            <form id="alarmForm" class="space-y-4">
+                <input type="hidden" id="alarmSelectedSec" value="5">
+                <div>
+                    <label class="text-xs text-coolSlate block mb-2">Durasi Peringatan</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-alarm-sec="5" class="alarm-sec-opt py-2.5 px-2 rounded-2xl border text-center transition cursor-pointer">
+                            <span class="block text-sm font-mono font-extrabold">5s</span>
+                            <span class="block text-[10px] opacity-80">5 Detik</span>
+                        </button>
+                        <button type="button" data-alarm-sec="10" class="alarm-sec-opt py-2.5 px-2 rounded-2xl border text-center transition cursor-pointer">
+                            <span class="block text-sm font-mono font-extrabold">10s</span>
+                            <span class="block text-[10px] opacity-80">10 Detik</span>
+                        </button>
+                        <button type="button" data-alarm-sec="15" class="alarm-sec-opt py-2.5 px-2 rounded-2xl border text-center transition cursor-pointer">
+                            <span class="block text-sm font-mono font-extrabold">15s</span>
+                            <span class="block text-[10px] opacity-80">15 Detik</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-deepSlate rounded-2xl p-3 border border-slate-800 flex items-center justify-between gap-2">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="alarmSoundToggleInput" checked class="accent-neonGreen w-4 h-4 cursor-pointer">
+                        <span class="text-xs font-semibold text-offWhite">Aktifkan Suara Alarm</span>
+                    </label>
+                    <button type="button" id="btnTestAlarmSound" class="px-2.5 py-1 rounded-xl bg-darkEmerald hover:bg-emeraldBright/30 text-mint border border-emeraldBright/40 text-[11px] font-bold transition cursor-pointer">
+                        🔊 Tes
+                    </button>
+                </div>
+                <div class="pt-1 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('alarmModal')" class="px-4 py-2 rounded-2xl bg-deepSlate text-coolSlate text-sm">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl bg-neonGreen text-deepSlate font-bold text-sm shadow-[0_0_15px_rgba(0,230,118,0.4)]">Simpan Alarm</button>
                 </div>
             </form>
         </div>
@@ -1924,10 +1975,21 @@
 
         const CandleAlarm = {
             KEY: 'emeraldfx_countdown_alarm',
+            SEC_KEY: 'emeraldfx_countdown_alarm_sec',
+            ALLOWED_SECS: [5, 10, 15],
             audioCtx: null,
             lastPingKey: '',
             isSoundEnabled() {
                 return SafeStorage.get(this.KEY) !== 'off';
+            },
+            getThresholdSec() {
+                const val = parseInt(SafeStorage.get(this.SEC_KEY), 10);
+                return this.ALLOWED_SECS.includes(val) ? val : 5;
+            },
+            setThresholdSec(sec) {
+                const next = this.ALLOWED_SECS.includes(sec) ? sec : 5;
+                SafeStorage.set(this.SEC_KEY, String(next));
+                return next;
             },
             unlockAudio() {
                 try {
@@ -1940,8 +2002,8 @@
                     return null;
                 }
             },
-            beep(remaining) {
-                if (!this.isSoundEnabled()) return;
+            beep(remaining, force = false) {
+                if (!force && !this.isSoundEnabled()) return;
                 const ctx = this.unlockAudio();
                 if (!ctx || ctx.state !== 'running') return;
                 try {
@@ -1959,10 +2021,42 @@
                     osc.stop(now + (remaining <= 1 ? 0.24 : 0.14));
                 } catch (e) {}
             },
+            syncModalSelection(selectedSec) {
+                const input = document.getElementById('alarmSelectedSec');
+                if (input) input.value = String(selectedSec);
+                document.querySelectorAll('.alarm-sec-opt').forEach(btn => {
+                    const sec = parseInt(btn.dataset.alarmSec, 10);
+                    const active = sec === selectedSec;
+                    btn.className = active
+                        ? 'alarm-sec-opt py-2.5 px-2 rounded-2xl border text-center transition cursor-pointer bg-neonGreen text-deepSlate border-neonGreen shadow-[0_0_12px_rgba(0,230,118,0.35)]'
+                        : 'alarm-sec-opt py-2.5 px-2 rounded-2xl border text-center transition cursor-pointer bg-deepSlate hover:bg-slate-800 text-offWhite border-slate-700';
+                });
+            },
+            openEditor() {
+                const currentSec = this.getThresholdSec();
+                this.syncModalSelection(currentSec);
+                const soundInput = document.getElementById('alarmSoundToggleInput');
+                if (soundInput) soundInput.checked = this.isSoundEnabled();
+                document.getElementById('alarmModal').classList.remove('hidden');
+            },
+            refreshNow() {
+                const intervalSec = TF_SECONDS[state.timeframe];
+                const nowSec = Math.floor(Date.now() / 1000);
+                const elapsed = nowSec % intervalSec;
+                const remaining = intervalSec - elapsed;
+                const threshold = this.getThresholdSec();
+                const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
+                const secs = (remaining % 60).toString().padStart(2, '0');
+                const chartCd = document.getElementById('chartCountdownBadge');
+                if (chartCd) chartCd.textContent = `${remaining <= threshold ? '🔔' : '⏱'} ${mins}:${secs}`;
+                this.updateUI(remaining, `${state.timeframe}:${nowSec - elapsed}:${remaining}`);
+            },
             updateUI(remaining, periodKey) {
                 const soundOn = this.isSoundEnabled();
-                const isAlert = remaining > 0 && remaining <= 5;
-                const isUrgent = remaining > 0 && remaining <= 2;
+                const threshold = this.getThresholdSec();
+                const urgentCut = Math.min(3, Math.max(2, Math.ceil(threshold / 3)));
+                const isAlert = remaining > 0 && remaining <= threshold;
+                const isUrgent = remaining > 0 && remaining <= urgentCut;
 
                 const card = document.getElementById('countdownCard');
                 const disp = document.getElementById('countdownDisplay');
@@ -1989,9 +2083,10 @@
                 if (btn && bell && badge) {
                     bell.textContent = soundOn ? '🔔' : '🔕';
                     bell.className = isAlert ? 'inline-block text-sm leading-none alarm-ringing' : 'inline-block text-sm leading-none';
+                    btn.title = `Alarm ${threshold} detik sebelum candle habis (Klik untuk Aktif/Mute suara)`;
 
                     if (isAlert) {
-                        btn.className = 'shrink-0 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer select-none border ' + (
+                        btn.className = 'px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer select-none border ' + (
                             isUrgent
                                 ? 'bg-coral/20 border-coral/50 text-coral'
                                 : 'bg-amber-500/20 border-amber-500/40 text-amber-300'
@@ -1999,8 +2094,8 @@
                         badge.textContent = `${remaining}s!`;
                         badge.className = `text-[10px] font-mono font-extrabold ${isUrgent ? 'text-coral' : 'text-amber-300'}`;
                     } else {
-                        btn.className = 'shrink-0 px-2.5 py-1.5 rounded-xl bg-cardSlate/80 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 transition cursor-pointer select-none';
-                        badge.textContent = soundOn ? '5s' : 'MUTE';
+                        btn.className = 'px-2.5 py-1.5 rounded-xl bg-cardSlate/80 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 transition cursor-pointer select-none';
+                        badge.textContent = soundOn ? `${threshold}s` : 'MUTE';
                         badge.className = `text-[10px] font-mono font-bold ${soundOn ? 'text-mint' : 'text-coolSlate'}`;
                     }
                 }
@@ -2020,10 +2115,39 @@
                             this.unlockAudio();
                             this.beep(2);
                         }
-                        const intervalSec = TF_SECONDS[state.timeframe];
-                        const nowSec = Math.floor(Date.now() / 1000);
-                        const remaining = intervalSec - (nowSec % intervalSec);
-                        this.updateUI(remaining, `${state.timeframe}:${nowSec}`);
+                        this.refreshNow();
+                    });
+                }
+                const editBtn = document.getElementById('btnEditCountdownAlarm');
+                if (editBtn) {
+                    editBtn.addEventListener('click', () => this.openEditor());
+                }
+                document.querySelectorAll('.alarm-sec-opt').forEach(optBtn => {
+                    optBtn.addEventListener('click', () => {
+                        const sec = parseInt(optBtn.dataset.alarmSec, 10);
+                        this.syncModalSelection(sec);
+                    });
+                });
+                const testBtn = document.getElementById('btnTestAlarmSound');
+                if (testBtn) {
+                    testBtn.addEventListener('click', () => {
+                        this.unlockAudio();
+                        this.beep(1, true);
+                    });
+                }
+                const form = document.getElementById('alarmForm');
+                if (form) {
+                    form.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const sec = parseInt(document.getElementById('alarmSelectedSec').value, 10);
+                        this.setThresholdSec(sec);
+                        const soundInput = document.getElementById('alarmSoundToggleInput');
+                        const soundOn = soundInput ? soundInput.checked : true;
+                        SafeStorage.set(this.KEY, soundOn ? 'on' : 'off');
+                        if (soundOn) this.unlockAudio();
+                        this.lastPingKey = '';
+                        closeModal('alarmModal');
+                        this.refreshNow();
                     });
                 }
                 document.addEventListener('pointerdown', () => this.unlockAudio(), { once: true });
@@ -2041,7 +2165,7 @@
             const timeStr = `${mins}:${secs}`;
             document.getElementById('countdownDisplay').textContent = timeStr;
             const chartCd = document.getElementById('chartCountdownBadge');
-            if (chartCd) chartCd.textContent = `${remaining <= 5 ? '🔔' : '⏱'} ${timeStr}`;
+            if (chartCd) chartCd.textContent = `${remaining <= CandleAlarm.getThresholdSec() ? '🔔' : '⏱'} ${timeStr}`;
             CandleAlarm.updateUI(remaining, `${state.timeframe}:${nowSec - elapsed}:${remaining}`);
 
             if (state.isCsvMode || state.candles.length === 0) return;
