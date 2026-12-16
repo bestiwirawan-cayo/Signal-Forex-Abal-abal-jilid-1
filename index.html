@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>EmeraldFX Signal & Journal Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         if (window.tailwind) {
@@ -45,6 +48,64 @@
             50% { box-shadow: 0 0 18px rgba(0, 230, 118, 0.75); }
         }
         .neon-active { animation: neonPulse 2s infinite; }
+
+        /* MT4 Standard Margin Calculator & Reference Table (Always Clean Light Mode #FAFAFA / #FFFFFF) */
+        .mt4-light-card {
+            background-color: #FAFAFA;
+            color: #111827;
+            border: 1px solid #E5E7EB;
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+        .mt4-light-panel {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+        }
+        .mt4-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #FFFFFF;
+            color: #111827;
+            font-variant-numeric: tabular-nums;
+        }
+        .mt4-table th, .mt4-table td {
+            border-bottom: 1px solid #E5E7EB;
+            padding: 0.72rem 0.85rem;
+            white-space: nowrap;
+        }
+        .mt4-table thead th {
+            background-color: #F9FAFB;
+            color: #374151;
+            font-weight: 600;
+            font-size: 0.75rem;
+            border-top: 1px solid #E5E7EB;
+        }
+        .mt4-table tbody tr {
+            transition: background-color 140ms ease;
+        }
+        .mt4-table tbody tr:hover {
+            background-color: #F3F4F6;
+        }
+        .mt4-table tbody tr.mt4-row-selected {
+            background-color: #ECFDF5;
+        }
+        .mt4-lev-active-col {
+            background-color: #ECFDF5 !important;
+            color: #065F46 !important;
+        }
+        .mt4-lev-active-th {
+            background-color: #D1FAE5 !important;
+            color: #064E3B !important;
+            border-bottom: 2px solid #10B981 !important;
+        }
+        .mt4-cell-btn {
+            cursor: pointer;
+            transition: background-color 120ms ease, color 120ms ease;
+        }
+        .mt4-cell-btn:hover {
+            background-color: #D1FAE5 !important;
+            color: #064E3B !important;
+        }
 
         /* Theme Mode: Switch ON = Original Dark Emerald, Switch OFF = Soft Clean White GUI */
         html.dark { color-scheme: dark; }
@@ -222,16 +283,42 @@
                     </button>
 
                     <select id="pairSelector" class="bg-deepSlate/90 text-mint font-bold text-sm px-3.5 py-2 rounded-2xl border border-emeraldBright/40 focus:outline-none focus:border-neonGreen cursor-pointer">
-                        <option value="EUR/USD">EUR/USD</option>
-                        <option value="XAU/USD">XAU/USD</option>
-                        <option value="GBP/USD">GBP/USD</option>
-                        <option value="USD/JPY">USD/JPY</option>
-                        <option value="AUD/USD">AUD/USD</option>
-                        <option value="USD/CAD">USD/CAD</option>
-                        <option value="EUR/JPY">EUR/JPY</option>
-                        <option value="GBP/JPY">GBP/JPY</option>
-                        <option value="BTC/USD">BTC/USD</option>
-                        <option value="ETH/USD">ETH/USD</option>
+                        <optgroup label="Forex Majors">
+                            <option value="EUR/USD">EUR/USD</option>
+                            <option value="GBP/USD">GBP/USD</option>
+                            <option value="USD/JPY">USD/JPY</option>
+                            <option value="USD/CHF">USD/CHF</option>
+                            <option value="AUD/USD">AUD/USD</option>
+                            <option value="USD/CAD">USD/CAD</option>
+                            <option value="NZD/USD">NZD/USD</option>
+                        </optgroup>
+                        <optgroup label="Forex Crosses &amp; Asia">
+                            <option value="EUR/JPY">EUR/JPY</option>
+                            <option value="GBP/JPY">GBP/JPY</option>
+                            <option value="EUR/GBP">EUR/GBP</option>
+                            <option value="AUD/JPY">AUD/JPY</option>
+                            <option value="EUR/AUD">EUR/AUD</option>
+                            <option value="GBP/AUD">GBP/AUD</option>
+                            <option value="CHF/JPY">CHF/JPY</option>
+                            <option value="USD/SGD">USD/SGD</option>
+                            <option value="USD/IDR">USD/IDR</option>
+                        </optgroup>
+                        <optgroup label="Gold &amp; Metals">
+                            <option value="XAU/USD">XAU/USD (Gold / USD)</option>
+                            <option value="XAU/EUR">XAU/EUR (Gold / EUR)</option>
+                            <option value="XAU/GBP">XAU/GBP (Gold / GBP)</option>
+                            <option value="XAU/AUD">XAU/AUD (Gold / AUD)</option>
+                            <option value="XAG/USD">XAG/USD (Silver / USD)</option>
+                        </optgroup>
+                        <optgroup label="Oil &amp; Energy">
+                            <option value="WTI/USD">WTI/USD (US Oil)</option>
+                            <option value="BRENT/USD">BRENT/USD (UK Oil)</option>
+                            <option value="NGAS/USD">NGAS/USD (Natural Gas)</option>
+                        </optgroup>
+                        <optgroup label="Crypto">
+                            <option value="BTC/USD">BTC/USD</option>
+                            <option value="ETH/USD">ETH/USD</option>
+                        </optgroup>
                     </select>
 
                     <button id="btnScanTF" class="bg-cardSlate hover:bg-slate-700 text-mint text-xs font-semibold px-3 py-2 rounded-2xl border border-mint/20 transition flex items-center gap-1.5">
@@ -452,6 +539,114 @@
             <div id="indicatorsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </section>
 
+        <!-- MT4 Standard Open Position Margin Calculator & Reference Table (Clean Light Mode) -->
+        <section id="mt4MarginSection" class="mt4-light-card rounded-3xl p-4 sm:p-6 space-y-4 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-200">MT4 STANDARD</span>
+                        <h2 class="text-base sm:text-lg font-bold text-gray-900">Kalkulator &amp; Tabel Referensi Margin Open Position</h2>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Hitung kebutuhan Required Margin, Contract Size, &amp; Nilai per Pip sebelum Open Position. Klik baris atau sel leverage untuk menyalin ke form BUY/SELL.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" id="btnMt4OpenBuy" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        ▲ Open BUY
+                    </button>
+                    <button type="button" id="btnMt4OpenSell" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        ▼ Open SELL
+                    </button>
+                    <button type="button" id="btnToggleMt4Section" role="switch" aria-checked="true" title="Switch ON: Tampilkan Kalkulator & Tabel | Switch OFF: Minimize" class="px-2.5 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 border border-gray-200 flex items-center gap-2 transition cursor-pointer select-none">
+                        <span class="text-[11px] font-bold text-gray-600">Tampilkan</span>
+                        <span id="mt4SwitchTrack" class="w-9 h-5 rounded-full bg-emerald-600 p-0.5 flex items-center justify-end transition-all">
+                            <span class="w-4 h-4 rounded-full bg-white shadow-sm transition-all"></span>
+                        </span>
+                        <span id="mt4SwitchState" class="text-[10px] font-mono font-extrabold text-emerald-700 min-w-[22px] text-center">ON</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mt4MarginBody" class="space-y-4">
+            <!-- Interactive Header Controls -->
+            <div class="mt4-light-panel rounded-2xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                <div>
+                    <label for="mt4PairSelect" class="block text-[11px] font-semibold text-gray-600 uppercase tracking-wider mb-1">Pair Trading</label>
+                    <select id="mt4PairSelect" class="w-full bg-white text-gray-900 text-sm font-semibold rounded-xl border border-gray-300 px-3 py-2 focus:outline-none focus:border-emerald-500 cursor-pointer">
+                        <option value="EUR/USD">EUR/USD</option>
+                        <option value="GBP/USD">GBP/USD</option>
+                        <option value="USD/JPY">USD/JPY</option>
+                        <option value="XAU/USD">XAU/USD (Gold)</option>
+                        <option value="USD/CHF">USD/CHF</option>
+                        <option value="AUD/USD">AUD/USD</option>
+                        <option value="USD/CAD">USD/CAD</option>
+                        <option value="NZD/USD">NZD/USD</option>
+                        <option value="EUR/JPY">EUR/JPY</option>
+                        <option value="GBP/JPY">GBP/JPY</option>
+                        <option value="WTI/USD">WTI/USD (US Oil)</option>
+                        <option value="BRENT/USD">BRENT/USD (UK Oil)</option>
+                        <option value="USD/IDR">USD/IDR</option>
+                    </select>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="mt4PriceInput" class="block text-[11px] font-semibold text-gray-600 uppercase tracking-wider">Harga Kurs Saat Ini</label>
+                        <button type="button" id="btnMt4SyncLive" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 underline cursor-pointer">Sync Live</button>
+                    </div>
+                    <input type="number" id="mt4PriceInput" step="any" min="0.00001" value="1.0800" class="w-full bg-white text-gray-900 text-sm font-semibold rounded-xl border border-gray-300 px-3 py-2 focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div>
+                    <span class="block text-[11px] font-semibold text-gray-600 uppercase tracking-wider mb-1">Tipe Akun</span>
+                    <div class="grid grid-cols-2 gap-1.5 bg-gray-100 p-1 rounded-xl border border-gray-200">
+                        <button type="button" data-mt4-acct="standard" class="mt4-acct-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm border border-emerald-200 cursor-pointer transition">Standard (100k)</button>
+                        <button type="button" data-mt4-acct="cent" class="mt4-acct-btn py-1.5 px-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 cursor-pointer transition">Cent (1k)</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="block text-[11px] font-semibold text-gray-600 uppercase tracking-wider mb-1">Highlight Leverage Aktif</span>
+                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-1 rounded-xl border border-gray-200">
+                        <button type="button" data-mt4-lev="100" class="mt4-lev-btn py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm cursor-pointer transition">1:100</button>
+                        <button type="button" data-mt4-lev="200" class="mt4-lev-btn py-1.5 rounded-lg text-xs font-semibold text-gray-700 hover:bg-white cursor-pointer transition">1:200</button>
+                        <button type="button" data-mt4-lev="500" class="mt4-lev-btn py-1.5 rounded-lg text-xs font-semibold text-gray-700 hover:bg-white cursor-pointer transition">1:500</button>
+                        <button type="button" data-mt4-lev="1000" class="mt4-lev-btn py-1.5 rounded-lg text-xs font-semibold text-gray-700 hover:bg-white cursor-pointer transition">1:1000</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Selection Summary -->
+            <div id="mt4ActiveSummary" class="mt4-light-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-gray-700">
+                    <span>Terpilih: <strong id="mt4SumLot" class="text-gray-900">0.10 Lot</strong> (<span id="mt4SumAcct">Standard</span>)</span>
+                    <span>Kontrak: <strong id="mt4SumContract" class="text-gray-900">€10.000</strong></span>
+                    <span>Pip Value: <strong id="mt4SumPip" class="text-gray-900">$1,00</strong>/pip</span>
+                    <span>Required Margin (<strong id="mt4SumLev">1:100</strong>): <strong id="mt4SumMarginUsd" class="text-emerald-700">$108,00</strong> <span id="mt4SumMarginIdr" class="text-gray-500">(≈ Rp 1.711.800)</span></span>
+                </div>
+                <span id="mt4CopyNotice" class="text-[11px] font-medium text-emerald-700">Siap disalin ke form Open Position</span>
+            </div>
+
+            <!-- 8-Column Reference Table -->
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-xs">
+                <table id="mt4RefTable" class="mt4-table text-xs sm:text-sm">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Ukuran Lot di MT4</th>
+                            <th class="text-left">Jenis Lot</th>
+                            <th id="mt4ContractColHeader" class="text-right">Nilai Kontrak (EUR)</th>
+                            <th class="text-right">Nilai per Pip</th>
+                            <th data-mt4-col="100" class="text-right mt4-lev-active-th">Leverage 1:100<div class="text-[10px] font-normal opacity-80">(Margin 1%)</div></th>
+                            <th data-mt4-col="200" class="text-right">Leverage 1:200<div class="text-[10px] font-normal text-gray-500">(Margin 0,5%)</div></th>
+                            <th data-mt4-col="500" class="text-right">Leverage 1:500<div class="text-[10px] font-normal text-gray-500">(Margin 0,2%)</div></th>
+                            <th data-mt4-col="1000" class="text-right">Leverage 1:1000<div class="text-[10px] font-normal text-gray-500">(Margin 0,1%)</div></th>
+                        </tr>
+                    </thead>
+                    <tbody id="mt4RefTableBody"></tbody>
+                </table>
+            </div>
+            </div>
+        </section>
+
         <!-- Trading Journal & Recapitulation Section -->
         <section class="bg-cardSlate border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -502,29 +697,35 @@
         </section>
     </div>
 
-    <!-- MODAL 1: Open Position Form -->
-    <div id="orderModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cardSlate border border-emeraldBright/40 rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+    <!-- MODAL 1: Open Position Form (MT4 Integrated) -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-cardSlate border border-emeraldBright/40 rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between">
-                <h3 id="orderModalTitle" class="text-lg font-bold text-neonGreen">Open Position - BUY</h3>
-                <button onclick="closeModal('orderModal')" class="text-coolSlate hover:text-offWhite text-xl">&times;</button>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h3 id="orderModalTitle" class="text-lg font-bold text-neonGreen">Open Position - BUY</h3>
+                    <span class="px-2 py-0.5 rounded-lg bg-emeraldBright/15 border border-emeraldBright/30 text-[10px] font-bold text-mint uppercase tracking-wider">MT4 Standard</span>
+                </div>
+                <button type="button" onclick="closeModal('orderModal')" class="text-coolSlate hover:text-offWhite text-xl">&times;</button>
             </div>
-            <form id="orderForm" class="space-y-3">
+            <form id="orderForm" class="space-y-3.5">
                 <input type="hidden" id="orderDirection" value="Buy">
-                <div class="grid grid-cols-2 gap-3">
+                <input type="hidden" id="orderAccountType" value="standard">
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="text-xs text-coolSlate block mb-1">Pair</label>
-                        <input type="text" id="orderPair" readonly class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-mint font-bold">
+                        <select id="orderPair" class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-mint font-bold focus:border-neonGreen focus:outline-none cursor-pointer"></select>
                     </div>
                     <div>
                         <label class="text-xs text-coolSlate block mb-1">Timeframe</label>
                         <input type="text" id="orderTf" readonly class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-offWhite font-bold">
                     </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="text-xs text-coolSlate block mb-1">Entry Price</label>
+                        <input type="number" step="any" id="orderEntry" required class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-offWhite font-mono focus:border-neonGreen focus:outline-none">
+                    </div>
                 </div>
-                <div>
-                    <label class="text-xs text-coolSlate block mb-1">Entry Price</label>
-                    <input type="number" step="any" id="orderEntry" required class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-offWhite font-mono focus:border-neonGreen focus:outline-none">
-                </div>
+
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="text-xs text-coolSlate block mb-1">Stop Loss (SL)</label>
@@ -535,39 +736,125 @@
                         <input type="number" step="any" id="orderTp" required class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-neonGreen font-mono focus:border-neonGreen focus:outline-none">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="text-xs text-coolSlate block mb-1">Margin OP (Rp)</label>
-                        <input type="number" min="10000" step="10000" id="orderMarginAmount" value="500000" required class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-mint font-mono focus:border-neonGreen focus:outline-none">
+
+                <!-- Realtime Candlestick Chart Preview (Posisi Terakhir & Level Entry/SL/TP) -->
+                <div class="bg-deepSlate/80 border border-slate-700/80 rounded-2xl p-2.5 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="flex items-center gap-1.5 text-[11px] font-bold text-mint uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-neonGreen animate-ping inline-block"></span>
+                                <span id="orderChartTitle">Chart Realtime • EUR/USD (5m)</span>
+                            </span>
+                            <span id="orderChartLivePrice" class="text-xs font-mono font-extrabold px-2 py-0.5 rounded-lg bg-emeraldBright/15 text-neonGreen border border-emeraldBright/30">1.08540</span>
+                            <span id="orderCountdownBadge" title="Candle Countdown (Sinkron dengan halaman utama)" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-cardSlate text-neonGreen border border-emeraldBright/40">⏱ 00:00</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-mono">
+                            <span id="orderChartSlTpDist" class="text-coolSlate">SL: -11.0p | TP: +22.0p (1:2.0)</span>
+                            <button type="button" id="btnOrderSyncLive" title="Samakan Entry ke harga market live terbaru" class="px-2 py-0.5 rounded-lg bg-darkEmerald hover:bg-emeraldBright/30 text-mint border border-emeraldBright/40 font-sans font-bold cursor-pointer transition">🎯 Sync Live</button>
+                        </div>
                     </div>
-                    <div>
-                        <label class="text-xs text-coolSlate block mb-1">Rasio Margin</label>
-                        <select id="orderMarginRatio" class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-offWhite font-mono font-bold focus:border-neonGreen focus:outline-none cursor-pointer">
-                            <option value="10">1/10 (10x)</option>
-                            <option value="20">1/20 (20x)</option>
-                            <option value="50">1/50 (50x)</option>
-                            <option value="100" selected>1/100 (100x)</option>
-                            <option value="200">1/200 (200x)</option>
-                            <option value="500">1/500 (500x)</option>
-                        </select>
+                    <div id="orderMiniChartWrap" class="w-full h-[175px] sm:h-[195px] rounded-xl overflow-hidden border border-slate-700/60 bg-deepSlate relative">
+                        <canvas id="orderMiniChart" class="w-full h-full block cursor-crosshair"></canvas>
                     </div>
                 </div>
-                <div class="flex items-center justify-between gap-1.5 flex-wrap">
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="setOrderMarginQuick(100000)" class="px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700">100rb</button>
-                        <button type="button" onclick="setOrderMarginQuick(250000)" class="px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700">250rb</button>
-                        <button type="button" onclick="setOrderMarginQuick(500000)" class="px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700">500rb</button>
-                        <button type="button" onclick="setOrderMarginQuick(1000000)" class="px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700">1jt</button>
+
+                <!-- MT4 Lot, Account Type & Leverage Settings -->
+                <div class="bg-deepSlate/80 border border-slate-700/80 rounded-2xl p-3.5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-mint uppercase tracking-wider">Pengaturan Lot &amp; Margin MT4</span>
+                        <div class="flex items-center gap-1 bg-cardSlate p-0.5 rounded-xl border border-slate-700">
+                            <button type="button" data-order-acct="standard" class="order-acct-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-neonGreen text-deepSlate cursor-pointer transition">Standard (100k)</button>
+                            <button type="button" data-order-acct="cent" class="order-acct-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-coolSlate hover:text-offWhite cursor-pointer transition">Cent (1k)</button>
+                        </div>
                     </div>
-                    <span id="orderMarginPreview" class="text-[11px] font-mono text-mint">Eksposur: Rp 50.000.000</span>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="orderLotSize" class="text-xs text-coolSlate">Lot Size (MT4)</label>
+                                <span id="orderLotTypeLabel" class="text-[11px] font-semibold text-mint">Mini (1/10 lot)</span>
+                            </div>
+                            <input type="number" id="orderLotSize" min="0.01" step="0.01" value="0.10" required class="w-full bg-cardSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-offWhite font-mono font-bold focus:border-neonGreen focus:outline-none">
+                            <div class="flex items-center gap-1 flex-wrap mt-1.5">
+                                <button type="button" onclick="setOrderLotQuick(1.00)" class="order-lot-pill px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">1.00</button>
+                                <button type="button" onclick="setOrderLotQuick(0.50)" class="order-lot-pill px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">0.50</button>
+                                <button type="button" onclick="setOrderLotQuick(0.10)" class="order-lot-pill px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">0.10</button>
+                                <button type="button" onclick="setOrderLotQuick(0.05)" class="order-lot-pill px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">0.05</button>
+                                <button type="button" onclick="setOrderLotQuick(0.01)" class="order-lot-pill px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">0.01</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="orderMarginRatio" class="text-xs text-coolSlate block mb-1">Leverage (MT4 Standard)</label>
+                            <select id="orderMarginRatio" class="w-full bg-cardSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-offWhite font-mono font-bold focus:border-neonGreen focus:outline-none cursor-pointer">
+                                <option value="100" selected>1:100 (Margin 1%)</option>
+                                <option value="200">1:200 (Margin 0,5%)</option>
+                                <option value="500">1:500 (Margin 0,2%)</option>
+                                <option value="1000">1:1000 (Margin 0,1%)</option>
+                            </select>
+                            <div id="orderMt4Summary" class="mt-2 grid grid-cols-3 gap-1.5 text-[11px] bg-cardSlate/80 rounded-xl p-2 border border-slate-700/70">
+                                <div><span class="text-coolSlate block text-[10px]">Kontrak</span><strong id="orderMt4Contract" class="text-offWhite font-mono">€10.000</strong></div>
+                                <div><span class="text-coolSlate block text-[10px]">Pip Value</span><strong id="orderMt4Pip" class="text-offWhite font-mono">$1,00</strong></div>
+                                <div><span class="text-coolSlate block text-[10px]">Req. Margin</span><strong id="orderMt4ReqUsd" class="text-neonGreen font-mono">$108,00</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-700/60 items-end">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="orderMarginAmount" class="text-xs text-coolSlate">Margin OP (Rp)</label>
+                                <label class="inline-flex items-center gap-1 text-[10px] text-mint cursor-pointer">
+                                    <input type="checkbox" id="orderAutoMt4Checkbox" checked class="accent-neonGreen cursor-pointer">
+                                    <span>Auto MT4</span>
+                                </label>
+                            </div>
+                            <input type="number" min="100" step="1" id="orderMarginAmount" value="500000" required class="w-full bg-cardSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-mint font-mono focus:border-neonGreen focus:outline-none">
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-1 flex-wrap">
+                                <button type="button" onclick="setOrderMarginQuick(100000)" class="px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">100rb</button>
+                                <button type="button" onclick="setOrderMarginQuick(250000)" class="px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">250rb</button>
+                                <button type="button" onclick="setOrderMarginQuick(500000)" class="px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">500rb</button>
+                                <button type="button" onclick="setOrderMarginQuick(1000000)" class="px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer">1jt</button>
+                            </div>
+                            <div id="orderMarginPreview" class="text-[11px] font-mono text-mint">Eksposur: Rp 50.000.000</div>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible MT4 Reference Table inside Modal -->
+                    <div class="pt-1">
+                        <button type="button" id="btnToggleModalMt4Table" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-cardSlate hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-mint cursor-pointer transition">
+                            <span>📊 Tabel Referensi Margin MT4 (Klik sel untuk terapkan Lot &amp; Leverage)</span>
+                            <span id="modalMt4Chevron" class="text-[10px] text-coolSlate">▼ Tampilkan</span>
+                        </button>
+                        <div id="modalMt4TableWrap" class="hidden mt-2 mt4-light-card rounded-2xl p-2 overflow-x-auto">
+                            <table class="mt4-table text-[11px]">
+                                <thead>
+                                    <tr>
+                                        <th class="text-left">Lot MT4</th>
+                                        <th class="text-left">Jenis Lot</th>
+                                        <th id="modalMt4ContractHeader" class="text-right">Kontrak (EUR)</th>
+                                        <th class="text-right">Pip Value</th>
+                                        <th data-modal-mt4-col="100" class="text-right">1:100 (1%)</th>
+                                        <th data-modal-mt4-col="200" class="text-right">1:200 (0,5%)</th>
+                                        <th data-modal-mt4-col="500" class="text-right">1:500 (0,2%)</th>
+                                        <th data-modal-mt4-col="1000" class="text-right">1:1000 (0,1%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modalMt4TableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
+
                 <div>
                     <label class="text-xs text-coolSlate block mb-1">Catatan Analisa</label>
                     <input type="text" id="orderNote" placeholder="Contoh: EMA Cross + RSI Oversold" class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-offWhite focus:border-neonGreen focus:outline-none">
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('orderModal')" class="px-4 py-2 rounded-2xl bg-deepSlate text-coolSlate text-sm">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-2xl bg-neonGreen text-deepSlate font-bold text-sm shadow-[0_0_15px_rgba(0,230,118,0.4)]">Simpan Posisi</button>
+                    <button type="button" onclick="closeModal('orderModal')" class="px-4 py-2 rounded-2xl bg-deepSlate text-coolSlate text-sm cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl bg-neonGreen text-deepSlate font-bold text-sm shadow-[0_0_15px_rgba(0,230,118,0.4)] cursor-pointer">Simpan Posisi</button>
                 </div>
             </form>
         </div>
@@ -789,7 +1076,7 @@
             addSignal(signalObj) {
                 const signals = this.getSignals();
                 const newId = signals.length > 0 ? Math.max(...signals.map(s => s.id)) + 1 : 1;
-                const marginAmount = Math.max(10000, Math.round(parseFloat(signalObj.marginAmount) || 500000));
+                const marginAmount = Math.max(100, Math.round(parseFloat(signalObj.marginAmount) || 500000));
                 const leverage = Math.max(1, parseInt(signalObj.leverage) || 100);
                 const record = {
                     id: newId,
@@ -801,6 +1088,8 @@
                     takeProfit: parseFloat(signalObj.takeProfit),
                     marginAmount,
                     leverage,
+                    lotSize: parseFloat(signalObj.lotSize) || null,
+                    accountType: signalObj.accountType || 'standard',
                     marginLabel: `1/${leverage}`,
                     indicators: signalObj.indicators || 'Manual Entry',
                     status: 'Running',
@@ -1880,16 +2169,37 @@
 
         // 4. MAIN APPLICATION CONTROLLER
         const PAIR_CONFIG = {
-            'EUR/USD': { base: 1.08540, mult: 10000.0, decimals: 5, vol: 0.00022 },
-            'XAU/USD': { base: 2645.50, mult: 10.0,    decimals: 2, vol: 0.95 },
-            'GBP/USD': { base: 1.26820, mult: 10000.0, decimals: 5, vol: 0.00025 },
-            'USD/JPY': { base: 153.450, mult: 100.0,   decimals: 3, vol: 0.028 },
-            'AUD/USD': { base: 0.65410, mult: 10000.0, decimals: 5, vol: 0.00018 },
-            'USD/CAD': { base: 1.38920, mult: 10000.0, decimals: 5, vol: 0.00019 },
-            'EUR/JPY': { base: 166.520, mult: 100.0,   decimals: 3, vol: 0.032 },
-            'GBP/JPY': { base: 194.610, mult: 100.0,   decimals: 3, vol: 0.038 },
-            'BTC/USD': { base: 92450.0, mult: 10.0,    decimals: 2, vol: 42.0 },
-            'ETH/USD': { base: 3120.50, mult: 10.0,    decimals: 2, vol: 2.8 }
+            // Forex Majors
+            'EUR/USD':   { base: 1.08540, mult: 10000.0, decimals: 5, vol: 0.00022 },
+            'GBP/USD':   { base: 1.26820, mult: 10000.0, decimals: 5, vol: 0.00025 },
+            'USD/JPY':   { base: 153.450, mult: 100.0,   decimals: 3, vol: 0.028 },
+            'USD/CHF':   { base: 0.88450, mult: 10000.0, decimals: 5, vol: 0.00020 },
+            'AUD/USD':   { base: 0.65410, mult: 10000.0, decimals: 5, vol: 0.00018 },
+            'USD/CAD':   { base: 1.38920, mult: 10000.0, decimals: 5, vol: 0.00019 },
+            'NZD/USD':   { base: 0.59120, mult: 10000.0, decimals: 5, vol: 0.00018 },
+            // Forex Crosses & Asia
+            'EUR/JPY':   { base: 166.520, mult: 100.0,   decimals: 3, vol: 0.032 },
+            'GBP/JPY':   { base: 194.610, mult: 100.0,   decimals: 3, vol: 0.038 },
+            'EUR/GBP':   { base: 0.85580, mult: 10000.0, decimals: 5, vol: 0.00014 },
+            'AUD/JPY':   { base: 100.380, mult: 100.0,   decimals: 3, vol: 0.026 },
+            'EUR/AUD':   { base: 1.65940, mult: 10000.0, decimals: 5, vol: 0.00028 },
+            'GBP/AUD':   { base: 1.93880, mult: 10000.0, decimals: 5, vol: 0.00032 },
+            'CHF/JPY':   { base: 173.480, mult: 100.0,   decimals: 3, vol: 0.030 },
+            'USD/SGD':   { base: 1.34250, mult: 10000.0, decimals: 5, vol: 0.00016 },
+            'USD/IDR':   { base: 15850,   mult: 1.0,     decimals: 0, vol: 12.0 },
+            // Gold & Metals
+            'XAU/USD':   { base: 2645.50, mult: 10.0,    decimals: 2, vol: 0.95 },
+            'XAU/EUR':   { base: 2437.40, mult: 10.0,    decimals: 2, vol: 0.88 },
+            'XAU/GBP':   { base: 2086.10, mult: 10.0,    decimals: 2, vol: 0.82 },
+            'XAU/AUD':   { base: 4044.50, mult: 10.0,    decimals: 2, vol: 1.45 },
+            'XAG/USD':   { base: 30.850,  mult: 100.0,   decimals: 3, vol: 0.045 },
+            // Oil & Energy
+            'WTI/USD':   { base: 71.45,   mult: 100.0,   decimals: 2, vol: 0.14 },
+            'BRENT/USD': { base: 75.20,   mult: 100.0,   decimals: 2, vol: 0.15 },
+            'NGAS/USD':  { base: 3.180,   mult: 1000.0,  decimals: 3, vol: 0.018 },
+            // Crypto
+            'BTC/USD':   { base: 92450.0, mult: 10.0,    decimals: 2, vol: 42.0 },
+            'ETH/USD':   { base: 3120.50, mult: 10.0,    decimals: 2, vol: 2.8 }
         };
 
         const TF_SECONDS = {
@@ -1897,62 +2207,477 @@
             '30m': 1800, '60m': 3600, '120m': 7200, '180m': 10800, '200m': 12000
         };
 
+        const TF_LIST = Object.keys(TF_SECONDS);
+        const BASE_STEP_SEC = 30;
+        const MAX_CANDLES = 700;
+        const INITIAL_HISTORY_BARS = 650;
+
         let state = {
             pair: 'EUR/USD',
             timeframe: '5m',
             candles: [],
-            candleCache: {},
+            pairStreams: {},
             isCsvMode: false,
             lastEvaluation: null
         };
 
         const chart = new CandlestickChart('tradingChart');
 
-        function generateInitialCandles(pair, tf) {
-            const cfg = PAIR_CONFIG[pair];
-            const intervalSec = TF_SECONDS[tf];
-            const nowSec = Math.floor(Date.now() / 1000);
-            const currentPeriodStart = nowSec - (nowSec % intervalSec);
+        class OrderMiniChart {
+            constructor(canvasId, wrapperId) {
+                this.canvas = document.getElementById(canvasId);
+                this.wrapperId = wrapperId;
+                this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+                this.candles = [];
+                this.decimals = 5;
+                this.tf = '5m';
+                this.orderPlan = null;
+                this.runningPositions = [];
+                this.hoverPos = null;
+                this.pulsePhase = 0;
 
-            let candles = [];
-            let price = cfg.base;
-            for (let i = 650; i >= 0; i--) {
-                const time = currentPeriodStart - (i * intervalSec);
-                const open = price;
-                const change = (Math.random() - 0.495) * cfg.vol * 2.5;
-                const close = Number((open + change).toFixed(cfg.decimals));
-                const high = Number((Math.max(open, close) + Math.random() * cfg.vol).toFixed(cfg.decimals));
-                const low = Number((Math.min(open, close) - Math.random() * cfg.vol).toFixed(cfg.decimals));
-                candles.push({ time, open, high, low, close });
-                price = close;
+                if (this.canvas) {
+                    const wrap = document.getElementById(this.wrapperId);
+                    if (typeof ResizeObserver !== 'undefined' && wrap) {
+                        this.resizeObserver = new ResizeObserver(() => this.resize());
+                        this.resizeObserver.observe(wrap);
+                    }
+                    this.canvas.addEventListener('mousemove', (e) => {
+                        const rect = this.canvas.getBoundingClientRect();
+                        this.hoverPos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+                        this.render();
+                    });
+                    this.canvas.addEventListener('mouseleave', () => {
+                        this.hoverPos = null;
+                        this.render();
+                    });
+                }
             }
-            return candles;
+
+            resize() {
+                if (!this.canvas || !this.ctx) return;
+                const wrap = document.getElementById(this.wrapperId);
+                const rect = wrap ? wrap.getBoundingClientRect() : { width: 0, height: 0 };
+                if (rect.width < 20 || rect.height < 20) return;
+                const dpr = window.devicePixelRatio || 1;
+                this.width = Math.floor(rect.width);
+                this.height = Math.floor(rect.height);
+                this.canvas.width = this.width * dpr;
+                this.canvas.height = this.height * dpr;
+                this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                this.render();
+            }
+
+            setData(candles, decimals, tf, orderPlan, runningPositions = []) {
+                this.candles = candles || [];
+                this.decimals = decimals || 5;
+                this.tf = tf || '5m';
+                this.orderPlan = orderPlan;
+                this.runningPositions = runningPositions;
+                this.pulsePhase = (this.pulsePhase + 1) % 2;
+                this.render();
+            }
+
+            drawLevelLine(ctx, chartW, priceToY, yMin, yMax, price, color, label, bgColor, textColor, dash = [5, 4]) {
+                if (!Number.isFinite(price)) return;
+                const rawY = priceToY(price);
+                const clamped = rawY < yMin || rawY > yMax;
+                const y = Math.max(yMin + 8, Math.min(yMax - 8, rawY));
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.2;
+                ctx.setLineDash(dash);
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(chartW, y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                const txt = clamped ? `${label} ${rawY < yMin ? '▲' : '▼'}` : label;
+                ctx.font = 'bold 9px monospace';
+                const tw = ctx.measureText(txt).width + 8;
+                const by = Math.max(2, Math.min(yMax - 14, y - 7));
+                ctx.fillStyle = bgColor;
+                ctx.fillRect(6, by, tw, 13);
+                ctx.fillStyle = textColor;
+                ctx.fillText(txt, 10, by + 10);
+                ctx.restore();
+            }
+
+            render() {
+                if (!this.ctx || !this.width || !this.height) return;
+                const ctx = this.ctx;
+                const w = this.width;
+                const h = this.height;
+                const pal = chart.getChartPalette();
+
+                ctx.fillStyle = pal.bg;
+                ctx.fillRect(0, 0, w, h);
+
+                if (!this.candles || this.candles.length === 0) return;
+
+                const rightAxisW = 68;
+                const bottomAxisH = 18;
+                const chartW = Math.max(80, w - rightAxisW);
+                const chartH = Math.max(60, h - bottomAxisH);
+
+                const sliceCount = Math.min(40, this.candles.length);
+                const startIdx = this.candles.length - sliceCount;
+                const slice = this.candles.slice(startIdx);
+
+                let cMin = Infinity, cMax = -Infinity;
+                slice.forEach(c => {
+                    if (c.low < cMin) cMin = c.low;
+                    if (c.high > cMax) cMax = c.high;
+                });
+
+                const candleSpan = Math.max(cMax - cMin, Math.pow(10, -this.decimals) * 10);
+                let minPrice = cMin, maxPrice = cMax;
+                const plan = this.orderPlan;
+                if (plan) {
+                    [plan.entry, plan.sl, plan.tp].forEach(lvl => {
+                        if (Number.isFinite(lvl) && Math.abs(lvl - cMin) < candleSpan * 3.2 && Math.abs(lvl - cMax) < candleSpan * 3.2) {
+                            if (lvl < minPrice) minPrice = lvl;
+                            if (lvl > maxPrice) maxPrice = lvl;
+                        }
+                    });
+                }
+
+                const pad = Math.max((maxPrice - minPrice) * 0.14, Math.pow(10, -this.decimals) * 6);
+                minPrice -= pad;
+                maxPrice += pad;
+                const priceRange = maxPrice - minPrice || 0.0001;
+                const priceToY = (p) => chartH - ((p - minPrice) / priceRange) * (chartH - 10) - 5;
+
+                // Grid Horizontal & Right Price Axis
+                ctx.strokeStyle = pal.grid;
+                ctx.lineWidth = 1;
+                ctx.font = '10px monospace';
+                ctx.fillStyle = pal.axisText;
+                const gridRows = 4;
+                for (let i = 0; i <= gridRows; i++) {
+                    const y = (chartH / gridRows) * i;
+                    const pVal = maxPrice - (priceRange / gridRows) * i;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(chartW, y);
+                    ctx.stroke();
+                    ctx.fillText(pVal.toFixed(this.decimals), chartW + 5, Math.min(chartH - 3, Math.max(10, y + 3)));
+                }
+
+                const futureSlots = 3;
+                const stepX = chartW / (slice.length + futureSlots);
+                const candleW = Math.max(2, Math.min(16, stepX * 0.65));
+
+                // Vertical Grid & Time Labels
+                const labelEvery = Math.max(1, Math.ceil(slice.length / 5));
+                slice.forEach((c, idx) => {
+                    if (idx % labelEvery === 0) {
+                        const xc = idx * stepX + stepX / 2;
+                        ctx.strokeStyle = pal.vGrid;
+                        ctx.beginPath();
+                        ctx.moveTo(xc, 0);
+                        ctx.lineTo(xc, chartH);
+                        ctx.stroke();
+                        ctx.fillStyle = pal.timeText;
+                        ctx.font = '9px monospace';
+                        ctx.fillText(chart.formatCandleTime(c.time), Math.max(4, Math.min(chartW - 34, xc - 12)), chartH + 13);
+                    }
+                });
+
+                // Axis borders
+                ctx.strokeStyle = pal.grid;
+                ctx.beginPath();
+                ctx.moveTo(chartW, 0);
+                ctx.lineTo(chartW, chartH);
+                ctx.moveTo(0, chartH);
+                ctx.lineTo(w, chartH);
+                ctx.stroke();
+
+                // Risk & Reward Zone Shading
+                if (plan && Number.isFinite(plan.entry)) {
+                    const yEntry = Math.max(0, Math.min(chartH, priceToY(plan.entry)));
+                    if (Number.isFinite(plan.tp)) {
+                        const yTp = Math.max(0, Math.min(chartH, priceToY(plan.tp)));
+                        ctx.fillStyle = pal.isLight ? 'rgba(16, 185, 129, 0.08)' : 'rgba(0, 230, 118, 0.07)';
+                        ctx.fillRect(0, Math.min(yEntry, yTp), chartW, Math.abs(yTp - yEntry));
+                    }
+                    if (Number.isFinite(plan.sl)) {
+                        const ySl = Math.max(0, Math.min(chartH, priceToY(plan.sl)));
+                        ctx.fillStyle = pal.isLight ? 'rgba(239, 68, 68, 0.08)' : 'rgba(248, 113, 113, 0.07)';
+                        ctx.fillRect(0, Math.min(yEntry, ySl), chartW, Math.abs(ySl - yEntry));
+                    }
+                }
+
+                // Subtle EMA Fast & Slow Overlay
+                const params = EmeraldDB.getIndicatorParams(this.tf);
+                const closes = this.candles.map(c => c.close);
+                const emaFast = TechnicalIndicators.calcEMASeries(closes, params.emaFast);
+                const emaSlow = TechnicalIndicators.calcEMASeries(closes, params.emaSlow);
+                chart.drawSeriesLine(ctx, emaFast, startIdx, slice.length, stepX, priceToY, 'rgba(56, 189, 248, 0.75)', 1.2);
+                chart.drawSeriesLine(ctx, emaSlow, startIdx, slice.length, stepX, priceToY, 'rgba(245, 158, 11, 0.75)', 1.2);
+
+                // Candlesticks
+                slice.forEach((c, idx) => {
+                    const xc = idx * stepX + stepX / 2;
+                    const isBull = c.close >= c.open;
+                    const color = isBull ? pal.bullCandle : pal.bearCandle;
+                    const yHigh = priceToY(c.high);
+                    const yLow = priceToY(c.low);
+                    const yOpen = priceToY(c.open);
+                    const yClose = priceToY(c.close);
+
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(xc, yHigh);
+                    ctx.lineTo(xc, yLow);
+                    ctx.stroke();
+
+                    ctx.fillStyle = color;
+                    const bodyTop = Math.min(yOpen, yClose);
+                    const bodyH = Math.max(1.8, Math.abs(yClose - yOpen));
+                    ctx.fillRect(xc - candleW / 2, bodyTop, candleW, bodyH);
+                });
+
+                // Existing Active Open Positions on this Pair
+                this.runningPositions.forEach((pos, idx) => {
+                    const yp = priceToY(pos.entry);
+                    if (yp >= 0 && yp <= chartH) {
+                        ctx.save();
+                        ctx.strokeStyle = pal.isLight ? 'rgba(100, 116, 139, 0.65)' : 'rgba(148, 163, 184, 0.6)';
+                        ctx.lineWidth = 1;
+                        ctx.setLineDash([2, 3]);
+                        ctx.beginPath();
+                        ctx.moveTo(0, yp);
+                        ctx.lineTo(chartW, yp);
+                        ctx.stroke();
+                        ctx.font = 'bold 8px monospace';
+                        ctx.fillStyle = pal.axisText;
+                        ctx.fillText(`OP#${idx + 1} ${pos.direction.toUpperCase()}`, chartW - 62, Math.max(9, yp - 3));
+                        ctx.restore();
+                    }
+                });
+
+                // Planned Entry / SL / TP Lines
+                if (plan) {
+                    this.drawLevelLine(ctx, chartW, priceToY, 0, chartH, plan.sl, pal.slText, 'SL', pal.bearCandle, '#FFFFFF', [3, 3]);
+                    this.drawLevelLine(ctx, chartW, priceToY, 0, chartH, plan.tp, pal.tpText, 'TP', pal.bullCandle, pal.opTagText, [3, 3]);
+                    this.drawLevelLine(ctx, chartW, priceToY, 0, chartH, plan.entry, '#38BDF8', 'ENTRY', '#0284C7', '#FFFFFF', [6, 3]);
+                }
+
+                // Live Price Line + Pulsing Dot + Right Axis Tag
+                const lastC = slice[slice.length - 1];
+                const yLive = priceToY(lastC.close);
+                if (yLive >= 0 && yLive <= chartH) {
+                    const isLastBull = lastC.close >= lastC.open;
+                    const liveColor = isLastBull ? pal.bullCandle : pal.bearCandle;
+
+                    ctx.strokeStyle = isLastBull ? pal.liveBullLine : pal.liveBearLine;
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([4, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(0, yLive);
+                    ctx.lineTo(chartW, yLive);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    const lastX = (slice.length - 1) * stepX + stepX / 2;
+                    ctx.beginPath();
+                    ctx.arc(lastX, yLive, this.pulsePhase ? 6 : 4, 0, Math.PI * 2);
+                    ctx.fillStyle = isLastBull ? pal.liveDotBull : pal.liveDotBear;
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(lastX, yLive, 2.6, 0, Math.PI * 2);
+                    ctx.fillStyle = liveColor;
+                    ctx.fill();
+
+                    const badgeY = Math.max(0, Math.min(chartH - 16, yLive - 8));
+                    ctx.fillStyle = isLastBull ? pal.liveBullBg : pal.liveBearBg;
+                    ctx.fillRect(chartW + 2, badgeY, rightAxisW - 4, 16);
+                    ctx.fillStyle = pal.liveBadgeText;
+                    ctx.font = 'bold 10px monospace';
+                    ctx.fillText(lastC.close.toFixed(this.decimals), chartW + 5, badgeY + 11);
+                }
+
+                // Hover Crosshair + OHLC Readout
+                if (this.hoverPos && this.hoverPos.x < chartW && this.hoverPos.y < chartH) {
+                    const hx = this.hoverPos.x;
+                    const hy = this.hoverPos.y;
+                    ctx.strokeStyle = pal.crosshair;
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([3, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(hx, 0);
+                    ctx.lineTo(hx, chartH);
+                    ctx.moveTo(0, hy);
+                    ctx.lineTo(chartW, hy);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    const idx = Math.min(slice.length - 1, Math.max(0, Math.floor(hx / stepX)));
+                    const hc = slice[idx];
+                    if (hc) {
+                        const info = `O:${hc.open.toFixed(this.decimals)} H:${hc.high.toFixed(this.decimals)} L:${hc.low.toFixed(this.decimals)} C:${hc.close.toFixed(this.decimals)}`;
+                        ctx.font = '9px monospace';
+                        const tw = ctx.measureText(info).width + 10;
+                        ctx.fillStyle = pal.tooltipBg;
+                        ctx.fillRect(8, 6, tw, 16);
+                        ctx.strokeStyle = pal.tooltipBorder;
+                        ctx.strokeRect(8, 6, tw, 16);
+                        ctx.fillStyle = hc.close >= hc.open ? pal.tooltipBull : pal.tooltipBear;
+                        ctx.fillText(info, 12, 17);
+                    }
+                }
+            }
+        }
+
+        const orderMiniChart = new OrderMiniChart('orderMiniChart', 'orderMiniChartWrap');
+
+        function createPairStream(pair) {
+            const cfg = PAIR_CONFIG[pair];
+            const nowSec = Math.floor(Date.now() / 1000);
+            const currentBaseStart = nowSec - (nowSec % BASE_STEP_SEC);
+            const maxIntervalSec = Math.max(...TF_LIST.map(tf => TF_SECONDS[tf]));
+            const oldestPeriodStart = (currentBaseStart - (currentBaseStart % maxIntervalSec)) - (INITIAL_HISTORY_BARS * maxIntervalSec);
+
+            const byTf = {};
+            const minKeepTime = {};
+            for (let k = 0; k < TF_LIST.length; k++) {
+                const tf = TF_LIST[k];
+                const iv = TF_SECONDS[tf];
+                const curTfStart = currentBaseStart - (currentBaseStart % iv);
+                minKeepTime[tf] = curTfStart - (INITIAL_HISTORY_BARS * iv);
+                byTf[tf] = [];
+            }
+
+            const factor = Math.pow(10, cfg.decimals);
+            const roundP = (v) => Math.round(v * factor) / factor;
+            const stepVol = cfg.vol * 0.48;
+            let price = cfg.base;
+            let regimeBias = 0;
+
+            for (let t = oldestPeriodStart; t <= currentBaseStart; t += BASE_STEP_SEC) {
+                if (((t / BASE_STEP_SEC) | 0) % 30 === 0) {
+                    regimeBias = (Math.random() - 0.5) * stepVol * 0.28;
+                }
+                const meanPull = (cfg.base - price) * 0.00018;
+                const delta = (Math.random() - 0.5) * stepVol * 2.0 + regimeBias + meanPull;
+                const open = roundP(price);
+                const close = roundP(price + delta);
+                const high = roundP(Math.max(open, close) + Math.random() * stepVol * 0.65);
+                const low = roundP(Math.min(open, close) - Math.random() * stepVol * 0.65);
+                price = close;
+
+                for (let k = 0; k < TF_LIST.length; k++) {
+                    const tf = TF_LIST[k];
+                    const iv = TF_SECONDS[tf];
+                    const bucketTime = t - (t % iv);
+                    if (bucketTime < minKeepTime[tf]) continue;
+                    const arr = byTf[tf];
+                    const last = arr[arr.length - 1];
+                    if (!last || last.time < bucketTime) {
+                        arr.push({ time: bucketTime, open, high, low, close });
+                    } else {
+                        if (high > last.high) last.high = high;
+                        if (low < last.low) last.low = low;
+                        last.close = close;
+                    }
+                }
+            }
+
+            return {
+                pair,
+                lastBaseTime: currentBaseStart,
+                lastPrice: price,
+                regimeBias,
+                byTf
+            };
+        }
+
+        function applyBarToStream(stream, bar) {
+            for (let k = 0; k < TF_LIST.length; k++) {
+                const tf = TF_LIST[k];
+                const iv = TF_SECONDS[tf];
+                const bucketTime = bar.time - (bar.time % iv);
+                const arr = stream.byTf[tf];
+                const last = arr[arr.length - 1];
+                if (!last || last.time < bucketTime) {
+                    arr.push({
+                        time: bucketTime,
+                        open: bar.open,
+                        high: bar.high,
+                        low: bar.low,
+                        close: bar.close
+                    });
+                    if (arr.length > MAX_CANDLES) arr.shift();
+                } else if (last.time === bucketTime) {
+                    if (bar.high > last.high) last.high = bar.high;
+                    if (bar.low < last.low) last.low = bar.low;
+                    last.close = bar.close;
+                }
+            }
+        }
+
+        function syncPairToNow(pair) {
+            if (!state.pairStreams[pair]) {
+                state.pairStreams[pair] = createPairStream(pair);
+                return state.pairStreams[pair];
+            }
+            const stream = state.pairStreams[pair];
+            const cfg = PAIR_CONFIG[pair];
+            const nowSec = Math.floor(Date.now() / 1000);
+            const currentBaseStart = nowSec - (nowSec % BASE_STEP_SEC);
+            if (stream.lastBaseTime >= currentBaseStart) return stream;
+
+            const missedSteps = Math.floor((currentBaseStart - stream.lastBaseTime) / BASE_STEP_SEC);
+            if (missedSteps > 5000) {
+                state.pairStreams[pair] = createPairStream(pair);
+                return state.pairStreams[pair];
+            }
+
+            const factor = Math.pow(10, cfg.decimals);
+            const roundP = (v) => Math.round(v * factor) / factor;
+            const stepVol = cfg.vol * 0.48;
+
+            for (let t = stream.lastBaseTime + BASE_STEP_SEC; t <= currentBaseStart; t += BASE_STEP_SEC) {
+                if (t < currentBaseStart) {
+                    if (((t / BASE_STEP_SEC) | 0) % 30 === 0) {
+                        stream.regimeBias = (Math.random() - 0.5) * stepVol * 0.28;
+                    }
+                    const meanPull = (cfg.base - stream.lastPrice) * 0.00018;
+                    const delta = (Math.random() - 0.5) * stepVol * 2.0 + stream.regimeBias + meanPull;
+                    const open = roundP(stream.lastPrice);
+                    const close = roundP(stream.lastPrice + delta);
+                    const high = roundP(Math.max(open, close) + Math.random() * stepVol * 0.4);
+                    const low = roundP(Math.min(open, close) - Math.random() * stepVol * 0.4);
+                    stream.lastPrice = close;
+                    stream.lastBaseTime = t;
+                    applyBarToStream(stream, { time: t, open, high, low, close });
+                } else {
+                    const open = roundP(stream.lastPrice);
+                    stream.lastPrice = open;
+                    stream.lastBaseTime = t;
+                    applyBarToStream(stream, { time: t, open, high: open, low: open, close: open });
+                }
+            }
+            return stream;
         }
 
         function getOrCreateCandles(pair, tf) {
-            const key = `${pair}:${tf}`;
-            if (!state.candleCache[key]) {
-                state.candleCache[key] = generateInitialCandles(pair, tf);
-                return state.candleCache[key];
+            const stream = syncPairToNow(pair);
+            return stream.byTf[tf];
+        }
+
+        function getLivePairPrice(pair) {
+            if (pair === state.pair && state.candles.length > 0) {
+                return state.candles[state.candles.length - 1].close;
             }
-            // Sinkronkan periode waktu terbaru jika sebelumnya ditinggal ke TF/pair lain
-            const candles = state.candleCache[key];
-            const cfg = PAIR_CONFIG[pair];
-            const intervalSec = TF_SECONDS[tf];
-            const nowSec = Math.floor(Date.now() / 1000);
-            const currentPeriodStart = nowSec - (nowSec % intervalSec);
-            while (candles.length > 0 && candles[candles.length - 1].time < currentPeriodStart) {
-                const prev = candles[candles.length - 1];
-                const nextTime = prev.time + intervalSec;
-                const open = prev.close;
-                const change = (Math.random() - 0.495) * cfg.vol * 1.5;
-                const close = Number((open + change).toFixed(cfg.decimals));
-                const high = Number((Math.max(open, close) + Math.random() * cfg.vol * 0.5).toFixed(cfg.decimals));
-                const low = Number((Math.min(open, close) - Math.random() * cfg.vol * 0.5).toFixed(cfg.decimals));
-                candles.push({ time: nextTime, open, high, low, close });
-                if (candles.length > 700) candles.shift();
+            if (state.pairStreams[pair]) {
+                return syncPairToNow(pair).lastPrice;
             }
-            return candles;
+            return PAIR_CONFIG[pair]?.base || 0;
         }
 
         function calculatePips(pair, direction, entry, currentPrice) {
@@ -2047,8 +2772,11 @@
                 const threshold = this.getThresholdSec();
                 const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
                 const secs = (remaining % 60).toString().padStart(2, '0');
+                const cdText = `${remaining <= threshold ? '🔔' : '⏱'} ${mins}:${secs}`;
                 const chartCd = document.getElementById('chartCountdownBadge');
-                if (chartCd) chartCd.textContent = `${remaining <= threshold ? '🔔' : '⏱'} ${mins}:${secs}`;
+                if (chartCd) chartCd.textContent = cdText;
+                const orderCd = document.getElementById('orderCountdownBadge');
+                if (orderCd) orderCd.textContent = cdText;
                 this.updateUI(remaining, `${state.timeframe}:${nowSec - elapsed}:${remaining}`);
             },
             updateUI(remaining, periodKey) {
@@ -2061,6 +2789,7 @@
                 const card = document.getElementById('countdownCard');
                 const disp = document.getElementById('countdownDisplay');
                 const chartCd = document.getElementById('chartCountdownBadge');
+                const orderCd = document.getElementById('orderCountdownBadge');
                 const btn = document.getElementById('btnCountdownAlarm');
                 const bell = document.getElementById('countdownBellIcon');
                 const badge = document.getElementById('countdownAlarmBadge');
@@ -2073,6 +2802,11 @@
                 if (chartCd) {
                     chartCd.className = 'text-[11px] font-mono font-bold bg-cardSlate/85 backdrop-blur px-2.5 py-1 rounded-xl border ' + (
                         isUrgent ? 'text-coral border-coral/50' : (isAlert ? 'text-amber-300 border-amber-500/50' : 'text-neonGreen border-emeraldBright/40')
+                    );
+                }
+                if (orderCd) {
+                    orderCd.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-lg border ' + (
+                        isUrgent ? 'bg-coral/15 text-coral border-coral/50' : (isAlert ? 'bg-amber-500/15 text-amber-300 border-amber-500/50' : 'bg-cardSlate text-neonGreen border-emeraldBright/40')
                     );
                 }
                 if (card) {
@@ -2163,33 +2897,63 @@
             const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
             const secs = (remaining % 60).toString().padStart(2, '0');
             const timeStr = `${mins}:${secs}`;
+            const cdText = `${remaining <= CandleAlarm.getThresholdSec() ? '🔔' : '⏱'} ${timeStr}`;
             document.getElementById('countdownDisplay').textContent = timeStr;
             const chartCd = document.getElementById('chartCountdownBadge');
-            if (chartCd) chartCd.textContent = `${remaining <= CandleAlarm.getThresholdSec() ? '🔔' : '⏱'} ${timeStr}`;
+            if (chartCd) chartCd.textContent = cdText;
+            const orderCd = document.getElementById('orderCountdownBadge');
+            if (orderCd) orderCd.textContent = cdText;
             CandleAlarm.updateUI(remaining, `${state.timeframe}:${nowSec - elapsed}:${remaining}`);
 
             if (state.isCsvMode || state.candles.length === 0) return;
 
-            const periodStart = nowSec - elapsed;
-            const lastCandle = state.candles[state.candles.length - 1];
-            if (periodStart > lastCandle.time) {
-                const open = lastCandle.close;
-                state.candles.push({ time: periodStart, open, high: open, low: open, close: open });
-                if (state.candles.length > 700) state.candles.shift();
+            const prevLastTime = state.candles[state.candles.length - 1].time;
+            const stream = syncPairToNow(state.pair);
+            state.candles = stream.byTf[state.timeframe];
+            const nextLastTime = state.candles[state.candles.length - 1]?.time;
+            if (nextLastTime && nextLastTime > prevLastTime) {
                 refreshUI();
+            }
+            const om = document.getElementById('orderModal');
+            if (om && !om.classList.contains('hidden')) {
+                updateOrderMiniChart(false);
+            }
+        }
+
+        function tickPairStream(pair) {
+            const stream = syncPairToNow(pair);
+            const cfg = PAIR_CONFIG[pair];
+            if (!cfg) return;
+            const factor = Math.pow(10, cfg.decimals);
+            const roundP = (v) => Math.round(v * factor) / factor;
+
+            const meanPull = (cfg.base - stream.lastPrice) * 0.00006;
+            const delta = (Math.random() - 0.5) * cfg.vol * 0.24 + (stream.regimeBias || 0) * 0.04 + meanPull;
+            const newClose = roundP(stream.lastPrice + delta);
+            stream.lastPrice = newClose;
+
+            for (let k = 0; k < TF_LIST.length; k++) {
+                const arr = stream.byTf[TF_LIST[k]];
+                const last = arr[arr.length - 1];
+                if (!last) continue;
+                last.close = newClose;
+                if (newClose > last.high) last.high = newClose;
+                if (newClose < last.low) last.low = newClose;
             }
         }
 
         function simulateLiveTick() {
             if (state.isCsvMode || state.candles.length === 0) return;
-            const cfg = PAIR_CONFIG[state.pair];
-            const last = state.candles[state.candles.length - 1];
-            const delta = (Math.random() - 0.5) * cfg.vol * 0.65;
-            const newClose = Number((last.close + delta).toFixed(cfg.decimals));
+            tickPairStream(state.pair);
+            state.candles = state.pairStreams[state.pair].byTf[state.timeframe];
 
-            last.close = newClose;
-            if (newClose > last.high) last.high = newClose;
-            if (newClose < last.low) last.low = newClose;
+            const om = document.getElementById('orderModal');
+            if (om && !om.classList.contains('hidden')) {
+                const modalPair = document.getElementById('orderPair')?.value;
+                if (modalPair && modalPair !== state.pair) {
+                    tickPairStream(modalPair);
+                }
+            }
 
             refreshUI();
         }
@@ -2228,7 +2992,7 @@
             const activeAllPositions = allSignals
                 .filter(s => s.status === 'Running')
                 .map(s => {
-                    const refP = s.pair === state.pair ? currentPrice : (PAIR_CONFIG[s.pair]?.base || s.entry);
+                    const refP = getLivePairPrice(s.pair);
                     const pips = calculatePips(s.pair, s.direction, s.entry, refP);
                     const marginAmt = s.marginAmount || 500000;
                     const lev = s.leverage || 100;
@@ -2269,6 +3033,10 @@
             renderChartOpIndicators(activePairPositions, cfg.decimals);
             chart.setData(state.candles, cfg.decimals, activePairPositions, evalRes.series);
             renderJournal(allSignals, currentPrice);
+            const om = document.getElementById('orderModal');
+            if (om && !om.classList.contains('hidden')) {
+                updateOrderMiniChart(false);
+            }
         }
 
         function renderChartOpIndicators(positions, decimals) {
@@ -2448,7 +3216,7 @@
             }
 
             tbody.innerHTML = signals.map(s => {
-                const refPrice = s.pair === state.pair ? currentPairPrice : (PAIR_CONFIG[s.pair]?.base || s.entry);
+                const refPrice = s.pair === state.pair ? currentPairPrice : getLivePairPrice(s.pair);
                 const livePips = calculatePips(s.pair, s.direction, s.entry, refPrice);
                 const marginAmt = s.marginAmount || 500000;
                 const lev = s.leverage || 100;
@@ -2467,7 +3235,7 @@
                         <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${s.direction === 'Buy' ? 'bg-emeraldBright/20 text-neonGreen' : 'bg-coral/20 text-coral'}">
                             ${s.direction.toUpperCase()}
                         </span>
-                        <div class="text-[10px] font-mono text-amber-300 mt-1">${formatIDR(marginAmt)} (${s.marginLabel || `1/${lev}`})</div>
+                        <div class="text-[10px] font-mono text-amber-300 mt-1">${s.lotSize ? `${Number(s.lotSize).toFixed(2)} Lot • ` : ''}${formatIDR(marginAmt)} (${s.marginLabel || `1/${lev}`})</div>
                     </td>
                     <td class="p-3 font-mono text-xs">
                         <div>In: <span class="text-offWhite">${s.entry}</span></div>
@@ -2513,7 +3281,7 @@
             const lastCandle = state.candles[state.candles.length - 1];
             const currentPrice = (sig.pair === state.pair && lastCandle)
                 ? lastCandle.close
-                : (PAIR_CONFIG[sig.pair]?.base || sig.entry);
+                : getLivePairPrice(sig.pair);
             const pips = calculatePips(sig.pair, sig.direction, sig.entry, currentPrice);
             const moneyPnl = calculateMoneyPnl(sig.direction, sig.entry, currentPrice, sig.marginAmount || 500000, sig.leverage || 100);
             EmeraldDB.closeSignal(id, currentPrice, pips, moneyPnl);
@@ -2634,6 +3402,16 @@
             state.candles = getOrCreateCandles(state.pair, state.timeframe);
             chart.autoFocus();
             refreshUI();
+
+            // Sinkronkan kalkulator MT4 secara reaktif saat user mengganti Pair utama
+            mt4CalcState.pair = state.pair;
+            const liveP = getLivePairPrice(state.pair);
+            mt4CalcState.price = liveP;
+            const mt4Sel = document.getElementById('mt4PairSelect');
+            if (mt4Sel) mt4Sel.value = state.pair;
+            const mt4Price = document.getElementById('mt4PriceInput');
+            if (mt4Price) mt4Price.value = liveP.toFixed(PAIR_CONFIG[state.pair]?.decimals ?? 4);
+            renderMt4Tables();
         });
 
         document.querySelectorAll('.tf-btn').forEach(btn => {
@@ -2675,6 +3453,333 @@
         });
         document.getElementById('btnAutoFocus').addEventListener('click', () => chart.autoFocus());
 
+        const MT4MarginEngine = {
+            LOT_ROWS: [
+                { lot: 1.00, label: '1.00', note: '',           type: 'Standard' },
+                { lot: 0.50, label: '0.50', note: '',           type: 'Half Standard' },
+                { lot: 0.10, label: '0.10', note: '(1/10 lot)', type: 'Mini' },
+                { lot: 0.05, label: '0.05', note: '',           type: 'Half Mini' },
+                { lot: 0.01, label: '0.01', note: '(1/100 lot)',type: 'Micro' }
+            ],
+            LEVERAGES: [
+                { lev: 100,  pct: '1%' },
+                { lev: 200,  pct: '0,5%' },
+                { lev: 500,  pct: '0,2%' },
+                { lev: 1000, pct: '0,1%' }
+            ],
+            getBaseQuote(pair) {
+                const parts = (pair || 'EUR/USD').split('/');
+                return { base: parts[0] || 'EUR', quote: parts[1] || 'USD' };
+            },
+            getUsdIdrRate() {
+                const live = getLivePairPrice('USD/IDR');
+                return Number.isFinite(live) && live > 1000 ? live : (PAIR_CONFIG['USD/IDR']?.base || 15850);
+            },
+            getPairRate(pair, overridePair, overridePrice) {
+                if (pair === overridePair && Number.isFinite(overridePrice) && overridePrice > 0) {
+                    return overridePrice;
+                }
+                const live = getLivePairPrice(pair);
+                if (Number.isFinite(live) && live > 0) return live;
+                return PAIR_CONFIG[pair]?.base || 1.0;
+            },
+            getContractSpec(pair, accountType = 'standard') {
+                const acctMult = accountType === 'cent' ? 0.01 : 1;
+                const { base } = this.getBaseQuote(pair);
+                if (base === 'XAU') return { unitsPerLot: 100 * acctMult, symbol: 'oz', prefix: '', suffix: ' oz', labelBase: 'XAU' };
+                if (base === 'XAG') return { unitsPerLot: 5000 * acctMult, symbol: 'oz', prefix: '', suffix: ' oz', labelBase: 'XAG' };
+                if (base === 'WTI' || base === 'BRENT') return { unitsPerLot: 1000 * acctMult, symbol: 'bbl', prefix: '', suffix: ' bbl', labelBase: base };
+                if (base === 'NGAS') return { unitsPerLot: 10000 * acctMult, symbol: 'mmBtu', prefix: '', suffix: ' mmBtu', labelBase: 'NGAS' };
+                if (base === 'BTC' || base === 'ETH') return { unitsPerLot: 1 * acctMult, symbol: base, prefix: '', suffix: ` ${base}`, labelBase: base };
+                const symMap = { EUR: '€', USD: '$', GBP: '£', AUD: 'A$', NZD: 'NZ$', CHF: 'CHF ', CAD: 'C$' };
+                return { unitsPerLot: 100000 * acctMult, symbol: base, prefix: symMap[base] || `${base} `, suffix: '', labelBase: base };
+            },
+            getBaseToUsdRate(base, pair, price) {
+                if (base === 'USD') return 1;
+                if (pair === `${base}/USD`) return price;
+                const direct = `${base}/USD`;
+                if (PAIR_CONFIG[direct]) return this.getPairRate(direct, pair, price);
+                const inverse = `USD/${base}`;
+                if (PAIR_CONFIG[inverse]) {
+                    const r = this.getPairRate(inverse, pair, price);
+                    return r > 0 ? (1 / r) : 1;
+                }
+                return price;
+            },
+            getQuoteToUsdRate(quote, pair, price) {
+                if (quote === 'USD') return 1;
+                const direct = `${quote}/USD`;
+                if (PAIR_CONFIG[direct]) return this.getPairRate(direct, pair, price);
+                const inverse = `USD/${quote}`;
+                if (PAIR_CONFIG[inverse]) {
+                    const r = this.getPairRate(inverse, pair, price);
+                    return r > 0 ? (1 / r) : 1;
+                }
+                return 1;
+            },
+            calculateMetrics(pair, price, lot, leverage, accountType = 'standard') {
+                const safePrice = Number.isFinite(price) && price > 0 ? price : (PAIR_CONFIG[pair]?.base || 1.08);
+                const safeLot = Number.isFinite(lot) && lot > 0 ? lot : 0.01;
+                const safeLev = Number.isFinite(leverage) && leverage > 0 ? leverage : 100;
+                const { base, quote } = this.getBaseQuote(pair);
+                const spec = this.getContractSpec(pair, accountType);
+                const contractUnits = safeLot * spec.unitsPerLot;
+
+                let marginUsd = 0;
+                if (base === 'USD') {
+                    marginUsd = contractUnits / safeLev;
+                } else if (quote === 'USD') {
+                    marginUsd = (contractUnits * safePrice) / safeLev;
+                } else {
+                    const baseToUsd = this.getBaseToUsdRate(base, pair, safePrice);
+                    marginUsd = (contractUnits * baseToUsd) / safeLev;
+                }
+
+                const mult = PAIR_CONFIG[pair]?.mult || 10000.0;
+                const pipSize = 1 / mult;
+                let pipValueUsd = 0;
+                if (quote === 'USD') {
+                    pipValueUsd = pipSize * contractUnits;
+                } else {
+                    const quoteToUsd = pair === `USD/${quote}`
+                        ? (safePrice > 0 ? 1 / safePrice : 0)
+                        : this.getQuoteToUsdRate(quote, pair, safePrice);
+                    pipValueUsd = (pipSize * contractUnits) * quoteToUsd;
+                }
+
+                return {
+                    pair,
+                    base,
+                    quote,
+                    price: safePrice,
+                    lot: safeLot,
+                    leverage: safeLev,
+                    accountType,
+                    spec,
+                    contractUnits,
+                    pipValueUsd,
+                    marginUsd,
+                    marginIdr: Math.max(100, Math.round(marginUsd * this.getUsdIdrRate()))
+                };
+            },
+            describeLotType(lot) {
+                const matched = this.LOT_ROWS.find(r => Math.abs(r.lot - lot) < 0.0001);
+                if (matched) return matched.note ? `${matched.type} ${matched.note}` : matched.type;
+                if (lot >= 1) return 'Standard+';
+                if (lot >= 0.1) return 'Mini';
+                return 'Micro';
+            },
+            formatDotsNumber(num, minDecimals = 0, maxDecimals = 0) {
+                const factor = Math.pow(10, maxDecimals);
+                const rounded = Math.round((num + Number.EPSILON) * factor) / factor;
+                const fixed = rounded.toFixed(maxDecimals);
+                const parts = fixed.split('.');
+                const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                if (maxDecimals === 0) return intPart;
+                let decPart = parts[1] || '';
+                while (decPart.length > minDecimals && decPart.endsWith('0')) {
+                    decPart = decPart.slice(0, -1);
+                }
+                return decPart.length > 0 ? `${intPart},${decPart}` : intPart;
+            },
+            formatUsd(val) {
+                const abs = Math.abs(val || 0);
+                const dec = (abs > 0 && abs < 0.05) ? 4 : 2;
+                return `$${this.formatDotsNumber(abs, dec, dec)}`;
+            },
+            formatContract(units, spec) {
+                const dec = units < 1 ? 2 : 0;
+                return `${spec.prefix}${this.formatDotsNumber(units, dec, dec)}${spec.suffix}`;
+            }
+        };
+
+        const mt4CalcState = {
+            pair: 'EUR/USD',
+            price: 1.0800,
+            accountType: 'standard',
+            leverage: 100,
+            lot: 0.10,
+            autoSyncOrderMargin: true
+        };
+
+        function populateOrderPairSelect() {
+            const mainSel = document.getElementById('pairSelector');
+            const orderSel = document.getElementById('orderPair');
+            const mt4Sel = document.getElementById('mt4PairSelect');
+            if (mainSel && orderSel) {
+                orderSel.innerHTML = mainSel.innerHTML;
+                orderSel.value = state.pair;
+            }
+            if (mainSel && mt4Sel) {
+                mt4Sel.innerHTML = mainSel.innerHTML;
+                mt4Sel.value = mt4CalcState.pair;
+            }
+        }
+
+        function renderMt4Tables() {
+            const { pair, price, accountType, leverage, lot } = mt4CalcState;
+            const spec = MT4MarginEngine.getContractSpec(pair, accountType);
+
+            const mainColHeader = document.getElementById('mt4ContractColHeader');
+            if (mainColHeader) mainColHeader.textContent = `Nilai Kontrak (${spec.labelBase})`;
+            const modalColHeader = document.getElementById('modalMt4ContractHeader');
+            if (modalColHeader) modalColHeader.textContent = `Kontrak (${spec.labelBase})`;
+
+            // Update Account Toggle Buttons (Main Section)
+            document.querySelectorAll('.mt4-acct-btn').forEach(btn => {
+                const active = btn.dataset.mt4Acct === accountType;
+                btn.className = active
+                    ? 'mt4-acct-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm border border-emerald-200 cursor-pointer transition'
+                    : 'mt4-acct-btn py-1.5 px-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 cursor-pointer transition';
+            });
+
+            // Update Leverage Highlight Buttons & Column Headers (Main Section)
+            document.querySelectorAll('.mt4-lev-btn').forEach(btn => {
+                const active = parseInt(btn.dataset.mt4Lev, 10) === leverage;
+                btn.className = active
+                    ? 'mt4-lev-btn py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm cursor-pointer transition'
+                    : 'mt4-lev-btn py-1.5 rounded-lg text-xs font-semibold text-gray-700 hover:bg-white cursor-pointer transition';
+            });
+
+            document.querySelectorAll('th[data-mt4-col]').forEach(th => {
+                const active = parseInt(th.dataset.mt4Col, 10) === leverage;
+                th.classList.toggle('mt4-lev-active-th', active);
+            });
+            document.querySelectorAll('th[data-modal-mt4-col]').forEach(th => {
+                const active = parseInt(th.dataset.modalMt4Col, 10) === leverage;
+                th.classList.toggle('mt4-lev-active-th', active);
+            });
+
+            const buildRowsHtml = (isModal) => MT4MarginEngine.LOT_ROWS.map(row => {
+                const baseMetrics = MT4MarginEngine.calculateMetrics(pair, price, row.lot, leverage, accountType);
+                const isSelectedRow = Math.abs(lot - row.lot) < 0.0001;
+                const rowClass = isSelectedRow ? 'mt4-row-selected cursor-pointer' : 'cursor-pointer';
+
+                const levCells = MT4MarginEngine.LEVERAGES.map(l => {
+                    const m = MT4MarginEngine.calculateMetrics(pair, price, row.lot, l.lev, accountType);
+                    const isActiveCol = l.lev === leverage;
+                    const cellCls = isActiveCol ? 'mt4-lev-active-col font-bold' : 'font-bold text-gray-900';
+                    return `<td data-pick-lot="${row.lot}" data-pick-lev="${l.lev}" data-pick-modal="${isModal ? '1' : '0'}" title="Klik untuk pakai ${row.label} Lot • 1:${l.lev}" class="text-right mt4-cell-btn ${cellCls}">${MT4MarginEngine.formatUsd(m.marginUsd)}</td>`;
+                }).join('');
+
+                return `<tr data-pick-lot="${row.lot}" data-pick-lev="${leverage}" data-pick-modal="${isModal ? '1' : '0'}" class="${rowClass}">
+                    <td class="text-left font-bold text-gray-900">${row.label}${row.note ? ` <span class="text-gray-400 font-normal italic text-[11px]">${row.note}</span>` : ''}</td>
+                    <td class="text-left text-gray-600">${row.type}</td>
+                    <td class="text-right text-gray-800 font-medium">${MT4MarginEngine.formatContract(baseMetrics.contractUnits, baseMetrics.spec)}</td>
+                    <td class="text-right text-gray-800 font-medium">${MT4MarginEngine.formatUsd(baseMetrics.pipValueUsd)}</td>
+                    ${levCells}
+                </tr>`;
+            }).join('');
+
+            const mainTbody = document.getElementById('mt4RefTableBody');
+            if (mainTbody) mainTbody.innerHTML = buildRowsHtml(false);
+            const modalTbody = document.getElementById('modalMt4TableBody');
+            if (modalTbody) modalTbody.innerHTML = buildRowsHtml(true);
+
+            // Update Active Summary Strip
+            const activeM = MT4MarginEngine.calculateMetrics(pair, price, lot, leverage, accountType);
+            const sumLot = document.getElementById('mt4SumLot');
+            if (sumLot) sumLot.textContent = `${lot.toFixed(2)} Lot`;
+            const sumAcct = document.getElementById('mt4SumAcct');
+            if (sumAcct) sumAcct.textContent = accountType === 'cent' ? 'Cent (1k)' : 'Standard (100k)';
+            const sumContract = document.getElementById('mt4SumContract');
+            if (sumContract) sumContract.textContent = MT4MarginEngine.formatContract(activeM.contractUnits, activeM.spec);
+            const sumPip = document.getElementById('mt4SumPip');
+            if (sumPip) sumPip.textContent = MT4MarginEngine.formatUsd(activeM.pipValueUsd);
+            const sumLev = document.getElementById('mt4SumLev');
+            if (sumLev) sumLev.textContent = `1:${leverage}`;
+            const sumUsd = document.getElementById('mt4SumMarginUsd');
+            if (sumUsd) sumUsd.textContent = MT4MarginEngine.formatUsd(activeM.marginUsd);
+            const sumIdr = document.getElementById('mt4SumMarginIdr');
+            if (sumIdr) sumIdr.textContent = `(≈ ${formatIDR(activeM.marginIdr)})`;
+        }
+
+        function syncOrderModalAccountButtons(acct) {
+            document.getElementById('orderAccountType').value = acct;
+            document.querySelectorAll('.order-acct-btn').forEach(btn => {
+                const active = btn.dataset.orderAcct === acct;
+                btn.className = active
+                    ? 'order-acct-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-neonGreen text-deepSlate cursor-pointer transition'
+                    : 'order-acct-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-coolSlate hover:text-offWhite cursor-pointer transition';
+            });
+        }
+
+        function recalcOrderFromMt4(forceSyncMargin = false) {
+            const pair = document.getElementById('orderPair').value || state.pair;
+            const entry = parseFloat(document.getElementById('orderEntry').value) || MT4MarginEngine.getPairRate(pair);
+            const lot = Math.max(0.01, parseFloat(document.getElementById('orderLotSize').value) || 0.10);
+            const lev = parseInt(document.getElementById('orderMarginRatio').value, 10) || 100;
+            const acct = document.getElementById('orderAccountType').value || 'standard';
+
+            mt4CalcState.pair = pair;
+            mt4CalcState.price = entry;
+            mt4CalcState.lot = lot;
+            mt4CalcState.leverage = lev;
+            mt4CalcState.accountType = acct;
+
+            const mt4Sel = document.getElementById('mt4PairSelect');
+            if (mt4Sel) mt4Sel.value = pair;
+            const mt4Price = document.getElementById('mt4PriceInput');
+            if (mt4Price) mt4Price.value = entry.toFixed(PAIR_CONFIG[pair]?.decimals ?? 4);
+
+            const m = MT4MarginEngine.calculateMetrics(pair, entry, lot, lev, acct);
+
+            document.getElementById('orderLotTypeLabel').textContent = MT4MarginEngine.describeLotType(lot);
+            document.getElementById('orderMt4Contract').textContent = MT4MarginEngine.formatContract(m.contractUnits, m.spec);
+            document.getElementById('orderMt4Pip').textContent = `${MT4MarginEngine.formatUsd(m.pipValueUsd)}/pip`;
+            document.getElementById('orderMt4ReqUsd').textContent = MT4MarginEngine.formatUsd(m.marginUsd);
+
+            // Highlight quick lot pills
+            document.querySelectorAll('.order-lot-pill').forEach(btn => {
+                const pillLot = parseFloat(btn.textContent);
+                const active = Math.abs(pillLot - lot) < 0.0001;
+                btn.className = active
+                    ? 'order-lot-pill px-2 py-0.5 rounded-lg bg-neonGreen text-deepSlate font-bold text-[10px] font-mono border border-neonGreen cursor-pointer'
+                    : 'order-lot-pill px-2 py-0.5 rounded-lg bg-cardSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer';
+            });
+
+            const autoCheck = document.getElementById('orderAutoMt4Checkbox');
+            if (forceSyncMargin || (autoCheck && autoCheck.checked)) {
+                if (autoCheck) autoCheck.checked = true;
+                mt4CalcState.autoSyncOrderMargin = true;
+                document.getElementById('orderMarginAmount').value = m.marginIdr;
+            }
+
+            updateOrderMarginPreview();
+            renderMt4Tables();
+        }
+
+        function handleMt4TableClick(e) {
+            const cell = e.target.closest('td[data-pick-lot]') || e.target.closest('tr[data-pick-lot]');
+            if (!cell) return;
+            const pickedLot = parseFloat(cell.dataset.pickLot);
+            const pickedLev = parseInt(cell.dataset.pickLev, 10);
+            const fromModal = cell.dataset.pickModal === '1';
+            if (!Number.isFinite(pickedLot) || !Number.isFinite(pickedLev)) return;
+
+            mt4CalcState.lot = pickedLot;
+            mt4CalcState.leverage = pickedLev;
+            mt4CalcState.autoSyncOrderMargin = true;
+
+            const orderModal = document.getElementById('orderModal');
+            const isModalOpen = orderModal && !orderModal.classList.contains('hidden');
+
+            if (fromModal || isModalOpen) {
+                document.getElementById('orderLotSize').value = pickedLot.toFixed(2);
+                document.getElementById('orderMarginRatio').value = String(pickedLev);
+                const autoCheck = document.getElementById('orderAutoMt4Checkbox');
+                if (autoCheck) autoCheck.checked = true;
+                recalcOrderFromMt4(true);
+            } else {
+                renderMt4Tables();
+                const m = MT4MarginEngine.calculateMetrics(mt4CalcState.pair, mt4CalcState.price, pickedLot, pickedLev, mt4CalcState.accountType);
+                const notice = document.getElementById('mt4CopyNotice');
+                if (notice) {
+                    notice.textContent = `✓ Tersalin: ${pickedLot.toFixed(2)} Lot • 1:${pickedLev} • Margin ${MT4MarginEngine.formatUsd(m.marginUsd)} (klik Open BUY/SELL)`;
+                }
+            }
+        }
+
         function updateOrderMarginPreview() {
             const marginAmt = Math.max(0, parseFloat(document.getElementById('orderMarginAmount').value) || 0);
             const lev = Math.max(1, parseInt(document.getElementById('orderMarginRatio').value) || 100);
@@ -2689,18 +3794,124 @@
                 prevEl.textContent = `Dana tidak cukup! Tersedia: ${formatIDR(free)}`;
                 prevEl.className = 'text-[11px] font-mono text-coral font-bold';
             } else {
-                prevEl.textContent = `Eksposur (1/${lev}): ${formatIDR(exposure)} • Sisa: ${formatIDR(free - marginAmt)}`;
+                prevEl.textContent = `Eksposur (1:${lev}): ${formatIDR(exposure)} • Sisa: ${formatIDR(free - marginAmt)}`;
                 prevEl.className = 'text-[11px] font-mono text-mint';
             }
         }
 
+        window.setOrderLotQuick = (lot) => {
+            document.getElementById('orderLotSize').value = Number(lot).toFixed(2);
+            const autoCheck = document.getElementById('orderAutoMt4Checkbox');
+            if (autoCheck) autoCheck.checked = true;
+            recalcOrderFromMt4(true);
+        };
+
         window.setOrderMarginQuick = (amt) => {
+            mt4CalcState.autoSyncOrderMargin = false;
+            const autoCheck = document.getElementById('orderAutoMt4Checkbox');
+            if (autoCheck) autoCheck.checked = false;
             document.getElementById('orderMarginAmount').value = amt;
             updateOrderMarginPreview();
         };
 
-        document.getElementById('orderMarginAmount').addEventListener('input', updateOrderMarginPreview);
-        document.getElementById('orderMarginRatio').addEventListener('change', updateOrderMarginPreview);
+        document.getElementById('orderMarginAmount').addEventListener('input', () => {
+            mt4CalcState.autoSyncOrderMargin = false;
+            const autoCheck = document.getElementById('orderAutoMt4Checkbox');
+            if (autoCheck) autoCheck.checked = false;
+            updateOrderMarginPreview();
+        });
+        document.getElementById('orderAutoMt4Checkbox').addEventListener('change', (e) => {
+            mt4CalcState.autoSyncOrderMargin = e.target.checked;
+            if (e.target.checked) recalcOrderFromMt4(true);
+        });
+        document.getElementById('orderMarginRatio').addEventListener('change', () => recalcOrderFromMt4());
+        document.getElementById('orderLotSize').addEventListener('input', () => recalcOrderFromMt4());
+        document.getElementById('orderEntry').addEventListener('input', () => { recalcOrderFromMt4(); updateOrderMiniChart(false); });
+        document.getElementById('orderSl').addEventListener('input', () => updateOrderMiniChart(false));
+        document.getElementById('orderTp').addEventListener('input', () => updateOrderMiniChart(false));
+        document.getElementById('btnOrderSyncLive').addEventListener('click', () => {
+            const p = document.getElementById('orderPair').value || state.pair;
+            const cfg = PAIR_CONFIG[p] || { decimals: 5, vol: 0.0002 };
+            const dir = document.getElementById('orderDirection').value || 'Buy';
+            const liveP = getLivePairPrice(p);
+            const oldEntry = parseFloat(document.getElementById('orderEntry').value);
+            const oldSl = parseFloat(document.getElementById('orderSl').value);
+            const oldTp = parseFloat(document.getElementById('orderTp').value);
+            const slDist = Number.isFinite(oldEntry) && Number.isFinite(oldSl) ? Math.abs(oldEntry - oldSl) : cfg.vol * 5;
+            const tpDist = Number.isFinite(oldEntry) && Number.isFinite(oldTp) ? Math.abs(oldTp - oldEntry) : cfg.vol * 10;
+
+            document.getElementById('orderEntry').value = liveP.toFixed(cfg.decimals);
+            document.getElementById('orderSl').value = (dir === 'Buy' ? liveP - slDist : liveP + slDist).toFixed(cfg.decimals);
+            document.getElementById('orderTp').value = (dir === 'Buy' ? liveP + tpDist : liveP - tpDist).toFixed(cfg.decimals);
+            recalcOrderFromMt4();
+            updateOrderMiniChart(false);
+        });
+        document.getElementById('orderPair').addEventListener('change', (e) => {
+            const p = e.target.value;
+            const cfg = PAIR_CONFIG[p] || { decimals: 5, vol: 0.0002 };
+            const rate = MT4MarginEngine.getPairRate(p);
+            const dir = document.getElementById('orderDirection').value;
+            const step = cfg.vol * 5;
+            document.getElementById('orderEntry').value = rate.toFixed(cfg.decimals);
+            document.getElementById('orderSl').value = (dir === 'Buy' ? rate - step : rate + step).toFixed(cfg.decimals);
+            document.getElementById('orderTp').value = (dir === 'Buy' ? rate + step * 2 : rate - step * 2).toFixed(cfg.decimals);
+            recalcOrderFromMt4();
+            updateOrderMiniChart(false);
+        });
+        document.querySelectorAll('.order-acct-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                syncOrderModalAccountButtons(btn.dataset.orderAcct);
+                recalcOrderFromMt4();
+            });
+        });
+        document.getElementById('btnToggleModalMt4Table').addEventListener('click', () => {
+            const wrap = document.getElementById('modalMt4TableWrap');
+            const chev = document.getElementById('modalMt4Chevron');
+            const isHidden = wrap.classList.toggle('hidden');
+            if (chev) chev.textContent = isHidden ? '▼ Tampilkan' : '▲ Sembunyikan';
+        });
+
+        // Main MT4 Calculator Controls
+        document.getElementById('mt4PairSelect').addEventListener('change', (e) => {
+            const nextPair = e.target.value;
+            mt4CalcState.pair = nextPair;
+            const rate = MT4MarginEngine.getPairRate(nextPair);
+            mt4CalcState.price = rate;
+            const dec = PAIR_CONFIG[nextPair]?.decimals ?? 4;
+            document.getElementById('mt4PriceInput').value = rate.toFixed(dec);
+            renderMt4Tables();
+        });
+        document.getElementById('mt4PriceInput').addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            if (Number.isFinite(val) && val > 0) {
+                mt4CalcState.price = val;
+                renderMt4Tables();
+            }
+        });
+        document.getElementById('btnMt4SyncLive').addEventListener('click', () => {
+            const pair = mt4CalcState.pair;
+            const rate = MT4MarginEngine.getPairRate(pair);
+            mt4CalcState.price = rate;
+            const dec = PAIR_CONFIG[pair]?.decimals ?? 4;
+            document.getElementById('mt4PriceInput').value = rate.toFixed(dec);
+            renderMt4Tables();
+        });
+        document.querySelectorAll('.mt4-acct-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                mt4CalcState.accountType = btn.dataset.mt4Acct;
+                renderMt4Tables();
+            });
+        });
+        document.querySelectorAll('.mt4-lev-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                mt4CalcState.leverage = parseInt(btn.dataset.mt4Lev, 10) || 100;
+                renderMt4Tables();
+            });
+        });
+        document.getElementById('mt4RefTableBody').addEventListener('click', handleMt4TableClick);
+        document.getElementById('modalMt4TableBody').addEventListener('click', handleMt4TableClick);
+        document.getElementById('btnMt4OpenBuy').addEventListener('click', () => openOrderDialog('Buy', mt4CalcState.pair, mt4CalcState.price));
+        document.getElementById('btnMt4OpenSell').addEventListener('click', () => openOrderDialog('Sell', mt4CalcState.pair, mt4CalcState.price));
 
         document.getElementById('btnEditWallet').addEventListener('click', () => {
             document.getElementById('walletAmountInput').value = EmeraldDB.getBalance();
@@ -2726,21 +3937,78 @@
             }
         });
 
-        function openOrderDialog(direction) {
+        function updateOrderMiniChart(shouldResize = false) {
+            const pair = document.getElementById('orderPair')?.value || state.pair;
+            const tf = document.getElementById('orderTf')?.value || state.timeframe;
+            const cfg = PAIR_CONFIG[pair] || PAIR_CONFIG[state.pair];
+            const candles = (pair === state.pair && state.isCsvMode && state.candles.length)
+                ? state.candles
+                : getOrCreateCandles(pair, tf);
+            const lastCandle = candles[candles.length - 1];
+            const livePrice = lastCandle ? lastCandle.close : cfg.base;
+
+            const titleEl = document.getElementById('orderChartTitle');
+            if (titleEl) titleEl.textContent = `Chart Realtime • ${pair} (${tf})`;
+
+            const liveEl = document.getElementById('orderChartLivePrice');
+            if (liveEl) {
+                const isBull = lastCandle ? lastCandle.close >= lastCandle.open : true;
+                liveEl.textContent = livePrice.toFixed(cfg.decimals);
+                liveEl.className = 'text-xs font-mono font-extrabold px-2 py-0.5 rounded-lg border ' + (
+                    isBull
+                        ? 'bg-emeraldBright/15 text-neonGreen border-emeraldBright/30'
+                        : 'bg-coral/15 text-coral border-coral/35'
+                );
+            }
+
+            const entry = parseFloat(document.getElementById('orderEntry')?.value);
+            const sl = parseFloat(document.getElementById('orderSl')?.value);
+            const tp = parseFloat(document.getElementById('orderTp')?.value);
+            const dir = document.getElementById('orderDirection')?.value || 'Buy';
+
+            const distEl = document.getElementById('orderChartSlTpDist');
+            if (distEl && Number.isFinite(entry)) {
+                const slPips = Number.isFinite(sl) ? calculatePips(pair, dir, entry, sl) : 0;
+                const tpPips = Number.isFinite(tp) ? calculatePips(pair, dir, entry, tp) : 0;
+                const rr = Math.abs(slPips) > 0 ? (Math.abs(tpPips) / Math.abs(slPips)).toFixed(1) : '-';
+                distEl.textContent = `SL: ${slPips >= 0 ? '+' : ''}${slPips.toFixed(1)}p | TP: ${tpPips >= 0 ? '+' : ''}${tpPips.toFixed(1)}p (1:${rr})`;
+            }
+
+            const runningPositions = EmeraldDB.getSignals().filter(s => s.status === 'Running' && s.pair === pair);
+            orderMiniChart.setData(candles, cfg.decimals, tf, { entry, sl, tp, dir }, runningPositions);
+            if (shouldResize) {
+                requestAnimationFrame(() => orderMiniChart.resize());
+            }
+        }
+
+        function openOrderDialog(direction, targetPair = null, customPrice = null) {
             if (!state.candles.length) return;
-            const cfg = PAIR_CONFIG[state.pair];
-            const currentPrice = state.candles[state.candles.length - 1].close;
+            const pair = targetPair || state.pair;
+            const cfg = PAIR_CONFIG[pair] || PAIR_CONFIG[state.pair];
+            const currentPrice = Number.isFinite(customPrice) && customPrice > 0
+                ? customPrice
+                : getLivePairPrice(pair);
             const step = cfg.vol * 5;
+
             document.getElementById('orderDirection').value = direction;
             document.getElementById('orderModalTitle').textContent = `Open Position - ${direction.toUpperCase()}`;
             document.getElementById('orderModalTitle').className = `text-lg font-bold ${direction === 'Buy' ? 'text-neonGreen' : 'text-coral'}`;
-            document.getElementById('orderPair').value = state.pair;
+            document.getElementById('orderPair').value = pair;
             document.getElementById('orderTf').value = state.timeframe;
             document.getElementById('orderEntry').value = currentPrice.toFixed(cfg.decimals);
             document.getElementById('orderSl').value = (direction === 'Buy' ? currentPrice - step : currentPrice + step).toFixed(cfg.decimals);
             document.getElementById('orderTp').value = (direction === 'Buy' ? currentPrice + step * 2 : currentPrice - step * 2).toFixed(cfg.decimals);
-            updateOrderMarginPreview();
+
+            document.getElementById('orderLotSize').value = mt4CalcState.lot.toFixed(2);
+            document.getElementById('orderMarginRatio').value = String(mt4CalcState.leverage);
+            syncOrderModalAccountButtons(mt4CalcState.accountType);
+            const autoCheck = document.getElementById('orderAutoMt4Checkbox');
+            if (autoCheck) autoCheck.checked = mt4CalcState.autoSyncOrderMargin;
+
+            recalcOrderFromMt4(mt4CalcState.autoSyncOrderMargin);
+            CandleAlarm.refreshNow();
             document.getElementById('orderModal').classList.remove('hidden');
+            updateOrderMiniChart(true);
         }
 
         document.getElementById('btnQuickBuy').addEventListener('click', () => openOrderDialog('Buy'));
@@ -2750,11 +4018,13 @@
             e.preventDefault();
             const marginAmount = Math.round(parseFloat(document.getElementById('orderMarginAmount').value) || 0);
             const leverage = parseInt(document.getElementById('orderMarginRatio').value) || 100;
+            const lotSize = parseFloat(document.getElementById('orderLotSize').value) || 0.10;
+            const accountType = document.getElementById('orderAccountType').value || 'standard';
             const used = EmeraldDB.getSignals()
                 .filter(s => s.status === 'Running')
                 .reduce((acc, s) => acc + (s.marginAmount || 500000), 0);
             const free = EmeraldDB.getBalance() - used;
-            if (marginAmount < 10000 || marginAmount > free) {
+            if (marginAmount < 100 || marginAmount > free) {
                 alert(`Margin OP tidak valid atau melebihi dana tersedia (${formatIDR(free)}).`);
                 return;
             }
@@ -2768,6 +4038,8 @@
                 takeProfit: document.getElementById('orderTp').value,
                 marginAmount,
                 leverage,
+                lotSize,
+                accountType,
                 indicators: `${state.lastEvaluation?.bias} ${state.lastEvaluation?.confluence}%`,
                 note: document.getElementById('orderNote').value || activeIndNames
             });
@@ -2785,6 +4057,46 @@
         document.getElementById('toggleIndicatorsPanel').addEventListener('change', (e) => {
             document.getElementById('indicatorsContainer').classList.toggle('hidden', !e.target.checked);
         });
+
+        const Mt4SectionSwitch = {
+            KEY: 'emeraldfx_mt4_section_open',
+            isOpen() {
+                return SafeStorage.get(this.KEY) !== 'off';
+            },
+            apply(open) {
+                const body = document.getElementById('mt4MarginBody');
+                const section = document.getElementById('mt4MarginSection');
+                const btn = document.getElementById('btnToggleMt4Section');
+                const track = document.getElementById('mt4SwitchTrack');
+                const stateEl = document.getElementById('mt4SwitchState');
+                if (body) body.classList.toggle('hidden', !open);
+                if (section) {
+                    section.classList.toggle('space-y-4', open);
+                    section.classList.toggle('space-y-0', !open);
+                }
+                if (btn) btn.setAttribute('aria-checked', open ? 'true' : 'false');
+                if (track) {
+                    track.className = open
+                        ? 'w-9 h-5 rounded-full bg-emerald-600 p-0.5 flex items-center justify-end transition-all'
+                        : 'w-9 h-5 rounded-full bg-gray-300 p-0.5 flex items-center justify-start transition-all';
+                }
+                if (stateEl) {
+                    stateEl.textContent = open ? 'ON' : 'OFF';
+                    stateEl.className = open
+                        ? 'text-[10px] font-mono font-extrabold text-emerald-700 min-w-[22px] text-center'
+                        : 'text-[10px] font-mono font-extrabold text-gray-500 min-w-[22px] text-center';
+                }
+                SafeStorage.set(this.KEY, open ? 'on' : 'off');
+            },
+            init() {
+                this.apply(this.isOpen());
+                const btn = document.getElementById('btnToggleMt4Section');
+                if (btn) {
+                    btn.addEventListener('click', () => this.apply(!this.isOpen()));
+                }
+            }
+        };
+        Mt4SectionSwitch.init();
 
         document.getElementById('btnRotate').addEventListener('click', () => {
             document.getElementById('appContainer').classList.toggle('landscape-expanded');
@@ -2884,6 +4196,9 @@
                 if (typeof chart !== 'undefined' && chart) {
                     chart.render();
                 }
+                if (typeof orderMiniChart !== 'undefined' && orderMiniChart) {
+                    orderMiniChart.render();
+                }
             },
             toggle() {
                 this.apply(!this.isOriginalDark());
@@ -2898,6 +4213,8 @@
         // Start Engine
         ThemeManager.init();
         CandleAlarm.init();
+        populateOrderPairSelect();
+        renderMt4Tables();
         state.candles = getOrCreateCandles(state.pair, state.timeframe);
         updateTimerAndCandleShift();
         refreshUI();
