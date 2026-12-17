@@ -699,15 +699,27 @@
 
     <!-- MODAL 1: Open Position Form (MT4 Integrated) -->
     <div id="orderModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-cardSlate border border-emeraldBright/40 rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5 flex-wrap">
-                    <h3 id="orderModalTitle" class="text-lg font-bold text-neonGreen">Open Position - BUY</h3>
-                    <span class="px-2 py-0.5 rounded-lg bg-emeraldBright/15 border border-emeraldBright/30 text-[10px] font-bold text-mint uppercase tracking-wider">MT4 Standard</span>
+        <div class="bg-cardSlate border border-emeraldBright/40 rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
+            <form id="orderForm" class="flex flex-col min-h-0 max-h-[92vh]">
+                <!-- Top Action Header (Selalu tampil di atas tanpa perlu scroll) -->
+                <div class="px-5 py-3.5 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h3 id="orderModalTitle" class="text-lg font-bold text-neonGreen">Open Position - BUY</h3>
+                        <span class="px-2 py-0.5 rounded-lg bg-emeraldBright/15 border border-emeraldBright/30 text-[10px] font-bold text-mint uppercase tracking-wider">MT4 Standard</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <div class="flex items-center gap-1 bg-deepSlate p-0.5 rounded-xl border border-slate-700" role="group" aria-label="Pilih Arah Posisi">
+                            <button type="button" id="btnOrderSwitchBuy" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer">BUY</button>
+                            <button type="button" id="btnOrderSwitchSell" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer">SELL</button>
+                        </div>
+                        <button type="button" onclick="closeModal('orderModal')" class="px-3.5 py-1.5 rounded-xl bg-deepSlate hover:bg-slate-800 border border-slate-700 text-coolSlate text-xs sm:text-sm font-semibold cursor-pointer transition">Batal</button>
+                        <button type="submit" id="btnOrderSubmit" class="px-4 py-1.5 rounded-xl bg-neonGreen text-deepSlate font-bold text-xs sm:text-sm shadow-[0_0_15px_rgba(0,230,118,0.35)] cursor-pointer transition">Simpan Posisi</button>
+                        <button type="button" onclick="closeModal('orderModal')" title="Tutup" class="text-coolSlate hover:text-offWhite text-xl leading-none px-1 cursor-pointer">&times;</button>
+                    </div>
                 </div>
-                <button type="button" onclick="closeModal('orderModal')" class="text-coolSlate hover:text-offWhite text-xl">&times;</button>
-            </div>
-            <form id="orderForm" class="space-y-3.5">
+
+                <!-- Scrollable Form Body -->
+                <div id="orderModalBody" class="p-4 sm:p-5 space-y-3.5 overflow-y-auto">
                 <input type="hidden" id="orderDirection" value="Buy">
                 <input type="hidden" id="orderAccountType" value="standard">
 
@@ -726,14 +738,46 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="text-xs text-coolSlate block mb-1">Stop Loss (SL)</label>
                         <input type="number" step="any" id="orderSl" required class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-coral font-mono focus:border-coral focus:outline-none">
+                        <div class="flex items-center gap-1 flex-wrap mt-1.5">
+                            <div class="flex items-center bg-deepSlate border border-slate-700 rounded-lg px-1.5 py-0.5 gap-1">
+                                <input type="number" id="orderSlPoints" min="1" step="any" value="10" title="Edit jarak Stop Loss dalam point" class="w-12 bg-transparent text-[11px] font-mono font-bold text-coral focus:outline-none">
+                                <span class="text-[10px] text-coolSlate font-mono">pt</span>
+                            </div>
+                            <button type="button" data-sl-pt="5" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">5</button>
+                            <button type="button" data-sl-pt="10" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">10</button>
+                            <button type="button" data-sl-pt="15" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">15</button>
+                            <button type="button" data-sl-pt="20" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">20</button>
+                            <button type="button" data-sl-pt="30" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">30</button>
+                            <button type="button" data-sl-pt="40" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">40</button>
+                            <button type="button" data-sl-pt="50" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">50</button>
+                            <button type="button" data-sl-pt="60" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">60</button>
+                            <button type="button" data-sl-pt="70" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">70</button>
+                            <button type="button" data-sl-pt="80" class="order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">80</button>
+                        </div>
                     </div>
                     <div>
                         <label class="text-xs text-coolSlate block mb-1">Take Profit (TP)</label>
                         <input type="number" step="any" id="orderTp" required class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-neonGreen font-mono focus:border-neonGreen focus:outline-none">
+                        <div class="flex items-center gap-1 flex-wrap mt-1.5">
+                            <div class="flex items-center bg-deepSlate border border-slate-700 rounded-lg px-1.5 py-0.5 gap-1">
+                                <input type="number" id="orderTpPoints" min="1" step="any" value="20" title="Edit jarak Take Profit dalam point" class="w-12 bg-transparent text-[11px] font-mono font-bold text-neonGreen focus:outline-none">
+                                <span class="text-[10px] text-coolSlate font-mono">pt</span>
+                            </div>
+                            <button type="button" data-tp-pt="5" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">5</button>
+                            <button type="button" data-tp-pt="10" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">10</button>
+                            <button type="button" data-tp-pt="15" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">15</button>
+                            <button type="button" data-tp-pt="20" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">20</button>
+                            <button type="button" data-tp-pt="30" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">30</button>
+                            <button type="button" data-tp-pt="40" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">40</button>
+                            <button type="button" data-tp-pt="50" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">50</button>
+                            <button type="button" data-tp-pt="60" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">60</button>
+                            <button type="button" data-tp-pt="70" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">70</button>
+                            <button type="button" data-tp-pt="80" class="order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition">80</button>
+                        </div>
                     </div>
                 </div>
 
@@ -852,9 +896,6 @@
                     <label class="text-xs text-coolSlate block mb-1">Catatan Analisa</label>
                     <input type="text" id="orderNote" placeholder="Contoh: EMA Cross + RSI Oversold" class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-offWhite focus:border-neonGreen focus:outline-none">
                 </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('orderModal')" class="px-4 py-2 rounded-2xl bg-deepSlate text-coolSlate text-sm cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-2xl bg-neonGreen text-deepSlate font-bold text-sm shadow-[0_0_15px_rgba(0,230,118,0.4)] cursor-pointer">Simpan Posisi</button>
                 </div>
             </form>
         </div>
@@ -1596,7 +1637,9 @@
                 const showMACD = Boolean(ind && ind.enabled.macd);
                 const subCount = (showRSI ? 1 : 0) + (showMACD ? 1 : 0);
                 const subPaneGap = 6;
-                const subPaneH = subCount > 0 ? Math.min(92, Math.max(66, Math.floor(totalChartH * (subCount === 2 ? 0.19 : 0.24)))) : 0;
+                const subPaneH = subCount > 0
+                    ? Math.min(82, Math.max(56, Math.floor(totalChartH * (subCount === 2 ? 0.155 : 0.21))))
+                    : 0;
                 const chartH = Math.max(120, totalChartH - (subCount * (subPaneH + subPaneGap)));
                 const opCount = this.activePositions ? this.activePositions.length : 0;
                 const opRows = Math.min(2, opCount);
@@ -1705,49 +1748,20 @@
                 if (slice.length === 0) return;
 
                 let minPrice = Infinity, maxPrice = -Infinity;
-                slice.forEach((c, i) => {
+                slice.forEach(c => {
                     if (c.low < minPrice) minPrice = c.low;
                     if (c.high > maxPrice) maxPrice = c.high;
-                    const gIdx = startIdx + i;
-                    if (ind && ind.enabled.bb) {
-                        const u = ind.bb.upper[gIdx], l = ind.bb.lower[gIdx];
-                        if (u !== null && u > maxPrice) maxPrice = u;
-                        if (l !== null && l < minPrice) minPrice = l;
-                    }
-                    if (ind && ind.enabled.ichimoku) {
-                        const sa = ind.ichimoku.spanA[gIdx], sb = ind.ichimoku.spanB[gIdx];
-                        const tk = ind.ichimoku.tenkan[gIdx], kj = ind.ichimoku.kijun[gIdx];
-                        [sa, sb, tk, kj].forEach(v => {
-                            if (v !== null) {
-                                if (v > maxPrice) maxPrice = v;
-                                if (v < minPrice) minPrice = v;
-                            }
-                        });
-                    }
-                    if (ind && ind.enabled.ema) {
-                        const ef = ind.ema.fast[gIdx], es = ind.ema.slow[gIdx];
-                        [ef, es].forEach(v => {
-                            if (v !== null) {
-                                if (v > maxPrice) maxPrice = v;
-                                if (v < minPrice) minPrice = v;
-                            }
-                        });
-                    }
-                    if (ind && ind.enabled.emaTrend) {
-                        const et = ind.ema.trend[gIdx];
-                        if (et !== null) {
-                            if (et > maxPrice) maxPrice = et;
-                            if (et < minPrice) minPrice = et;
-                        }
-                    }
                 });
 
-                const minSpan = Math.pow(10, -this.decimals) * 10;
-                const padding = Math.max((maxPrice - minPrice) * 0.14, minSpan);
+                const minSpan = Math.pow(10, -this.decimals) * 5;
+                const padding = Math.max((maxPrice - minPrice) * 0.10, minSpan);
                 minPrice -= padding;
                 maxPrice += padding;
                 const priceRange = maxPrice - minPrice || minSpan;
-                const priceToY = (p) => candleDrawH - ((p - minPrice) / priceRange) * (candleDrawH - 12) - 4;
+                const topSafePad = Math.min(56, Math.floor(candleDrawH * 0.24));
+                const botSafePad = 8;
+                const drawableSpan = Math.max(40, candleDrawH - topSafePad - botSafePad);
+                const priceToY = (p) => (candleDrawH - botSafePad) - ((p - minPrice) / priceRange) * drawableSpan;
 
                 // Grid Horizontal & Sumbu Harga Kanan (Main Pane)
                 ctx.strokeStyle = pal.grid;
@@ -1757,7 +1771,7 @@
 
                 const gridLines = 5;
                 for (let i = 0; i <= gridLines; i++) {
-                    const y = (candleDrawH / gridLines) * i;
+                    const y = topSafePad + (drawableSpan / gridLines) * i;
                     const priceVal = maxPrice - (priceRange / gridLines) * i;
                     ctx.beginPath();
                     ctx.moveTo(0, y);
@@ -1767,9 +1781,9 @@
                 }
 
                 // Right-edge future space when viewing latest candle
-                const futureSlots = this.offsetRight === 0 ? Math.max(2, Math.round(slice.length * 0.07)) : 0;
+                const futureSlots = this.offsetRight === 0 ? Math.max(1, Math.round(slice.length * 0.06)) : 0;
                 const stepX = chartW / (slice.length + futureSlots);
-                const candleW = Math.max(2, Math.min(28, stepX * 0.66));
+                const candleW = Math.max(2, Math.min(68, stepX * 0.68));
 
                 // Vertical Grid & Sumbu Waktu Bawah
                 const labelEvery = Math.max(1, Math.ceil(slice.length / 6));
@@ -1868,7 +1882,7 @@
                     const yClose = priceToY(c.close);
 
                     ctx.strokeStyle = color;
-                    ctx.lineWidth = 1.3;
+                    ctx.lineWidth = Math.max(1.2, Math.min(2.8, candleW * 0.11));
                     ctx.beginPath();
                     ctx.moveTo(xCenter, yHigh);
                     ctx.lineTo(xCenter, yLow);
@@ -1975,61 +1989,96 @@
                     ctx.fillText(lastCandle.close.toFixed(this.decimals), chartW + 5, Math.max(13, Math.min(chartH - 5, yLive + 4)));
                 }
 
-                // Active Open Position Lines (Entry, SL, TP)
-                this.activePositions.forEach((pos, idx) => {
-                    const yEntry = priceToY(pos.entry);
-                    if (yEntry >= 0 && yEntry <= candleDrawH) {
-                        const lineColor = pos.pips >= 0 ? pal.tpText : pal.slText;
-                        ctx.strokeStyle = lineColor;
-                        ctx.lineWidth = 1.5;
-                        ctx.setLineDash([6, 4]);
-                        ctx.beginPath();
-                        ctx.moveTo(0, yEntry);
-                        ctx.lineTo(chartW, yEntry);
-                        ctx.stroke();
-                        ctx.setLineDash([]);
+                // Active Open Position Lines (Entry, SL, TP dengan Nomor #1, #2, ...)
+                const placedLeftBadges = [];
+                const placedRightBadges = [];
+                const drawPositionLevel = (rawY, lineColor, dash, lineWidth, badgeText, badgeBg, badgeTextColor, alignRight) => {
+                    if (!Number.isFinite(rawY) || rawY < topSafePad || rawY > candleDrawH - 4) return;
+                    const y = rawY;
+                    ctx.save();
+                    ctx.strokeStyle = lineColor;
+                    ctx.lineWidth = lineWidth;
+                    ctx.setLineDash(dash);
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(chartW, y);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
 
-                        const tag = `#${idx + 1}`;
-                        ctx.font = 'bold 9px monospace';
-                        const tagW = ctx.measureText(tag).width + 8;
-                        ctx.fillStyle = lineColor;
-                        ctx.fillRect(80, Math.max(4, yEntry - 13), tagW, 13);
-                        ctx.fillStyle = pal.opTagText;
-                        ctx.fillText(tag, 84, Math.max(13, yEntry - 3));
+                    const label = badgeText;
+                    ctx.font = 'bold 9px monospace';
+                    const tw = ctx.measureText(label).width + 10;
+                    const bh = 14;
+                    const by = Math.max(topSafePad, Math.min(candleDrawH - bh - 2, y - 7));
+
+                    let bx;
+                    if (alignRight) {
+                        bx = chartW - tw - 6;
+                        for (let k = 0; k < placedRightBadges.length; k++) {
+                            const prev = placedRightBadges[k];
+                            if (Math.abs(prev.y - by) < 15 && bx + tw > prev.x && bx < prev.x + prev.w) {
+                                bx = Math.max(86, prev.x - tw - 4);
+                            }
+                        }
+                        placedRightBadges.push({ x: bx, y: by, w: tw });
+                    } else {
+                        bx = 86;
+                        for (let k = 0; k < placedLeftBadges.length; k++) {
+                            const prev = placedLeftBadges[k];
+                            if (Math.abs(prev.y - by) < 15 && bx < prev.x + prev.w && bx + tw > prev.x) {
+                                bx = Math.min(chartW - tw - 10, prev.x + prev.w + 4);
+                            }
+                        }
+                        placedLeftBadges.push({ x: bx, y: by, w: tw });
                     }
 
+                    ctx.fillStyle = badgeBg;
+                    ctx.fillRect(bx, by, tw, bh);
+                    ctx.fillStyle = badgeTextColor;
+                    ctx.fillText(label, bx + 5, by + 10);
+                    ctx.restore();
+                };
+
+                this.activePositions.forEach((pos, idx) => {
+                    const num = idx + 1;
+                    const yEntry = priceToY(pos.entry);
+                    const entryColor = pos.pips >= 0 ? pal.tpText : pal.slText;
+                    const entryBg = pos.pips >= 0 ? pal.liveBullBg : pal.liveBearBg;
+                    drawPositionLevel(
+                        yEntry,
+                        entryColor,
+                        [6, 4],
+                        1.6,
+                        `#${num} ${pos.direction.toUpperCase()} @${pos.entry.toFixed(this.decimals)}`,
+                        entryBg,
+                        pal.opTagText,
+                        false
+                    );
+
                     if (Number.isFinite(pos.stopLoss)) {
-                        const ySl = priceToY(pos.stopLoss);
-                        if (ySl >= 0 && ySl <= candleDrawH) {
-                            ctx.strokeStyle = pal.slLine;
-                            ctx.lineWidth = 1;
-                            ctx.setLineDash([2, 4]);
-                            ctx.beginPath();
-                            ctx.moveTo(0, ySl);
-                            ctx.lineTo(chartW, ySl);
-                            ctx.stroke();
-                            ctx.setLineDash([]);
-                            ctx.font = 'bold 9px monospace';
-                            ctx.fillStyle = pal.slText;
-                            ctx.fillText(`#${idx + 1} SL`, chartW - 42, Math.max(11, ySl - 3));
-                        }
+                        drawPositionLevel(
+                            priceToY(pos.stopLoss),
+                            pal.slText,
+                            [4, 4],
+                            1.4,
+                            `#${num} SL ${pos.stopLoss.toFixed(this.decimals)}`,
+                            pal.liveBearBg,
+                            pal.opTagText,
+                            true
+                        );
                     }
 
                     if (Number.isFinite(pos.takeProfit)) {
-                        const yTp = priceToY(pos.takeProfit);
-                        if (yTp >= 0 && yTp <= candleDrawH) {
-                            ctx.strokeStyle = pal.tpLine;
-                            ctx.lineWidth = 1;
-                            ctx.setLineDash([2, 4]);
-                            ctx.beginPath();
-                            ctx.moveTo(0, yTp);
-                            ctx.lineTo(chartW, yTp);
-                            ctx.stroke();
-                            ctx.setLineDash([]);
-                            ctx.font = 'bold 9px monospace';
-                            ctx.fillStyle = pal.tpText;
-                            ctx.fillText(`#${idx + 1} TP`, chartW - 42, Math.max(11, yTp - 3));
-                        }
+                        drawPositionLevel(
+                            priceToY(pos.takeProfit),
+                            pal.tpText,
+                            [4, 4],
+                            1.4,
+                            `#${num} TP ${pos.takeProfit.toFixed(this.decimals)}`,
+                            pal.liveBullBg,
+                            pal.opTagText,
+                            true
+                        );
                     }
                 });
 
@@ -2336,7 +2385,7 @@
                 const plan = this.orderPlan;
                 if (plan) {
                     [plan.entry, plan.sl, plan.tp].forEach(lvl => {
-                        if (Number.isFinite(lvl) && Math.abs(lvl - cMin) < candleSpan * 3.2 && Math.abs(lvl - cMax) < candleSpan * 3.2) {
+                        if (Number.isFinite(lvl) && Math.abs(lvl - cMin) < candleSpan * 7 && Math.abs(lvl - cMax) < candleSpan * 7) {
                             if (lvl < minPrice) minPrice = lvl;
                             if (lvl > maxPrice) maxPrice = lvl;
                         }
@@ -3030,6 +3079,7 @@
             floatMoneyEl.textContent = totalFloatingMoney === 0 ? 'Rp 0' : formatIDR(totalFloatingMoney, true);
             floatMoneyEl.className = `text-base sm:text-lg font-mono font-bold ${totalFloatingMoney > 0 ? 'text-neonGreen' : (totalFloatingMoney < 0 ? 'text-coral' : 'text-coolSlate')}`;
 
+            chart.indicatorData = evalRes.series;
             renderChartOpIndicators(activePairPositions, cfg.decimals);
             chart.setData(state.candles, cfg.decimals, activePairPositions, evalRes.series);
             renderJournal(allSignals, currentPrice);
@@ -3826,35 +3876,150 @@
         });
         document.getElementById('orderMarginRatio').addEventListener('change', () => recalcOrderFromMt4());
         document.getElementById('orderLotSize').addEventListener('input', () => recalcOrderFromMt4());
-        document.getElementById('orderEntry').addEventListener('input', () => { recalcOrderFromMt4(); updateOrderMiniChart(false); });
-        document.getElementById('orderSl').addEventListener('input', () => updateOrderMiniChart(false));
-        document.getElementById('orderTp').addEventListener('input', () => updateOrderMiniChart(false));
+        function syncOrderPointPills(slPts, tpPts) {
+            document.querySelectorAll('.order-sl-pt-pill').forEach(btn => {
+                const pt = parseFloat(btn.dataset.slPt);
+                const active = Number.isFinite(slPts) && Math.abs(slPts - pt) < 0.05;
+                btn.className = active
+                    ? 'order-sl-pt-pill px-2 py-0.5 rounded-lg bg-coral/90 text-deepSlate font-bold text-[10px] font-mono border border-coral cursor-pointer transition'
+                    : 'order-sl-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition';
+            });
+            document.querySelectorAll('.order-tp-pt-pill').forEach(btn => {
+                const pt = parseFloat(btn.dataset.tpPt);
+                const active = Number.isFinite(tpPts) && Math.abs(tpPts - pt) < 0.05;
+                btn.className = active
+                    ? 'order-tp-pt-pill px-2 py-0.5 rounded-lg bg-neonGreen text-deepSlate font-bold text-[10px] font-mono border border-neonGreen cursor-pointer transition'
+                    : 'order-tp-pt-pill px-2 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-700 text-[10px] font-mono text-coolSlate border border-slate-700 cursor-pointer transition';
+            });
+        }
+
+        function syncOrderPointInputsFromPrices() {
+            const pair = document.getElementById('orderPair').value || state.pair;
+            const cfg = PAIR_CONFIG[pair] || { mult: 10000.0 };
+            const mult = cfg.mult || 10000.0;
+            const entry = parseFloat(document.getElementById('orderEntry').value);
+            const sl = parseFloat(document.getElementById('orderSl').value);
+            const tp = parseFloat(document.getElementById('orderTp').value);
+
+            const slPts = Number.isFinite(entry) && Number.isFinite(sl) ? Number((Math.abs(entry - sl) * mult).toFixed(1)) : NaN;
+            const tpPts = Number.isFinite(entry) && Number.isFinite(tp) ? Number((Math.abs(tp - entry) * mult).toFixed(1)) : NaN;
+
+            const slPtEl = document.getElementById('orderSlPoints');
+            const tpPtEl = document.getElementById('orderTpPoints');
+            if (slPtEl && document.activeElement !== slPtEl && Number.isFinite(slPts)) slPtEl.value = slPts;
+            if (tpPtEl && document.activeElement !== tpPtEl && Number.isFinite(tpPts)) tpPtEl.value = tpPts;
+            syncOrderPointPills(slPts, tpPts);
+        }
+
+        function applyOrderPoints(which, rawPoints) {
+            const pts = Math.abs(parseFloat(rawPoints));
+            if (!Number.isFinite(pts) || pts <= 0) return;
+            const pair = document.getElementById('orderPair').value || state.pair;
+            const cfg = PAIR_CONFIG[pair] || { decimals: 5, mult: 10000.0 };
+            const mult = cfg.mult || 10000.0;
+            const dir = document.getElementById('orderDirection').value || 'Buy';
+            const entry = parseFloat(document.getElementById('orderEntry').value);
+            if (!Number.isFinite(entry)) return;
+
+            const delta = pts / mult;
+            if (which === 'sl') {
+                const nextSl = dir === 'Buy' ? entry - delta : entry + delta;
+                document.getElementById('orderSl').value = nextSl.toFixed(cfg.decimals);
+                const slPtEl = document.getElementById('orderSlPoints');
+                if (slPtEl && document.activeElement !== slPtEl) slPtEl.value = Number(pts.toFixed(1));
+            } else {
+                const nextTp = dir === 'Buy' ? entry + delta : entry - delta;
+                document.getElementById('orderTp').value = nextTp.toFixed(cfg.decimals);
+                const tpPtEl = document.getElementById('orderTpPoints');
+                if (tpPtEl && document.activeElement !== tpPtEl) tpPtEl.value = Number(pts.toFixed(1));
+            }
+            syncOrderPointInputsFromPrices();
+            updateOrderMiniChart(false);
+        }
+
+        document.querySelectorAll('.order-sl-pt-pill').forEach(btn => {
+            btn.addEventListener('click', () => applyOrderPoints('sl', btn.dataset.slPt));
+        });
+        document.querySelectorAll('.order-tp-pt-pill').forEach(btn => {
+            btn.addEventListener('click', () => applyOrderPoints('tp', btn.dataset.tpPt));
+        });
+        document.getElementById('orderSlPoints').addEventListener('input', (e) => applyOrderPoints('sl', e.target.value));
+        document.getElementById('orderTpPoints').addEventListener('input', (e) => applyOrderPoints('tp', e.target.value));
+
+        document.getElementById('orderEntry').addEventListener('input', () => { recalcOrderFromMt4(); syncOrderPointInputsFromPrices(); updateOrderMiniChart(false); });
+        document.getElementById('orderSl').addEventListener('input', () => { syncOrderPointInputsFromPrices(); updateOrderMiniChart(false); });
+        document.getElementById('orderTp').addEventListener('input', () => { syncOrderPointInputsFromPrices(); updateOrderMiniChart(false); });
+        function syncOrderDirectionUI(direction) {
+            const isBuy = direction === 'Buy';
+            document.getElementById('orderDirection').value = direction;
+            const titleEl = document.getElementById('orderModalTitle');
+            if (titleEl) {
+                titleEl.textContent = `Open Position - ${direction.toUpperCase()}`;
+                titleEl.className = `text-lg font-bold ${isBuy ? 'text-neonGreen' : 'text-coral'}`;
+            }
+            const buyBtn = document.getElementById('btnOrderSwitchBuy');
+            const sellBtn = document.getElementById('btnOrderSwitchSell');
+            if (buyBtn) {
+                buyBtn.className = isBuy
+                    ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-emeraldBright/90 text-deepSlate shadow-sm'
+                    : 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-coolSlate hover:text-neonGreen';
+            }
+            if (sellBtn) {
+                sellBtn.className = !isBuy
+                    ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-coral/90 text-deepSlate shadow-sm'
+                    : 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-coolSlate hover:text-coral';
+            }
+        }
+
+        function applyOrderLevelsForPrice(direction, pair, basePrice, slDist = null, tpDist = null) {
+            const cfg = PAIR_CONFIG[pair] || { decimals: 5, vol: 0.0002 };
+            const slStep = Number.isFinite(slDist) && slDist > 0 ? slDist : cfg.vol * 5;
+            const tpStep = Number.isFinite(tpDist) && tpDist > 0 ? tpDist : cfg.vol * 10;
+            document.getElementById('orderEntry').value = basePrice.toFixed(cfg.decimals);
+            document.getElementById('orderSl').value = (direction === 'Buy' ? basePrice - slStep : basePrice + slStep).toFixed(cfg.decimals);
+            document.getElementById('orderTp').value = (direction === 'Buy' ? basePrice + tpStep : basePrice - tpStep).toFixed(cfg.decimals);
+            syncOrderPointInputsFromPrices();
+        }
+
+        function switchOrderDirection(nextDir) {
+            const prevDir = document.getElementById('orderDirection').value;
+            if (prevDir === nextDir) return;
+            const p = document.getElementById('orderPair').value || state.pair;
+            const liveP = getLivePairPrice(p);
+            const oldEntry = parseFloat(document.getElementById('orderEntry').value);
+            const oldSl = parseFloat(document.getElementById('orderSl').value);
+            const oldTp = parseFloat(document.getElementById('orderTp').value);
+            const slDist = Number.isFinite(oldEntry) && Number.isFinite(oldSl) ? Math.abs(oldEntry - oldSl) : null;
+            const tpDist = Number.isFinite(oldEntry) && Number.isFinite(oldTp) ? Math.abs(oldTp - oldEntry) : null;
+
+            syncOrderDirectionUI(nextDir);
+            applyOrderLevelsForPrice(nextDir, p, liveP, slDist, tpDist);
+            recalcOrderFromMt4();
+            updateOrderMiniChart(false);
+        }
+
+        document.getElementById('btnOrderSwitchBuy').addEventListener('click', () => switchOrderDirection('Buy'));
+        document.getElementById('btnOrderSwitchSell').addEventListener('click', () => switchOrderDirection('Sell'));
+
         document.getElementById('btnOrderSyncLive').addEventListener('click', () => {
             const p = document.getElementById('orderPair').value || state.pair;
-            const cfg = PAIR_CONFIG[p] || { decimals: 5, vol: 0.0002 };
             const dir = document.getElementById('orderDirection').value || 'Buy';
             const liveP = getLivePairPrice(p);
             const oldEntry = parseFloat(document.getElementById('orderEntry').value);
             const oldSl = parseFloat(document.getElementById('orderSl').value);
             const oldTp = parseFloat(document.getElementById('orderTp').value);
-            const slDist = Number.isFinite(oldEntry) && Number.isFinite(oldSl) ? Math.abs(oldEntry - oldSl) : cfg.vol * 5;
-            const tpDist = Number.isFinite(oldEntry) && Number.isFinite(oldTp) ? Math.abs(oldTp - oldEntry) : cfg.vol * 10;
+            const slDist = Number.isFinite(oldEntry) && Number.isFinite(oldSl) ? Math.abs(oldEntry - oldSl) : null;
+            const tpDist = Number.isFinite(oldEntry) && Number.isFinite(oldTp) ? Math.abs(oldTp - oldEntry) : null;
 
-            document.getElementById('orderEntry').value = liveP.toFixed(cfg.decimals);
-            document.getElementById('orderSl').value = (dir === 'Buy' ? liveP - slDist : liveP + slDist).toFixed(cfg.decimals);
-            document.getElementById('orderTp').value = (dir === 'Buy' ? liveP + tpDist : liveP - tpDist).toFixed(cfg.decimals);
+            applyOrderLevelsForPrice(dir, p, liveP, slDist, tpDist);
             recalcOrderFromMt4();
             updateOrderMiniChart(false);
         });
         document.getElementById('orderPair').addEventListener('change', (e) => {
             const p = e.target.value;
-            const cfg = PAIR_CONFIG[p] || { decimals: 5, vol: 0.0002 };
             const rate = MT4MarginEngine.getPairRate(p);
             const dir = document.getElementById('orderDirection').value;
-            const step = cfg.vol * 5;
-            document.getElementById('orderEntry').value = rate.toFixed(cfg.decimals);
-            document.getElementById('orderSl').value = (dir === 'Buy' ? rate - step : rate + step).toFixed(cfg.decimals);
-            document.getElementById('orderTp').value = (dir === 'Buy' ? rate + step * 2 : rate - step * 2).toFixed(cfg.decimals);
+            applyOrderLevelsForPrice(dir, p, rate);
             recalcOrderFromMt4();
             updateOrderMiniChart(false);
         });
@@ -3984,20 +4149,14 @@
         function openOrderDialog(direction, targetPair = null, customPrice = null) {
             if (!state.candles.length) return;
             const pair = targetPair || state.pair;
-            const cfg = PAIR_CONFIG[pair] || PAIR_CONFIG[state.pair];
             const currentPrice = Number.isFinite(customPrice) && customPrice > 0
                 ? customPrice
                 : getLivePairPrice(pair);
-            const step = cfg.vol * 5;
 
-            document.getElementById('orderDirection').value = direction;
-            document.getElementById('orderModalTitle').textContent = `Open Position - ${direction.toUpperCase()}`;
-            document.getElementById('orderModalTitle').className = `text-lg font-bold ${direction === 'Buy' ? 'text-neonGreen' : 'text-coral'}`;
+            syncOrderDirectionUI(direction);
             document.getElementById('orderPair').value = pair;
             document.getElementById('orderTf').value = state.timeframe;
-            document.getElementById('orderEntry').value = currentPrice.toFixed(cfg.decimals);
-            document.getElementById('orderSl').value = (direction === 'Buy' ? currentPrice - step : currentPrice + step).toFixed(cfg.decimals);
-            document.getElementById('orderTp').value = (direction === 'Buy' ? currentPrice + step * 2 : currentPrice - step * 2).toFixed(cfg.decimals);
+            applyOrderLevelsForPrice(direction, pair, currentPrice);
 
             document.getElementById('orderLotSize').value = mt4CalcState.lot.toFixed(2);
             document.getElementById('orderMarginRatio').value = String(mt4CalcState.leverage);
@@ -4008,6 +4167,8 @@
             recalcOrderFromMt4(mt4CalcState.autoSyncOrderMargin);
             CandleAlarm.refreshNow();
             document.getElementById('orderModal').classList.remove('hidden');
+            const body = document.getElementById('orderModalBody');
+            if (body) body.scrollTop = 0;
             updateOrderMiniChart(true);
         }
 
