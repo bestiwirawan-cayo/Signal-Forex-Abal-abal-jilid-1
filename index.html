@@ -793,7 +793,7 @@
                             <span id="orderCountdownBadge" title="Candle Countdown (Sinkron dengan halaman utama)" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-cardSlate text-neonGreen border border-emeraldBright/40">⏱ 00:00</span>
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-mono">
-                            <span id="orderChartSlTpDist" class="text-coolSlate">SL: -11.0p | TP: +22.0p (1:2.0)</span>
+                            <span id="orderChartSlTpDist" class="text-coolSlate">SL: -20 pt (-2.0p) | TP: +40 pt (+4.0p) (1:2.0)</span>
                             <button type="button" id="btnOrderSyncLive" title="Samakan Entry ke harga market live terbaru" class="px-2 py-0.5 rounded-lg bg-darkEmerald hover:bg-emeraldBright/30 text-mint border border-emeraldBright/40 font-sans font-bold cursor-pointer transition">🎯 Sync Live</button>
                         </div>
                     </div>
@@ -946,11 +946,11 @@
                     <div class="flex items-center justify-between">
                         <label class="text-xs font-semibold text-coral">Stop Loss (SL)</label>
                         <div class="flex items-center gap-1">
-                            <button type="button" onclick="nudgeEditLevel('sl', -10)" class="px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate">-10p</button>
-                            <button type="button" onclick="nudgeEditLevel('sl', -5)" class="px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate">-5p</button>
-                            <button type="button" onclick="setEditLevelBE()" class="px-1.5 py-0.5 rounded-lg bg-darkEmerald hover:bg-emeraldBright/30 text-[10px] font-mono text-mint">BE</button>
-                            <button type="button" onclick="nudgeEditLevel('sl', 5)" class="px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate">+5p</button>
-                            <button type="button" onclick="nudgeEditLevel('sl', 10)" class="px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate">+10p</button>
+                            <button type="button" data-edit-group="sl" data-edit-key="-10" onclick="nudgeEditLevel('sl', -10)" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">-10p</button>
+                            <button type="button" data-edit-group="sl" data-edit-key="-5" onclick="nudgeEditLevel('sl', -5)" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">-5p</button>
+                            <button type="button" data-edit-group="sl" data-edit-key="be" onclick="setEditLevelBE()" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">BE</button>
+                            <button type="button" data-edit-group="sl" data-edit-key="5" onclick="nudgeEditLevel('sl', 5)" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">+5p</button>
+                            <button type="button" data-edit-group="sl" data-edit-key="10" onclick="nudgeEditLevel('sl', 10)" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">+10p</button>
                         </div>
                     </div>
                     <input type="number" step="any" id="editSlInput" required class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-coral font-mono focus:border-coral focus:outline-none">
@@ -959,11 +959,11 @@
                     <div class="flex items-center justify-between">
                         <label class="text-xs font-semibold text-neonGreen">Take Profit (TP / Stop Profit)</label>
                         <div class="flex items-center gap-1">
-                            <button type="button" onclick="nudgeEditLevel('tp', -10)" class="px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate">-10p</button>
-                            <button type="button" onclick="nudgeEditLevel('tp', -5)" class="px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate">-5p</button>
-                            <button type="button" onclick="setEditLevelRR2()" class="px-1.5 py-0.5 rounded-lg bg-darkEmerald hover:bg-emeraldBright/30 text-[10px] font-mono text-mint">1:2</button>
-                            <button type="button" onclick="nudgeEditLevel('tp', 5)" class="px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate">+5p</button>
-                            <button type="button" onclick="nudgeEditLevel('tp', 10)" class="px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate">+10p</button>
+                            <button type="button" data-edit-group="tp" data-edit-key="-10" onclick="nudgeEditLevel('tp', -10)" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">-10p</button>
+                            <button type="button" data-edit-group="tp" data-edit-key="-5" onclick="nudgeEditLevel('tp', -5)" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">-5p</button>
+                            <button type="button" data-edit-group="tp" data-edit-key="rr2" onclick="setEditLevelRR2()" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">1:2</button>
+                            <button type="button" data-edit-group="tp" data-edit-key="5" onclick="nudgeEditLevel('tp', 5)" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">+5p</button>
+                            <button type="button" data-edit-group="tp" data-edit-key="10" onclick="nudgeEditLevel('tp', 10)" class="edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition">+10p</button>
                         </div>
                     </div>
                     <input type="number" step="any" id="editTpInput" required class="w-full bg-deepSlate border border-slate-700 rounded-xl px-3 py-2 text-sm text-neonGreen font-mono focus:border-neonGreen focus:outline-none">
@@ -1053,6 +1053,9 @@
             </form>
         </div>
     </div>
+
+    <!-- Auto SL/TP Close Notification Toast -->
+    <div id="tradeAlertToast" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
 
     <!-- ALL-IN-ONE EMBEDDED JAVASCRIPT ENGINE -->
     <script>
@@ -1145,7 +1148,7 @@
                 const signals = this.getSignals().map(s => s.id === id ? { ...s, status: newStatus } : s);
                 SafeStorage.set(this.SIGNALS_KEY, JSON.stringify(signals));
             },
-            closeSignal(id, closePrice, closedPips, closedMoney) {
+            closeSignal(id, closePrice, closedPips, closedMoney, closeReason = 'Manual') {
                 const pipsVal = Number(closedPips.toFixed(1));
                 const moneyVal = Math.round(closedMoney || 0);
                 const nextStatus = pipsVal >= 0 ? 'Win' : 'Loss';
@@ -1156,6 +1159,7 @@
                     return {
                         ...s,
                         status: nextStatus,
+                        closeReason,
                         closedPrice: closePrice,
                         closedPips: pipsVal,
                         closedMoney: moneyVal
@@ -1747,13 +1751,28 @@
                 const slice = this.candles.slice(startIdx, endIdx);
                 if (slice.length === 0) return;
 
-                let minPrice = Infinity, maxPrice = -Infinity;
+                let cMin = Infinity, cMax = -Infinity;
                 slice.forEach(c => {
-                    if (c.low < minPrice) minPrice = c.low;
-                    if (c.high > maxPrice) maxPrice = c.high;
+                    if (c.low < cMin) cMin = c.low;
+                    if (c.high > cMax) cMax = c.high;
                 });
 
                 const minSpan = Math.pow(10, -this.decimals) * 5;
+                const candleSpan = Math.max(cMax - cMin, minSpan * 4);
+                let minPrice = cMin, maxPrice = cMax;
+
+                // Sertakan level Entry, SL, dan TP posisi aktif dalam skala Y agar semua garis TP1/TP2 & SL1/SL2 terlihat di chart
+                if (this.activePositions && this.activePositions.length > 0) {
+                    this.activePositions.forEach(pos => {
+                        [pos.entry, pos.stopLoss, pos.takeProfit].forEach(lvl => {
+                            if (Number.isFinite(lvl) && Math.abs(lvl - cMin) <= candleSpan * 6 && Math.abs(lvl - cMax) <= candleSpan * 6) {
+                                if (lvl < minPrice) minPrice = lvl;
+                                if (lvl > maxPrice) maxPrice = lvl;
+                            }
+                        });
+                    });
+                }
+
                 const padding = Math.max((maxPrice - minPrice) * 0.10, minSpan);
                 minPrice -= padding;
                 maxPrice += padding;
@@ -1993,19 +2012,23 @@
                 const placedLeftBadges = [];
                 const placedRightBadges = [];
                 const drawPositionLevel = (rawY, lineColor, dash, lineWidth, badgeText, badgeBg, badgeTextColor, alignRight) => {
-                    if (!Number.isFinite(rawY) || rawY < topSafePad || rawY > candleDrawH - 4) return;
-                    const y = rawY;
+                    if (!Number.isFinite(rawY)) return;
+                    const clampedTop = rawY < topSafePad;
+                    const clampedBot = rawY > candleDrawH - 4;
+                    const isClamped = clampedTop || clampedBot;
+                    const y = clampedTop ? topSafePad : (clampedBot ? candleDrawH - 6 : rawY);
                     ctx.save();
+                    if (isClamped) ctx.globalAlpha = 0.72;
                     ctx.strokeStyle = lineColor;
-                    ctx.lineWidth = lineWidth;
-                    ctx.setLineDash(dash);
+                    ctx.lineWidth = isClamped ? Math.min(1.1, lineWidth) : lineWidth;
+                    ctx.setLineDash(isClamped ? [2, 4] : dash);
                     ctx.beginPath();
                     ctx.moveTo(0, y);
                     ctx.lineTo(chartW, y);
                     ctx.stroke();
                     ctx.setLineDash([]);
 
-                    const label = badgeText;
+                    const label = isClamped ? `${badgeText} ${clampedTop ? '▲' : '▼'}` : badgeText;
                     ctx.font = 'bold 9px monospace';
                     const tw = ctx.measureText(label).width + 10;
                     const bh = 14;
@@ -2720,11 +2743,15 @@
         }
 
         function getLivePairPrice(pair) {
-            if (pair === state.pair && state.candles.length > 0) {
+            if (state.isCsvMode && pair === state.pair && state.candles.length > 0) {
                 return state.candles[state.candles.length - 1].close;
             }
-            if (state.pairStreams[pair]) {
-                return syncPairToNow(pair).lastPrice;
+            if (PAIR_CONFIG[pair]) {
+                const stream = syncPairToNow(pair);
+                if (pair === state.pair && state.candles.length > 0) {
+                    return state.candles[state.candles.length - 1].close;
+                }
+                return stream.lastPrice;
             }
             return PAIR_CONFIG[pair]?.base || 0;
         }
@@ -2961,6 +2988,7 @@
             state.candles = stream.byTf[state.timeframe];
             const nextLastTime = state.candles[state.candles.length - 1]?.time;
             if (nextLastTime && nextLastTime > prevLastTime) {
+                checkAutoSlTpTriggers();
                 refreshUI();
             }
             const om = document.getElementById('orderModal');
@@ -2991,19 +3019,76 @@
             }
         }
 
+        function showTradeAlertToast(title, detail, isProfit) {
+            const box = document.getElementById('tradeAlertToast');
+            if (!box) return;
+            const item = document.createElement('div');
+            item.className = `px-3.5 py-2.5 rounded-2xl border shadow-xl backdrop-blur text-xs space-y-0.5 transition-all bg-cardSlate ${
+                isProfit ? 'border-neonGreen/60 text-neonGreen' : 'border-coral/60 text-coral'
+            }`;
+            item.innerHTML = `<div class="font-extrabold">${title}</div><div class="font-mono text-[11px] text-offWhite">${detail}</div>`;
+            box.appendChild(item);
+            setTimeout(() => {
+                item.style.opacity = '0';
+                setTimeout(() => item.remove(), 300);
+            }, 4500);
+        }
+
+        function checkAutoSlTpTriggers() {
+            const running = EmeraldDB.getSignals().filter(s => s.status === 'Running');
+            if (running.length === 0) return false;
+            let closedAny = false;
+
+            running.forEach(s => {
+                const livePrice = getLivePairPrice(s.pair);
+                if (!Number.isFinite(livePrice) || livePrice <= 0) return;
+
+                const isBuy = s.direction === 'Buy';
+                const hasSl = Number.isFinite(s.stopLoss);
+                const hasTp = Number.isFinite(s.takeProfit);
+                const hitSl = hasSl && (isBuy ? livePrice <= s.stopLoss : livePrice >= s.stopLoss);
+                const hitTp = hasTp && (isBuy ? livePrice >= s.takeProfit : livePrice <= s.takeProfit);
+                if (!hitSl && !hitTp) return;
+
+                const reason = hitSl ? 'SL' : 'TP';
+                const execPrice = hitSl ? s.stopLoss : s.takeProfit;
+                const pips = calculatePips(s.pair, s.direction, s.entry, execPrice);
+                const moneyPnl = calculateMoneyPnl(s.direction, s.entry, execPrice, s.marginAmount || 500000, s.leverage || 100);
+                const cfg = PAIR_CONFIG[s.pair] || { decimals: 5 };
+
+                EmeraldDB.closeSignal(s.id, execPrice, pips, moneyPnl, reason);
+                closedAny = true;
+
+                const icon = reason === 'TP' ? '🎯 AUTO TP' : '🛑 AUTO SL';
+                showTradeAlertToast(
+                    `${icon} • ${s.pair} ${s.direction.toUpperCase()}`,
+                    `Close @ ${execPrice.toFixed(cfg.decimals)} (${pips >= 0 ? '+' : ''}${pips.toFixed(1)}p | ${formatIDR(moneyPnl, true)})`,
+                    pips >= 0
+                );
+                CandleAlarm.beep(reason === 'TP' ? 1 : 3);
+            });
+
+            return closedAny;
+        }
+
         function simulateLiveTick() {
             if (state.isCsvMode || state.candles.length === 0) return;
-            tickPairStream(state.pair);
-            state.candles = state.pairStreams[state.pair].byTf[state.timeframe];
-
+            const pairsToTick = new Set([state.pair]);
+            if (mt4CalcState.pair && PAIR_CONFIG[mt4CalcState.pair]) {
+                pairsToTick.add(mt4CalcState.pair);
+            }
             const om = document.getElementById('orderModal');
             if (om && !om.classList.contains('hidden')) {
                 const modalPair = document.getElementById('orderPair')?.value;
-                if (modalPair && modalPair !== state.pair) {
-                    tickPairStream(modalPair);
-                }
+                if (modalPair) pairsToTick.add(modalPair);
             }
+            EmeraldDB.getSignals().forEach(s => {
+                if (s.status === 'Running' && s.pair) pairsToTick.add(s.pair);
+            });
+            pairsToTick.forEach(p => tickPairStream(p));
+            state.candles = state.pairStreams[state.pair].byTf[state.timeframe];
 
+            checkAutoSlTpTriggers();
             refreshUI();
         }
 
@@ -3083,6 +3168,7 @@
             renderChartOpIndicators(activePairPositions, cfg.decimals);
             chart.setData(state.candles, cfg.decimals, activePairPositions, evalRes.series);
             renderJournal(allSignals, currentPrice);
+            syncMt4CalculatorToLive(false);
             const om = document.getElementById('orderModal');
             if (om && !om.classList.contains('hidden')) {
                 updateOrderMiniChart(false);
@@ -3297,7 +3383,7 @@
                     <td class="p-3 font-mono font-bold ${pipsColor}">
                         ${s.status === 'Running'
                             ? `<div>${formatIDR(liveMoney, true)}</div><div class="text-[11px] opacity-85">${livePips >= 0 ? '+' : ''}${livePips.toFixed(1)} Pips</div>`
-                            : `<div>${formatIDR(shownMoney, true)}</div><div class="text-[11px] opacity-85">${shownPips >= 0 ? '+' : ''}${shownPips.toFixed(1)} Pips (Closed)</div>`}
+                            : `<div>${formatIDR(shownMoney, true)}</div><div class="text-[11px] opacity-85">${shownPips >= 0 ? '+' : ''}${shownPips.toFixed(1)} Pips (Closed${s.closeReason && s.closeReason !== 'Manual' ? ` • ${s.closeReason}` : ''})</div>`}
                     </td>
                     <td class="p-3 text-xs">
                         <div class="text-mint">${s.indicators}</div>
@@ -3347,6 +3433,31 @@
         window.removeSingleSignal = (id) => { EmeraldDB.deleteSignal(id); refreshUI(); };
         window.closeModal = (id) => { document.getElementById(id).classList.add('hidden'); };
 
+        function syncEditSlTpActiveHighlight(group, activeKey = null) {
+            document.querySelectorAll(`.edit-level-pill[data-edit-group="${group}"]`).forEach(btn => {
+                const isActive = activeKey !== null && btn.dataset.editKey === String(activeKey);
+                btn.className = isActive
+                    ? 'edit-level-pill px-1.5 py-0.5 rounded-lg bg-neonGreen text-deepSlate font-mono font-bold text-[10px] border border-neonGreen shadow-sm cursor-pointer transition'
+                    : 'edit-level-pill px-1.5 py-0.5 rounded-lg bg-deepSlate hover:bg-slate-800 text-[10px] font-mono text-coolSlate border border-slate-700/70 cursor-pointer transition';
+            });
+        }
+
+        function syncEditSlTpHighlightsFromInputs(sig) {
+            if (!sig) return;
+            const cfg = PAIR_CONFIG[sig.pair] || { decimals: 5 };
+            const eps = Math.pow(10, -cfg.decimals) * 1.5;
+            const slVal = parseFloat(document.getElementById('editSlInput').value);
+            const tpVal = parseFloat(document.getElementById('editTpInput').value);
+
+            const isBe = Number.isFinite(slVal) && Math.abs(slVal - sig.entry) <= eps;
+            syncEditSlTpActiveHighlight('sl', isBe ? 'be' : null);
+
+            const risk = Number.isFinite(slVal) ? Math.abs(sig.entry - slVal) : 0;
+            const expectedTp = sig.direction === 'Buy' ? sig.entry + risk * 2 : sig.entry - risk * 2;
+            const isRr2 = risk > eps && Number.isFinite(tpVal) && Math.abs(tpVal - expectedTp) <= eps;
+            syncEditSlTpActiveHighlight('tp', isRr2 ? 'rr2' : null);
+        }
+
         window.openEditSlTpModal = (id, opNum = null) => {
             const sig = EmeraldDB.getSignals().find(s => s.id === id);
             if (!sig) return;
@@ -3356,6 +3467,7 @@
             document.getElementById('editOpSubtitle').textContent = `${prefix}${sig.direction.toUpperCase()} • ${sig.pair} (${sig.timeframe}) @ ${Number(sig.entry).toFixed(cfg.decimals)}`;
             document.getElementById('editSlInput').value = Number(sig.stopLoss).toFixed(cfg.decimals);
             document.getElementById('editTpInput').value = Number(sig.takeProfit).toFixed(cfg.decimals);
+            syncEditSlTpHighlightsFromInputs(sig);
             document.getElementById('editSlTpModal').classList.remove('hidden');
         };
 
@@ -3369,6 +3481,7 @@
             if (!Number.isFinite(cur)) return;
             const next = cur + (pipsDelta / cfg.mult);
             input.value = next.toFixed(cfg.decimals);
+            syncEditSlTpActiveHighlight(which, String(pipsDelta));
         };
 
         window.setEditLevelBE = () => {
@@ -3377,6 +3490,7 @@
             if (!sig) return;
             const cfg = PAIR_CONFIG[sig.pair] || { decimals: 5, mult: 10000.0 };
             document.getElementById('editSlInput').value = Number(sig.entry).toFixed(cfg.decimals);
+            syncEditSlTpActiveHighlight('sl', 'be');
         };
 
         window.setEditLevelRR2 = () => {
@@ -3389,7 +3503,19 @@
             const risk = Math.abs(sig.entry - sl) || (cfg.vol * 5);
             const tp = sig.direction === 'Buy' ? sig.entry + risk * 2 : sig.entry - risk * 2;
             document.getElementById('editTpInput').value = tp.toFixed(cfg.decimals);
+            syncEditSlTpActiveHighlight('tp', 'rr2');
         };
+
+        document.getElementById('editSlInput').addEventListener('input', () => {
+            const id = parseInt(document.getElementById('editOpId').value);
+            const sig = EmeraldDB.getSignals().find(s => s.id === id);
+            if (sig) syncEditSlTpActiveHighlight('sl', null);
+        });
+        document.getElementById('editTpInput').addEventListener('input', () => {
+            const id = parseInt(document.getElementById('editOpId').value);
+            const sig = EmeraldDB.getSignals().find(s => s.id === id);
+            if (sig) syncEditSlTpActiveHighlight('tp', null);
+        });
 
         document.getElementById('editSlTpForm').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -3455,6 +3581,7 @@
 
             // Sinkronkan kalkulator MT4 secara reaktif saat user mengganti Pair utama
             mt4CalcState.pair = state.pair;
+            mt4CalcState.manualPriceOverride = false;
             const liveP = getLivePairPrice(state.pair);
             mt4CalcState.price = liveP;
             const mt4Sel = document.getElementById('mt4PairSelect');
@@ -3645,12 +3772,26 @@
 
         const mt4CalcState = {
             pair: 'EUR/USD',
-            price: 1.0800,
+            price: 1.08540,
+            manualPriceOverride: false,
             accountType: 'standard',
             leverage: 100,
             lot: 0.10,
             autoSyncOrderMargin: true
         };
+
+        function syncMt4CalculatorToLive(force = false) {
+            if (!force && mt4CalcState.manualPriceOverride) return;
+            const priceInput = document.getElementById('mt4PriceInput');
+            if (!force && priceInput && document.activeElement === priceInput) return;
+            const liveP = getLivePairPrice(mt4CalcState.pair);
+            if (!Number.isFinite(liveP) || liveP <= 0) return;
+            const dec = PAIR_CONFIG[mt4CalcState.pair]?.decimals ?? 4;
+            const changed = !Number.isFinite(mt4CalcState.price) || Math.abs(mt4CalcState.price - liveP) > Math.pow(10, -(dec + 1));
+            mt4CalcState.price = liveP;
+            if (priceInput) priceInput.value = liveP.toFixed(dec);
+            if (force || changed) renderMt4Tables();
+        }
 
         function populateOrderPairSelect() {
             const mainSel = document.getElementById('pairSelector');
@@ -3762,7 +3903,6 @@
             const acct = document.getElementById('orderAccountType').value || 'standard';
 
             mt4CalcState.pair = pair;
-            mt4CalcState.price = entry;
             mt4CalcState.lot = lot;
             mt4CalcState.leverage = lev;
             mt4CalcState.accountType = acct;
@@ -3770,7 +3910,18 @@
             const mt4Sel = document.getElementById('mt4PairSelect');
             if (mt4Sel) mt4Sel.value = pair;
             const mt4Price = document.getElementById('mt4PriceInput');
-            if (mt4Price) mt4Price.value = entry.toFixed(PAIR_CONFIG[pair]?.decimals ?? 4);
+            if (orderModalState.autoSyncLive) {
+                mt4CalcState.manualPriceOverride = false;
+                mt4CalcState.price = entry;
+                if (mt4Price && document.activeElement !== mt4Price) {
+                    mt4Price.value = entry.toFixed(PAIR_CONFIG[pair]?.decimals ?? 4);
+                }
+            } else if (!mt4CalcState.manualPriceOverride) {
+                mt4CalcState.price = entry;
+                if (mt4Price && document.activeElement !== mt4Price) {
+                    mt4Price.value = entry.toFixed(PAIR_CONFIG[pair]?.decimals ?? 4);
+                }
+            }
 
             const m = MT4MarginEngine.calculateMetrics(pair, entry, lot, lev, acct);
 
@@ -3893,16 +4044,66 @@
             });
         }
 
+        const orderModalState = {
+            autoSyncLive: true
+        };
+
+        function updateOrderSyncButtonUI() {
+            const btn = document.getElementById('btnOrderSyncLive');
+            if (!btn) return;
+            if (orderModalState.autoSyncLive) {
+                btn.textContent = '🟢 Auto-Live';
+                btn.title = 'Entry, SL & TP otomatis mengikuti harga candlestick realtime';
+                btn.className = 'px-2 py-0.5 rounded-lg bg-emeraldBright/20 hover:bg-emeraldBright/30 text-neonGreen border border-neonGreen/50 font-sans font-bold cursor-pointer transition';
+            } else {
+                btn.textContent = '🎯 Sync Live';
+                btn.title = 'Mode manual aktif — klik untuk menyamakan Entry, SL & TP ke harga candlestick live';
+                btn.className = 'px-2 py-0.5 rounded-lg bg-darkEmerald hover:bg-emeraldBright/30 text-mint border border-emeraldBright/40 font-sans font-bold cursor-pointer transition';
+            }
+        }
+
+        function getPointMultiplier(pair) {
+            const cfg = PAIR_CONFIG[pair] || { decimals: 5, mult: 10000.0 };
+            const dec = Number.isFinite(cfg.decimals) ? cfg.decimals : 5;
+            return Math.pow(10, dec);
+        }
+
+        function getDefaultOrderDistances(pair) {
+            const cfg = PAIR_CONFIG[pair] || { decimals: 5, mult: 10000.0, vol: 0.00022 };
+            const ptMult = getPointMultiplier(pair);
+            const slPts = Math.max(10, Math.round((cfg.vol * ptMult) / 5) * 5);
+            return {
+                slDist: slPts / ptMult,
+                tpDist: (slPts * 2) / ptMult
+            };
+        }
+
+        function getActiveOrderDistances(pair) {
+            const ptMult = getPointMultiplier(pair);
+            const slPtVal = parseFloat(document.getElementById('orderSlPoints')?.value);
+            const tpPtVal = parseFloat(document.getElementById('orderTpPoints')?.value);
+            const oldEntry = parseFloat(document.getElementById('orderEntry')?.value);
+            const oldSl = parseFloat(document.getElementById('orderSl')?.value);
+            const oldTp = parseFloat(document.getElementById('orderTp')?.value);
+
+            const slDist = Number.isFinite(slPtVal) && slPtVal > 0
+                ? (slPtVal / ptMult)
+                : (Number.isFinite(oldEntry) && Number.isFinite(oldSl) && Math.abs(oldEntry - oldSl) > 0 ? Math.abs(oldEntry - oldSl) : null);
+            const tpDist = Number.isFinite(tpPtVal) && tpPtVal > 0
+                ? (tpPtVal / ptMult)
+                : (Number.isFinite(oldEntry) && Number.isFinite(oldTp) && Math.abs(oldTp - oldEntry) > 0 ? Math.abs(oldTp - oldEntry) : null);
+            return { slDist, tpDist };
+        }
+
         function syncOrderPointInputsFromPrices() {
             const pair = document.getElementById('orderPair').value || state.pair;
-            const cfg = PAIR_CONFIG[pair] || { mult: 10000.0 };
-            const mult = cfg.mult || 10000.0;
+            const ptMult = getPointMultiplier(pair);
             const entry = parseFloat(document.getElementById('orderEntry').value);
             const sl = parseFloat(document.getElementById('orderSl').value);
             const tp = parseFloat(document.getElementById('orderTp').value);
 
-            const slPts = Number.isFinite(entry) && Number.isFinite(sl) ? Number((Math.abs(entry - sl) * mult).toFixed(1)) : NaN;
-            const tpPts = Number.isFinite(entry) && Number.isFinite(tp) ? Number((Math.abs(tp - entry) * mult).toFixed(1)) : NaN;
+            const slPts = Number.isFinite(entry) && Number.isFinite(sl) ? Number((Math.abs(entry - sl) * ptMult).toFixed(1)) : NaN;
+            const tpPts = Number.isFinite(entry) && Number.isFinite(tp) ? Number((Math.abs(tp - entry) * ptMult).toFixed(1)) : NaN;
 
             const slPtEl = document.getElementById('orderSlPoints');
             const tpPtEl = document.getElementById('orderTpPoints');
@@ -3916,12 +4117,18 @@
             if (!Number.isFinite(pts) || pts <= 0) return;
             const pair = document.getElementById('orderPair').value || state.pair;
             const cfg = PAIR_CONFIG[pair] || { decimals: 5, mult: 10000.0 };
-            const mult = cfg.mult || 10000.0;
+            const ptMult = getPointMultiplier(pair);
             const dir = document.getElementById('orderDirection').value || 'Buy';
+            if (orderModalState.autoSyncLive) {
+                const liveP = getLivePairPrice(pair);
+                if (Number.isFinite(liveP) && liveP > 0) {
+                    document.getElementById('orderEntry').value = liveP.toFixed(cfg.decimals);
+                }
+            }
             const entry = parseFloat(document.getElementById('orderEntry').value);
             if (!Number.isFinite(entry)) return;
 
-            const delta = pts / mult;
+            const delta = pts / ptMult;
             if (which === 'sl') {
                 const nextSl = dir === 'Buy' ? entry - delta : entry + delta;
                 document.getElementById('orderSl').value = nextSl.toFixed(cfg.decimals);
@@ -3946,9 +4153,37 @@
         document.getElementById('orderSlPoints').addEventListener('input', (e) => applyOrderPoints('sl', e.target.value));
         document.getElementById('orderTpPoints').addEventListener('input', (e) => applyOrderPoints('tp', e.target.value));
 
-        document.getElementById('orderEntry').addEventListener('input', () => { recalcOrderFromMt4(); syncOrderPointInputsFromPrices(); updateOrderMiniChart(false); });
-        document.getElementById('orderSl').addEventListener('input', () => { syncOrderPointInputsFromPrices(); updateOrderMiniChart(false); });
-        document.getElementById('orderTp').addEventListener('input', () => { syncOrderPointInputsFromPrices(); updateOrderMiniChart(false); });
+        document.getElementById('orderEntry').addEventListener('input', () => {
+            orderModalState.autoSyncLive = false;
+            updateOrderSyncButtonUI();
+            const pair = document.getElementById('orderPair').value || state.pair;
+            const dir = document.getElementById('orderDirection').value || 'Buy';
+            const entry = parseFloat(document.getElementById('orderEntry').value);
+            if (Number.isFinite(entry) && entry > 0) {
+                const { slDist, tpDist } = getActiveOrderDistances(pair);
+                const cfg = PAIR_CONFIG[pair] || { decimals: 5, vol: 0.0002 };
+                const defaults = getDefaultOrderDistances(pair);
+                const slStep = Number.isFinite(slDist) && slDist > 0 ? slDist : defaults.slDist;
+                const tpStep = Number.isFinite(tpDist) && tpDist > 0 ? tpDist : defaults.tpDist;
+                document.getElementById('orderSl').value = (dir === 'Buy' ? entry - slStep : entry + slStep).toFixed(cfg.decimals);
+                document.getElementById('orderTp').value = (dir === 'Buy' ? entry + tpStep : entry - tpStep).toFixed(cfg.decimals);
+            }
+            recalcOrderFromMt4();
+            syncOrderPointInputsFromPrices();
+            updateOrderMiniChart(false);
+        });
+        document.getElementById('orderSl').addEventListener('input', () => {
+            orderModalState.autoSyncLive = false;
+            updateOrderSyncButtonUI();
+            syncOrderPointInputsFromPrices();
+            updateOrderMiniChart(false);
+        });
+        document.getElementById('orderTp').addEventListener('input', () => {
+            orderModalState.autoSyncLive = false;
+            updateOrderSyncButtonUI();
+            syncOrderPointInputsFromPrices();
+            updateOrderMiniChart(false);
+        });
         function syncOrderDirectionUI(direction) {
             const isBuy = direction === 'Buy';
             document.getElementById('orderDirection').value = direction;
@@ -3973,8 +4208,9 @@
 
         function applyOrderLevelsForPrice(direction, pair, basePrice, slDist = null, tpDist = null) {
             const cfg = PAIR_CONFIG[pair] || { decimals: 5, vol: 0.0002 };
-            const slStep = Number.isFinite(slDist) && slDist > 0 ? slDist : cfg.vol * 5;
-            const tpStep = Number.isFinite(tpDist) && tpDist > 0 ? tpDist : cfg.vol * 10;
+            const defaults = getDefaultOrderDistances(pair);
+            const slStep = Number.isFinite(slDist) && slDist > 0 ? slDist : defaults.slDist;
+            const tpStep = Number.isFinite(tpDist) && tpDist > 0 ? tpDist : defaults.tpDist;
             document.getElementById('orderEntry').value = basePrice.toFixed(cfg.decimals);
             document.getElementById('orderSl').value = (direction === 'Buy' ? basePrice - slStep : basePrice + slStep).toFixed(cfg.decimals);
             document.getElementById('orderTp').value = (direction === 'Buy' ? basePrice + tpStep : basePrice - tpStep).toFixed(cfg.decimals);
@@ -3986,12 +4222,10 @@
             if (prevDir === nextDir) return;
             const p = document.getElementById('orderPair').value || state.pair;
             const liveP = getLivePairPrice(p);
-            const oldEntry = parseFloat(document.getElementById('orderEntry').value);
-            const oldSl = parseFloat(document.getElementById('orderSl').value);
-            const oldTp = parseFloat(document.getElementById('orderTp').value);
-            const slDist = Number.isFinite(oldEntry) && Number.isFinite(oldSl) ? Math.abs(oldEntry - oldSl) : null;
-            const tpDist = Number.isFinite(oldEntry) && Number.isFinite(oldTp) ? Math.abs(oldTp - oldEntry) : null;
+            const { slDist, tpDist } = getActiveOrderDistances(p);
 
+            orderModalState.autoSyncLive = true;
+            updateOrderSyncButtonUI();
             syncOrderDirectionUI(nextDir);
             applyOrderLevelsForPrice(nextDir, p, liveP, slDist, tpDist);
             recalcOrderFromMt4();
@@ -4005,20 +4239,20 @@
             const p = document.getElementById('orderPair').value || state.pair;
             const dir = document.getElementById('orderDirection').value || 'Buy';
             const liveP = getLivePairPrice(p);
-            const oldEntry = parseFloat(document.getElementById('orderEntry').value);
-            const oldSl = parseFloat(document.getElementById('orderSl').value);
-            const oldTp = parseFloat(document.getElementById('orderTp').value);
-            const slDist = Number.isFinite(oldEntry) && Number.isFinite(oldSl) ? Math.abs(oldEntry - oldSl) : null;
-            const tpDist = Number.isFinite(oldEntry) && Number.isFinite(oldTp) ? Math.abs(oldTp - oldEntry) : null;
+            const { slDist, tpDist } = getActiveOrderDistances(p);
 
+            orderModalState.autoSyncLive = true;
+            updateOrderSyncButtonUI();
             applyOrderLevelsForPrice(dir, p, liveP, slDist, tpDist);
             recalcOrderFromMt4();
             updateOrderMiniChart(false);
         });
         document.getElementById('orderPair').addEventListener('change', (e) => {
             const p = e.target.value;
-            const rate = MT4MarginEngine.getPairRate(p);
+            const rate = getLivePairPrice(p);
             const dir = document.getElementById('orderDirection').value;
+            orderModalState.autoSyncLive = true;
+            updateOrderSyncButtonUI();
             applyOrderLevelsForPrice(dir, p, rate);
             recalcOrderFromMt4();
             updateOrderMiniChart(false);
@@ -4040,7 +4274,8 @@
         document.getElementById('mt4PairSelect').addEventListener('change', (e) => {
             const nextPair = e.target.value;
             mt4CalcState.pair = nextPair;
-            const rate = MT4MarginEngine.getPairRate(nextPair);
+            mt4CalcState.manualPriceOverride = false;
+            const rate = getLivePairPrice(nextPair);
             mt4CalcState.price = rate;
             const dec = PAIR_CONFIG[nextPair]?.decimals ?? 4;
             document.getElementById('mt4PriceInput').value = rate.toFixed(dec);
@@ -4048,18 +4283,15 @@
         });
         document.getElementById('mt4PriceInput').addEventListener('input', (e) => {
             const val = parseFloat(e.target.value);
+            mt4CalcState.manualPriceOverride = true;
             if (Number.isFinite(val) && val > 0) {
                 mt4CalcState.price = val;
                 renderMt4Tables();
             }
         });
         document.getElementById('btnMt4SyncLive').addEventListener('click', () => {
-            const pair = mt4CalcState.pair;
-            const rate = MT4MarginEngine.getPairRate(pair);
-            mt4CalcState.price = rate;
-            const dec = PAIR_CONFIG[pair]?.decimals ?? 4;
-            document.getElementById('mt4PriceInput').value = rate.toFixed(dec);
-            renderMt4Tables();
+            mt4CalcState.manualPriceOverride = false;
+            syncMt4CalculatorToLive(true);
         });
         document.querySelectorAll('.mt4-acct-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -4075,8 +4307,8 @@
         });
         document.getElementById('mt4RefTableBody').addEventListener('click', handleMt4TableClick);
         document.getElementById('modalMt4TableBody').addEventListener('click', handleMt4TableClick);
-        document.getElementById('btnMt4OpenBuy').addEventListener('click', () => openOrderDialog('Buy', mt4CalcState.pair, mt4CalcState.price));
-        document.getElementById('btnMt4OpenSell').addEventListener('click', () => openOrderDialog('Sell', mt4CalcState.pair, mt4CalcState.price));
+        document.getElementById('btnMt4OpenBuy').addEventListener('click', () => openOrderDialog('Buy', mt4CalcState.pair));
+        document.getElementById('btnMt4OpenSell').addEventListener('click', () => openOrderDialog('Sell', mt4CalcState.pair));
 
         document.getElementById('btnEditWallet').addEventListener('click', () => {
             document.getElementById('walletAmountInput').value = EmeraldDB.getBalance();
@@ -4102,6 +4334,23 @@
             }
         });
 
+        function isEditingOrderPriceInputs() {
+            const activeId = document.activeElement?.id;
+            return activeId === 'orderEntry' || activeId === 'orderSl' || activeId === 'orderTp' || activeId === 'orderSlPoints' || activeId === 'orderTpPoints';
+        }
+
+        function syncOrderLevelsToLivePrice(pair, dir, livePrice) {
+            if (!Number.isFinite(livePrice) || livePrice <= 0) return;
+            const cfg = PAIR_CONFIG[pair] || { decimals: 5, vol: 0.0002 };
+            const currentEntry = parseFloat(document.getElementById('orderEntry')?.value);
+            if (Number.isFinite(currentEntry) && Math.abs(currentEntry - livePrice) <= Math.pow(10, -(cfg.decimals + 1))) {
+                return;
+            }
+            const { slDist, tpDist } = getActiveOrderDistances(pair);
+            applyOrderLevelsForPrice(dir, pair, livePrice, slDist, tpDist);
+            recalcOrderFromMt4(false);
+        }
+
         function updateOrderMiniChart(shouldResize = false) {
             const pair = document.getElementById('orderPair')?.value || state.pair;
             const tf = document.getElementById('orderTf')?.value || state.timeframe;
@@ -4111,6 +4360,11 @@
                 : getOrCreateCandles(pair, tf);
             const lastCandle = candles[candles.length - 1];
             const livePrice = lastCandle ? lastCandle.close : cfg.base;
+            const dir = document.getElementById('orderDirection')?.value || 'Buy';
+
+            if (orderModalState.autoSyncLive && !isEditingOrderPriceInputs()) {
+                syncOrderLevelsToLivePrice(pair, dir, livePrice);
+            }
 
             const titleEl = document.getElementById('orderChartTitle');
             if (titleEl) titleEl.textContent = `Chart Realtime • ${pair} (${tf})`;
@@ -4129,14 +4383,16 @@
             const entry = parseFloat(document.getElementById('orderEntry')?.value);
             const sl = parseFloat(document.getElementById('orderSl')?.value);
             const tp = parseFloat(document.getElementById('orderTp')?.value);
-            const dir = document.getElementById('orderDirection')?.value || 'Buy';
 
             const distEl = document.getElementById('orderChartSlTpDist');
             if (distEl && Number.isFinite(entry)) {
+                const ptMult = getPointMultiplier(pair);
                 const slPips = Number.isFinite(sl) ? calculatePips(pair, dir, entry, sl) : 0;
                 const tpPips = Number.isFinite(tp) ? calculatePips(pair, dir, entry, tp) : 0;
+                const slPts = Number.isFinite(sl) ? Number(((dir === 'Buy' ? sl - entry : entry - sl) * ptMult).toFixed(1)) : 0;
+                const tpPts = Number.isFinite(tp) ? Number(((dir === 'Buy' ? tp - entry : entry - tp) * ptMult).toFixed(1)) : 0;
                 const rr = Math.abs(slPips) > 0 ? (Math.abs(tpPips) / Math.abs(slPips)).toFixed(1) : '-';
-                distEl.textContent = `SL: ${slPips >= 0 ? '+' : ''}${slPips.toFixed(1)}p | TP: ${tpPips >= 0 ? '+' : ''}${tpPips.toFixed(1)}p (1:${rr})`;
+                distEl.textContent = `SL: ${slPts >= 0 ? '+' : ''}${slPts} pt (${slPips >= 0 ? '+' : ''}${slPips.toFixed(1)}p) | TP: ${tpPts >= 0 ? '+' : ''}${tpPts} pt (${tpPips >= 0 ? '+' : ''}${tpPips.toFixed(1)}p) (1:${rr})`;
             }
 
             const runningPositions = EmeraldDB.getSignals().filter(s => s.status === 'Running' && s.pair === pair);
@@ -4149,10 +4405,11 @@
         function openOrderDialog(direction, targetPair = null, customPrice = null) {
             if (!state.candles.length) return;
             const pair = targetPair || state.pair;
-            const currentPrice = Number.isFinite(customPrice) && customPrice > 0
-                ? customPrice
-                : getLivePairPrice(pair);
+            const useCustom = Number.isFinite(customPrice) && customPrice > 0;
+            const currentPrice = useCustom ? customPrice : getLivePairPrice(pair);
 
+            orderModalState.autoSyncLive = !useCustom;
+            updateOrderSyncButtonUI();
             syncOrderDirectionUI(direction);
             document.getElementById('orderPair').value = pair;
             document.getElementById('orderTf').value = state.timeframe;
@@ -4177,6 +4434,29 @@
 
         document.getElementById('orderForm').addEventListener('submit', (e) => {
             e.preventDefault();
+            const pair = document.getElementById('orderPair').value || state.pair;
+            const dir = document.getElementById('orderDirection').value || 'Buy';
+
+            if (orderModalState.autoSyncLive) {
+                syncOrderLevelsToLivePrice(pair, dir, getLivePairPrice(pair));
+            }
+
+            const entry = parseFloat(document.getElementById('orderEntry').value);
+            const stopLoss = parseFloat(document.getElementById('orderSl').value);
+            const takeProfit = parseFloat(document.getElementById('orderTp').value);
+            const isBuy = dir === 'Buy';
+
+            if (!Number.isFinite(entry) || entry <= 0 || !Number.isFinite(stopLoss) || !Number.isFinite(takeProfit)) {
+                alert('Nilai Entry, Stop Loss, atau Take Profit tidak valid.');
+                return;
+            }
+            if ((isBuy && (stopLoss >= entry || takeProfit <= entry)) || (!isBuy && (stopLoss <= entry || takeProfit >= entry))) {
+                alert(isBuy
+                    ? 'Untuk posisi BUY, Stop Loss harus di bawah Entry dan Take Profit harus di atas Entry.'
+                    : 'Untuk posisi SELL, Stop Loss harus di atas Entry dan Take Profit harus di bawah Entry.');
+                return;
+            }
+
             const marginAmount = Math.round(parseFloat(document.getElementById('orderMarginAmount').value) || 0);
             const leverage = parseInt(document.getElementById('orderMarginRatio').value) || 100;
             const lotSize = parseFloat(document.getElementById('orderLotSize').value) || 0.10;
@@ -4191,9 +4471,9 @@
             }
             const activeIndNames = state.lastEvaluation?.indicators.filter(i => i.enabled).map(i => `${i.name}(${i.signal})`).join(', ');
             EmeraldDB.addSignal({
-                pair: document.getElementById('orderPair').value,
+                pair,
                 timeframe: document.getElementById('orderTf').value,
-                direction: document.getElementById('orderDirection').value,
+                direction: dir,
                 entry: document.getElementById('orderEntry').value,
                 stopLoss: document.getElementById('orderSl').value,
                 takeProfit: document.getElementById('orderTp').value,
@@ -4205,6 +4485,7 @@
                 note: document.getElementById('orderNote').value || activeIndNames
             });
             closeModal('orderModal');
+            checkAutoSlTpTriggers();
             refreshUI();
         });
 
@@ -4375,9 +4656,11 @@
         ThemeManager.init();
         CandleAlarm.init();
         populateOrderPairSelect();
-        renderMt4Tables();
         state.candles = getOrCreateCandles(state.pair, state.timeframe);
+        mt4CalcState.pair = state.pair;
+        syncMt4CalculatorToLive(true);
         updateTimerAndCandleShift();
+        checkAutoSlTpTriggers();
         refreshUI();
         setTimeout(() => chart.resize(), 150);
         setInterval(updateTimerAndCandleShift, 1000);
